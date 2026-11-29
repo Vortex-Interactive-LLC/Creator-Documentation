@@ -17,7 +17,7 @@ focus.Parent = game:GetService("Lighting")
 ## Properties
 
 - `Enabled` - `boolean`, defaults to `true`;
-- `FocusDistance` - `number`, studs from the camera to what is in focus. Defaults to `0`;
+- `FocusDistance` - `number`, studs from the camera to what is in focus. Defaults to `0.05`;
 - `InFocusRadius` - `number`, studs around the focus distance that stay sharp. Defaults to `10`;
 - `FarIntensity` - `number` from `0` to `1`, how much things behind the focus blur. Defaults to `0.75`;
 - `NearIntensity` - `number` from `0` to `1`, how much things in front of the focus blur. Defaults to `0.75`;

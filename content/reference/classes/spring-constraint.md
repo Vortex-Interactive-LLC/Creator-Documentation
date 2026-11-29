@@ -27,9 +27,9 @@ spring.Parent = workspace
 - `FreeLength` - `number`, the distance at which the spring is at rest, from 0. Defaults to `5`;
 - `Stiffness` - `number`, how hard the spring pulls, from 0. Defaults to `100`;
 - `Damping` - `number`, how quickly the motion dies out, from 0. Defaults to `1`;
-- `Thickness` - `number`, the width of the drawn coil, from 0. Defaults to `0.1`;
+- `Thickness` - `number`, the width of the drawn coil's wire, from 0. Defaults to `0.1`;
 - `Coils` - `number`, the number of turns in the drawn coil, from 0. Defaults to `3`;
-- `Radius` - `number`, the width of the drawn coil, from 0. Defaults to `0.4`;
+- `Radius` - `number`, the radius of the drawn coil, from 0. Defaults to `0.4`;
 - `Visible` - `boolean`, defaults to `false`. When `true` the constraint is drawn in the game;
 - `Color` - [`Color3`](../datatypes/color3.md), the drawing color. Defaults to a warm yellow;
 - `Name`, `ClassName`, `Parent`.

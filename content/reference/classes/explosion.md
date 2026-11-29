@@ -37,7 +37,7 @@ explosion.Parent = workspace
 
 ## Notes
 
-- Only the server runs the blast. The explosion is removed after about 3 seconds;
+- The server breaks joints, kills characters, carves terrain and fires `Hit`, and each player pushes their own character. The server removes the explosion after about 3 seconds;
 - Anchored parts are not pushed, but they still fire `Hit` and lose their joints inside the joint radius;
 - Characters inside the joint radius die, unless they have a [`ForceField`](./force-field.md);
 - Characters inside the blast radius are flung, including each player's own character;
