@@ -5,7 +5,7 @@ description: Draws light shafts streaming from the sun.
 
 ## Summary
 
-A `SunRaysEffect` draws light shafts streaming away from the sun when it is on screen. Put it in [`Lighting`](./lighting.md).
+A `SunRaysEffect` draws light shafts streaming away from the sun when it is on screen. Put it in [`Lighting`](./lighting.md), or in `workspace.CurrentCamera` from a `LocalScript` to affect only that player.
 
 ```luau
 local rays = Instance.new("SunRaysEffect")
@@ -25,4 +25,4 @@ rays.Parent = game:GetService("Lighting")
 - The shafts fade out when the sun is behind you or below the horizon;
 - Anything bright near the sun's direction adds to the shafts, and parts in front of the sun block them;
 - Sun rays do not draw on the OpenGL backend;
-- Only the first enabled `SunRaysEffect` in `Lighting` is used.
+- Only the first enabled `SunRaysEffect` in `Lighting` and the camera is used.

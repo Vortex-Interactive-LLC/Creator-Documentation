@@ -9,7 +9,7 @@ description: The voxel terrain of a game and the look of its water.
 
 `Terrain` cannot be created or destroyed. Terrain is made of cells that are 4 studs wide. Each cell has a [`Enum.TerrainMaterial`](./enum.md) and an occupancy from `0` (empty) to `1` (full). Solid cells are drawn as a smooth surface that players can walk on. Water cells fill with water, and players can swim in them.
 
-Methods that change terrain only work in server scripts. Methods that read it work anywhere.
+Methods that change terrain from a server `Script` are sent to every player. Called from a `LocalScript`, they change terrain only for that player until the server next changes the same area.
 
 ```lua
 local terrain = workspace.Terrain
@@ -45,7 +45,7 @@ Reading and writing cells. `resolution` must be `4`, and the region is widened t
 
 - `ReadVoxels(region, resolution)` - returns two 3D arrays indexed `[x][y][z]`: the materials and the occupancies from `0` to `1`;
 - `WriteVoxels(region, resolution, materials, occupancy)` - writes arrays of the same shape that `ReadVoxels` returns. They must match the size of the region;
-- `ReplaceMaterial(region, resolution, from, to)` - changes every `from` cell in the region into `to`;
+- `ReplaceMaterial(region, resolution, from, to)` - changes every `from` cell in the region into `to`. With `from` set to `Air`, empty cells are filled with `to`;
 - `CopyRegion(region)` - returns a [`TerrainRegion`](../datatypes/terrain-region.md) with a copy of the cells;
 - `PasteRegion(terrainRegion, corner, pasteEmptyCells)` - writes a `TerrainRegion` back with its lowest corner at the cell `corner`, a [`Vector3int16`](../datatypes/vector3int16.md). Empty cells are skipped unless `pasteEmptyCells` is `true`.
 

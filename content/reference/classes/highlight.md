@@ -28,7 +28,7 @@ highlight.Parent = workspace.Statue
 
 ## Notes
 
-- A model highlights up to 64 of its parts;
+- A model highlights up to 128 of its parts;
 - Wedges and mesh parts are highlighted as their bounding box;
-- Parts added to a highlighted model later are not picked up until a `Highlight` property changes;
-- The outline is drawn around each part, so touching parts of a model show outlines between them.
+- Parts added to or removed from a highlighted model are picked up within a quarter of a second;
+- The outline follows the outer edge of the whole model, not each part.

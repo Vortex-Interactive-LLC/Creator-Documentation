@@ -21,10 +21,11 @@ sky.Parent = game:GetService("Lighting")
 - `CelestialBodiesShown` - `boolean`, whether the sun and moon are drawn. Defaults to `true`;
 - `SunAngularSize` - `number` from `0` to `60`. Defaults to `21`;
 - `MoonAngularSize` - `number` from `0` to `60`. Defaults to `11`;
+- `SunTextureId`, `MoonTextureId` - `number`, image asset ids drawn in place of the built-in sun and moon. Defaults to `0`;
+- `SkyboxOrientation` - [`Vector3`](../datatypes/vector3.md), rotates the skybox in degrees. Defaults to `0, 0, 0`;
 - `Name`, `ClassName`, `Parent`.
 
 ## Notes
 
 - Only the first `Sky` in `Lighting` is used;
-- The sun, moon and stars are drawn over the skybox;
-- Sun and moon textures are not supported.
+- The sun, moon and stars are drawn over the skybox.

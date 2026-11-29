@@ -27,7 +27,7 @@ trail.Parent = sword
 - `Lifetime` - `number`, seconds before a piece fades away. Defaults to `2`;
 - `MinLength` - `number`, how far the attachments move before a new piece is added. Defaults to `0.1`;
 - `MaxLength` - `number`, caps the length of the trail. `0` means no cap. Defaults to `0`;
-- `FaceCamera`, `LightEmission`, `Texture`, `TextureLength`, `TextureMode` - work as they do on [`Beam`](./beam.md);
+- `FaceCamera`, `LightEmission`, `Brightness`, `LightInfluence`, `Texture`, `TextureLength`, `TextureMode` - work as they do on [`Beam`](./beam.md);
 - `Name`, `ClassName`, `Parent`.
 
 ## Methods

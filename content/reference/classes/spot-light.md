@@ -11,17 +11,9 @@ Written by KingTasaz on August 28th, 2026
 -->
 
 ## Summary
-A `spotlight` must be a child of a [`Part`](./part.md) and takes the position of its parent as its own.
+A `SpotLight` lights the area around its parent. Put it in a [`Part`](./part.md) to light from the part's center, or in an [`Attachment`](./attachment.md) to light from the attachment's position and direction. It shines out of the face set by `Face`.
 
-There is currently no on/off switch for lights, but setting any of the color, brightness, angle, or range values to 0 will have the desired effect.
-
-In the `properties` tab, SpotLights visibly have Position, Rotation, and Size attributes. Position and Rotation are `read-only`, and Size has `no effect`. It is possible that these values were left in by accident.
-
-## Runtime scripting limitation
-
-`Instance.new("SpotLight")` succeeds in both Script and LocalScript contexts, but produces a class shell that scripts cannot configure. It exposes generic Instance methods and a `Changed` signal, while the light-specific fields read as `nil`.
-
-`Brightness`, `Range`, `Angle`, `Enabled`, and `Shadows` are not settable. A SpotLight can be parented to a Part and is then found by the Part's `FindFirstChild` and `GetChildren`, but its light properties cannot be set from a script. Configure lights in the editor.
+`Enabled` turns the light on and off. All of its properties can be changed from scripts.
 
 <details>
 <summary><b>Properties</b></summary>

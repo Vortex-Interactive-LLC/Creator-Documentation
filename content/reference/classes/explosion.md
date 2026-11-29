@@ -25,7 +25,7 @@ explosion.Parent = workspace
 - `BlastPressure` - `number`, how hard parts are pushed. Defaults to `500000`;
 - `BlastRadius` - `number` from `0` to `100`, in studs. Defaults to `4`;
 - `DestroyJointRadiusPercent` - `number` from `0` to `1`, the share of the radius in which joints are broken and characters die. Defaults to `1`;
-- `ExplosionType` - `Enum.ExplosionType`, defaults to `Craters`. It does not change anything yet;
+- `ExplosionType` - `Enum.ExplosionType`. `Craters` and `CratersAndDebris` also carve terrain inside the blast radius, and `Craters` is the default. `NoCraters` leaves terrain alone;
 - `Position` - [`Vector3`](../datatypes/vector3.md), where the blast is centered. Defaults to `0, 0, 0`;
 - `TimeScale` - `number`, speed of the fireball. Defaults to `1`;
 - `Visible` - `boolean`, whether the fireball is drawn. Defaults to `true`;
@@ -40,4 +40,5 @@ explosion.Parent = workspace
 - Only the server runs the blast. The explosion is removed after about 3 seconds;
 - Anchored parts are not pushed, but they still fire `Hit` and lose their joints inside the joint radius;
 - Characters inside the joint radius die, unless they have a [`ForceField`](./force-field.md);
-- Parts a player is simulating are not pushed.
+- Characters inside the blast radius are flung, including each player's own character;
+- Parts a player is simulating, other than their character, are not pushed.

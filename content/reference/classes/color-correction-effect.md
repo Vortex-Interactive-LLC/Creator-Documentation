@@ -5,7 +5,7 @@ description: Changes the brightness, contrast, saturation and tint of the whole 
 
 ## Summary
 
-A `ColorCorrectionEffect` changes how the whole screen looks. Put it in [`Lighting`](./lighting.md).
+A `ColorCorrectionEffect` changes how the whole screen looks. Put it in [`Lighting`](./lighting.md), or in `workspace.CurrentCamera` from a `LocalScript` to affect only that player.
 
 ```luau
 local correction = Instance.new("ColorCorrectionEffect")
@@ -26,5 +26,5 @@ correction.Parent = game:GetService("Lighting")
 ## Notes
 
 - It works at every graphics quality;
-- Several enabled `ColorCorrectionEffect` objects in `Lighting` add together;
+- Several enabled `ColorCorrectionEffect` objects in `Lighting` and the camera add together;
 - `TintColor` is approximated with a warm to cool and green to magenta shift, so strong tints are not exact.

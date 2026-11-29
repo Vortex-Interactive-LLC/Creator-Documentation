@@ -24,6 +24,7 @@ Properties of a Workspace, in the order they appear in Vortex Studio
 - [CurrentCamera](#currentcamera): [`Camera`](./camera.md) | `nil` (read-only)
 - [Terrain](#terrain): [`Terrain`](./terrain.md) (read-only)
 - [Gravity](#gravity): `number`
+- [GlobalWind](#globalwind): [`Vector3`](../datatypes/vector3.md)
 - [ReplicationRate](#replicationrate): `number`
 </details>
 
@@ -78,6 +79,13 @@ The [`Terrain`](./terrain.md) service of the game.
 > `number` \
 \
 The downward acceleration applied to unanchored parts and characters, in studs per second squared. Defaults to `196.2`.
+
+<br/>
+
+### GlobalWind
+> [`Vector3`](../datatypes/vector3.md) \
+\
+The direction and speed of the wind in studs per second. Particles from a [`ParticleEmitter`](./particle-emitter.md) with `WindAffectsDrag` drift with it. Defaults to `0, 0, 0`.
 
 <br/>
 

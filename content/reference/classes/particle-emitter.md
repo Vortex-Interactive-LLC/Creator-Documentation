@@ -27,14 +27,16 @@ emitter.Parent = workspace.Part
 - `SpreadAngle` - [`Vector2`](../datatypes/vector2.md), cone angle in degrees on each axis, from `0` to `180`. Defaults to `0, 0`;
 - `Acceleration` - [`Vector3`](../datatypes/vector3.md), constant acceleration. Defaults to `0, 0, 0`;
 - `Drag` - `number` from `0` to `1000`, how fast particles slow down. Defaults to `0`;
+- `WindAffectsDrag` - `boolean`, when `true` and `Drag` is above `0`, particles drift with [`Workspace.GlobalWind`](./workspace.md). Defaults to `false`;
 - `Rotation` - [`NumberRange`](../datatypes/number-range.md), starting rotation in degrees. Defaults to `0, 0`;
 - `RotSpeed` - [`NumberRange`](../datatypes/number-range.md), rotation speed in degrees per second. Defaults to `0, 0`;
 - `Size` - [`NumberSequence`](../datatypes/number-sequence.md), size over the particle's life. Defaults to `1`;
+- `Squash` - [`NumberSequence`](../datatypes/number-sequence.md) from `-3` to `3`, stretches particles over their life. Positive values make them taller and thinner, negative values wider and flatter. Defaults to `0`;
 - `Transparency` - [`NumberSequence`](../datatypes/number-sequence.md), transparency over life. Defaults to `0`;
 - `Color` - [`ColorSequence`](../datatypes/color-sequence.md), color over life. Defaults to white;
-- `Texture` - `number`, the asset id of an [uploaded image](../../guides/meshes-and-textures.md). Defaults to `0`, which draws nothing;
+- `Texture` - `number`, the asset id of an [uploaded image](../../guides/meshes-and-textures.md). Defaults to `0`, which draws a sparkle;
 - `LightEmission` - `number` from `0` to `1`, how additive the blend is. Defaults to `0`;
-- `LightInfluence` - `number` from `0` to `1`. Defaults to `1`. It is saved but does not change the picture yet;
+- `LightInfluence` - `number` from `0` to `1`, how much the scene's lighting darkens or brightens particles. At `0` they ignore lighting and look the same at night. Defaults to `1`;
 - `Brightness` - `number` from `0` to `1000`, brightness multiplier. Defaults to `1`;
 - `Orientation` - `Enum.ParticleOrientation`, defaults to `FacingCamera`;
 - `ZOffset` - `number`, pushes particles toward or away from the camera. Defaults to `0`;

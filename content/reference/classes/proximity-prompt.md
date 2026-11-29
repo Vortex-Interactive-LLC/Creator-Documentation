@@ -33,6 +33,7 @@ end)
 - `Exclusivity` - `Enum.ProximityPromptExclusivity`, how prompts that share a key are shown. `OnePerButton` shows only the nearest prompt per key, `OneGlobally` shows only the nearest prompt overall, `AlwaysShow` always shows it. Defaults to `OnePerButton`;
 - `Style` - `Enum.ProximityPromptStyle`, `Default` draws the built-in prompt and `Custom` draws nothing so your own UI can use `PromptShown` and `PromptHidden`. Defaults to `Default`;
 - `UIOffset` - `Vector2`, a pixel offset for the built-in prompt;
+- `ClickablePrompt` - `boolean`, whether clicking the built-in prompt triggers it. Defaults to `true`;
 - `Name` - the name of the instance;
 - `ClassName` - `"ProximityPrompt"`;
 - `Parent` - the `Part` or `Attachment` it belongs to.
@@ -43,7 +44,9 @@ end)
 - `TriggerEnded` - passes the `Player` who released the key after triggering;
 - `PromptButtonHoldBegan` - passes the `Player` who started holding the key, when `HoldDuration` is above `0`;
 - `PromptButtonHoldEnded` - passes the `Player` who released or lost the prompt before or after the hold finished, when `HoldDuration` is above `0`;
-- `PromptShown` - fires in a `LocalScript` when the prompt becomes available to the local player;
+- `PromptShown` - fires in a `LocalScript` when the prompt becomes available to the local player. Passes the `Enum.ProximityPromptInputType` in use;
 - `PromptHidden` - fires in a `LocalScript` when it stops being available.
+
+[`ProximityPromptService`](./proximity-prompt-service.md) fires the same signals for every prompt in the game.
 
 The first four signals fire on both the server and the owning client. A server `Script` only sees a trigger when the server agrees the player's character is within `MaxActivationDistance` plus a small allowance.

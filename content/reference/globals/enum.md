@@ -10,6 +10,14 @@ description: The runtime enum namespace.
 
 `Attachment0`, `Attachment1`, `World`
 
+### ActuatorType
+
+`Motor`, `None`, `Servo`
+
+### AlphaMode
+
+`Overlay`, `Transparency`
+
 ### ApplyStrokeMode
 
 `Border`, `Contextual`
@@ -161,6 +169,10 @@ description: The runtime enum namespace.
 ### ProximityPromptExclusivity
 
 `AlwaysShow`, `OneGlobally`, `OnePerButton`
+
+### ProximityPromptInputType
+
+`Gamepad`, `Keyboard`, `Touch`
 
 ### ProximityPromptStyle
 

@@ -5,7 +5,7 @@ description: Blurs things that are closer or farther than the focus distance.
 
 ## Summary
 
-A `DepthOfFieldEffect` blurs everything that is not at the focus distance. Put it in [`Lighting`](./lighting.md).
+A `DepthOfFieldEffect` blurs everything that is not at the focus distance. Put it in [`Lighting`](./lighting.md), or in `workspace.CurrentCamera` from a `LocalScript` to affect only that player.
 
 ```luau
 local focus = Instance.new("DepthOfFieldEffect")
@@ -27,4 +27,4 @@ focus.Parent = game:GetService("Lighting")
 
 - Depth of field only draws at the two highest graphics qualities, and not on the OpenGL backend;
 - The blur is a lens approximation, so `FarIntensity` and `NearIntensity` act as one strength (the larger of the two) and `InFocusRadius` shifts the focus distance;
-- Only the first enabled `DepthOfFieldEffect` in `Lighting` is used.
+- Only the first enabled `DepthOfFieldEffect` in `Lighting` and the camera is used.

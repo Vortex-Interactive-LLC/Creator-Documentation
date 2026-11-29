@@ -5,7 +5,7 @@ description: Blurs the whole screen.
 
 ## Summary
 
-A `BlurEffect` blurs everything on the screen. Put it in [`Lighting`](./lighting.md).
+A `BlurEffect` blurs everything on the screen. Put it in [`Lighting`](./lighting.md), or in `workspace.CurrentCamera` from a `LocalScript` to affect only that player.
 
 ```luau
 local blur = Instance.new("BlurEffect")
@@ -22,4 +22,4 @@ blur.Parent = game:GetService("Lighting")
 ## Notes
 
 - Blur does not draw on the OpenGL backend;
-- Only the first enabled `BlurEffect` in `Lighting` is used.
+- Only the first enabled `BlurEffect` in `Lighting` and the camera is used.

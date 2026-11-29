@@ -5,7 +5,7 @@ description: Makes bright parts of the screen glow.
 
 ## Summary
 
-A `BloomEffect` makes the brightest parts of the screen glow. Put it in [`Lighting`](./lighting.md).
+A `BloomEffect` makes the brightest parts of the screen glow. Put it in [`Lighting`](./lighting.md), or in `workspace.CurrentCamera` from a `LocalScript` to affect only that player.
 
 ```luau
 local bloom = Instance.new("BloomEffect")
@@ -25,4 +25,4 @@ bloom.Parent = game:GetService("Lighting")
 
 - Bloom only draws at the two highest graphics qualities, and not on the OpenGL backend;
 - Without a `BloomEffect`, those qualities still draw a default bloom that makes `Neon` and `ForceField` parts glow. Add a disabled `BloomEffect` to turn that off;
-- Only the first `BloomEffect` in `Lighting` is used.
+- Only the first `BloomEffect` in `Lighting` and the camera is used.

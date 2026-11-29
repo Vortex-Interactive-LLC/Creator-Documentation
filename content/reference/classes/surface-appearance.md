@@ -16,11 +16,15 @@ appearance.Parent = workspace.Statue
 ## Properties
 
 - `ColorMap` - `number`, the asset id of an [uploaded image](../../guides/meshes-and-textures.md) drawn on the mesh. When `0`, the mesh part's `TextureID` is used;
-- `MetalnessMap`, `NormalMap`, `RoughnessMap` - `number`, image asset ids. They are accepted and saved, but not drawn yet;
+- `NormalMap` - `number`, an image asset id of a tangent-space normal map that adds surface detail;
+- `MetalnessMap` - `number`, a grayscale image asset id. White is metal;
+- `RoughnessMap` - `number`, a grayscale image asset id. White is rough, black is shiny;
+- `Color` - [`Color3`](../datatypes/color3.md), tints the `ColorMap`. Defaults to white;
+- `AlphaMode` - `Enum.AlphaMode`. `Overlay` shows the part's `Color` through see-through areas of the `ColorMap` and is the default. `Transparency` cuts those areas out;
 - `Name`, `ClassName`, `Parent`.
 
 ## Notes
 
 - Only a `MeshPart` uses it. Inside any other part it does nothing;
 - Only the first `SurfaceAppearance` of a mesh part is used;
-- The image is drawn over the part's color, so see-through areas of the image show the part's `Color`.
+- A `Decal` or `Texture` on the same mesh part turns the normal, metalness and roughness maps off.

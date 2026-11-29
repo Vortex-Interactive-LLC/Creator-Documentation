@@ -11,15 +11,9 @@ Written by KingTasaz on August 28th, 2026
 -->
 
 ## Summary
-A `pointlight` must be the child of a [`part`](../classes/part.md), and uses its parent's position as its own.
+A `PointLight` lights the area around its parent. Put it in a [`Part`](./part.md) to light from the part's center, or in an [`Attachment`](./attachment.md) to light from the attachment's position and direction.
 
-There is currently no on/off switch for lights, but setting any of the color, brightness, or range values to 0 will have the desired effect.
-
-## Runtime scripting limitation
-
-`Instance.new("PointLight")` succeeds in both Script and LocalScript contexts, but produces a class shell that scripts cannot configure. It exposes generic Instance methods and a `Changed` signal, while the light-specific fields read as `nil`.
-
-`Brightness`, `Range`, `Enabled`, and `Shadows` are not settable. A PointLight can be parented to a Part and is then found by the Part's `FindFirstChild` and `GetChildren`, but its light properties cannot be set from a script. Configure lights in the editor.
+`Enabled` turns the light on and off. All of its properties can be changed from scripts.
 
 <details>
 <summary><b>Properties</b></summary>

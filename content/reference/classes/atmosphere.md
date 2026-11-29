@@ -19,7 +19,9 @@ atmosphere.Parent = game:GetService("Lighting")
 - `Density` - `number` from `0` to `1`. Higher values bring the haze closer. Defaults to `0.395`;
 - `Color` - [`Color3`](../datatypes/color3.md), the haze color. It is mixed with the sky color and darkens at night;
 - `Haze` - `number` from `0` to `10`, extra haze on top of `Density`. Defaults to `0`;
-- `Offset`, `Decay`, `Glare` - accepted and saved, but they do not change the picture yet;
+- `Decay` - [`Color3`](../datatypes/color3.md), the color of the sky away from the horizon. Defaults to `92, 60, 13`;
+- `Glare` - `number` from `0` to `10`, a brighter glow around the sun. Defaults to `0`;
+- `Offset` - `number` from `0` to `1`, pushes the haze further away so distant objects stand out. Defaults to `0`;
 - `Name`, `ClassName`, `Parent`.
 
 ## Notes

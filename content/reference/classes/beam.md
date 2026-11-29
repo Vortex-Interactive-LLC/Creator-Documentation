@@ -31,6 +31,8 @@ beam.Parent = workspace
 - `Segments` - `number` from `1` to `300`, how smooth the curve is. Defaults to `10`;
 - `FaceCamera` - `boolean`, turns the ribbon to face the camera. Defaults to `false`;
 - `LightEmission` - `number` from `0` to `1`, `1` adds the color to what is behind it. Defaults to `0`;
+- `Brightness` - `number` from `0` to `1000`, multiplies the color. Defaults to `1`;
+- `LightInfluence` - `number` from `0` to `1`, how much the scene's lighting darkens or brightens the beam. Defaults to `0`;
 - `Texture` - `number`, the asset id of an [uploaded image](../../guides/meshes-and-textures.md). Defaults to `0`, which draws nothing;
 - `TextureLength` - `number`, studs per repeat of the texture. Defaults to `1`;
 - `TextureMode` - `Enum.TextureMode`, `Stretch`, `Wrap` or `Static`. Defaults to `Stretch`;
