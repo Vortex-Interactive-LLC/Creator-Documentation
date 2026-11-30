@@ -23,7 +23,7 @@ MarketplaceService:PromptPurchase(player, 1234)
 - `UserOwnsGamePassAsync(user: Player | number, gamePassId: number): boolean` - returns whether the user owns the gamepass. `user` is a user id or a player. In a `LocalScript`, only the local player can be checked. Yields;
 - `PromptConsumablePurchase(player: Player, consumableId: number)` - opens the purchase window for a consumable and returns immediately. The prompt finishes with `unavailable` if `ProcessConsumableReceipt` is not set. `PromptProductPurchase` is the same method;
 - `GetConsumableInfo(consumableId: number): table` - describes a consumable, returning the same table as `GetProductInfo` with `Enum.InfoType.Consumable`. Raises an error if it does not exist. Server only. Yields;
-- `GetConsumablesAsync(): Instance` - returns a pages object for the game's consumables on sale. `GetCurrentPage()` returns an array of tables with `ConsumableId`, `Name`, `Description`, and `PriceInVolts`. Entries also have `ProductId` and `DeveloperProductId`, the same as `ConsumableId`. `GetDeveloperProductsAsync` is the same method. Server only. Yields.
+- `GetConsumablesAsync(): ConsumablePages` - returns a [`ConsumablePages`](../datatypes/consumable-pages.md) for the game's consumables on sale. `GetDeveloperProductsAsync` is the same method. Server only. Yields.
 
 ## Callbacks
 

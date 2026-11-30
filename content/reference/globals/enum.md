@@ -30,10 +30,6 @@ print(Enum.KeyCode:FromName("Space"))
 
 `Overlay`, `Transparency`
 
-### AnimationPriority
-
-`Action`, `Action2`, `Action3`, `Action4`, `Core`, `Idle`, `Movement`
-
 ### ApplyStrokeMode
 
 `Border`, `Contextual`
