@@ -18,12 +18,12 @@ grid.Parent = frame
 
 - `CellSize` - [`UDim2`](../datatypes/udim2.md), the size of each cell, with scale taken from the parent's size. Defaults to `0, 100, 0, 100`;
 - `CellPadding` - [`UDim2`](../datatypes/udim2.md), the gap between cells. Defaults to `0, 5, 0, 5`;
-- `FillDirection` - `Enum.FillDirection`: `Horizontal` fills a row before starting the next, `Vertical` fills a column before starting the next. Defaults to `Horizontal`;
+- `FillDirection` - [`Enum.FillDirection`](../globals/enum.md): `Horizontal` fills a row before starting the next, `Vertical` fills a column before starting the next. Defaults to `Horizontal`;
 - `FillDirectionMaxCells` - `number`, the most cells on a line. `0` means as many as fit. Defaults to `0`;
-- `StartCorner` - `Enum.StartCorner`: `TopLeft`, `TopRight`, `BottomLeft`, or `BottomRight`. The corner the first cell goes in. Defaults to `TopLeft`;
-- `HorizontalAlignment` - `Enum.HorizontalAlignment`: `Left`, `Center`, or `Right`. Aligns each line, or the whole grid, along the horizontal axis. Defaults to `Left`;
-- `VerticalAlignment` - `Enum.VerticalAlignment`: `Top`, `Center`, or `Bottom`. Defaults to `Top`;
-- `SortOrder` - `Enum.SortOrder`: `LayoutOrder` sorts by each child's `LayoutOrder`, `Name` sorts by name. Defaults to `LayoutOrder`;
+- `StartCorner` - [`Enum.StartCorner`](../globals/enum.md): `TopLeft`, `TopRight`, `BottomLeft`, or `BottomRight`. The corner the first cell goes in. Defaults to `TopLeft`;
+- `HorizontalAlignment` - [`Enum.HorizontalAlignment`](../globals/enum.md): `Left`, `Center`, or `Right`. Aligns each line, or the whole grid, along the horizontal axis. Defaults to `Left`;
+- `VerticalAlignment` - [`Enum.VerticalAlignment`](../globals/enum.md): `Top`, `Center`, or `Bottom`. Defaults to `Top`;
+- `SortOrder` - [`Enum.SortOrder`](../globals/enum.md): `LayoutOrder` sorts by each child's `LayoutOrder`, `Name` sorts by name. Defaults to `LayoutOrder`;
 - `Name`, `ClassName`, `Parent`.
 
 A [`UISizeConstraint`](./ui-size-constraint.md) or [`UIAspectRatioConstraint`](./ui-aspect-ratio-constraint.md) inside a child can make it smaller than its cell. If a frame has both a `UIListLayout` and a `UIGridLayout`, the list is used.

@@ -2,23 +2,23 @@
 title: Sandbox Limits
 description: The globals and system APIs that scripts cannot use.
 ---
-> [!Summary]
-> Sandbox limits define which globals and system APIs are unavailable inside Vortex scripts. These restrictions help keep scripts safe and predictable while you build gameplay logic.
 
-## No dynamic code or filesystem access
+## Summary
 
-Both Script and LocalScript have no `load`, `loadstring`, `loadfile`, `dofile`, `io`, `package`, `debug`, `bit32`, `buffer`, `utf8`, or `vector` global. The `shared` global is also absent. `require` is available for loading ModuleScripts.
+Scripts run in a sandbox. They can use the standard Luau libraries and the Vortex API, and cannot read files, load native code, or make network requests.
 
-The `os` library only provides `os.time`, `os.clock`, `os.date`, and `os.difftime`.
+## Libraries
 
-Executor-style filesystem and hook globals are unavailable: `readfile`, `writefile`, `appendfile`, `listfiles`, `isfile`, `isfolder`, `makefolder`, `delfile`, `getgenv`, `getrenv`, `getgc`, and `hookfunction` all read as `nil`.
+- The standard Luau libraries are available. See [Runtime standard libraries](../reference/globals/legacy.md);
+- `io` and `package` do not exist, and `os` has only `os.time`, `os.clock`, `os.date`, and `os.difftime`;
+- `require` loads only [`ModuleScript`](../reference/classes/modulescript.md) instances.
 
-## No privileged game entry points
+## Services
 
-`game.HttpGet`, `game.HttpPost`, `game.GetObjects`, `game.Loaded`, and `Instance.fromExisting` are unavailable. `HttpService`, `TeleportService`, and `InsertService` are not valid services in either execution context. [`DataStoreService`](../reference/classes/data-store-service.md) and [`MarketplaceService`](../reference/classes/marketplace-service.md) are valid, but only in server Scripts.
+- `HttpService`, `TeleportService`, and `InsertService` do not exist. `game:GetService` raises an error for them;
+- [`DataStoreService`](../reference/classes/data-store-service.md), [`BadgeService`](../reference/classes/badge-service.md), and most of [`MarketplaceService`](../reference/classes/marketplace-service.md) work only in a server `Script`;
+- The `Instance` global has only `Instance.new`.
 
-## Available reflection helpers
+## Limits
 
-`_G` is a table. The Lua helpers `getmetatable`, `setmetatable`, `rawget`, `rawset`, `rawequal`, and `rawlen` are exposed. `getfenv`, `setfenv`, `newproxy`, and `collectgarbage` are not available.
-
-Their presence does not establish access outside the Vortex runtime sandbox. Treat scripts as isolated from the filesystem, arbitrary code loading, external networking, and privileged services.
+- Each script's memory and run time are limited. A script that runs too long without yielding is stopped with an error.

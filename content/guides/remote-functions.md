@@ -2,15 +2,32 @@
 title: Remote Functions
 description: Current RemoteFunction support and limitations in Vortex.
 ---
-> [!Summary]
-> RemoteFunctions let a client request information or a result from the server. Use them for request-response flows. Instance arguments are not supported.
 
-## Current support
+## Summary
 
-An editor-authored [`RemoteFunction`](../reference/classes/remote-function.md) in [`ReplicatedStorage`](../reference/classes/replicated-storage.md) exposes `InvokeServer` to a LocalScript. A server Script can assign `OnServerInvoke`.
+A [`RemoteFunction`](../reference/classes/remote-function.md) lets a client call a function on the server and wait for its result. The server can also call a function on one client.
 
-Instance arguments are not supported: invoking with `LocalPlayer` fails before delivery with an "Instances cannot be sent" runtime error.
+## Calling the server
 
-## Practical guidance
+Put a `RemoteFunction` in [`ReplicatedStorage`](../reference/classes/replicated-storage.md). The server sets `OnServerInvoke`, and a `LocalScript` calls `InvokeServer`. The calling player is the first argument on the server.
 
-Prefer an editor-authored [`RemoteEvent`](../reference/classes/remote-event.md) with primitive payloads when one-way client-to-server communication is sufficient. The `OnServerEvent` handler of a `RemoteEvent` receives the `Player` who fired it as its first argument.
+```luau
+-- Script
+local getCoins = game:GetService("ReplicatedStorage"):WaitForChild("GetCoins")
+
+getCoins.OnServerInvoke = function(player)
+	return player:GetAttribute("Coins") or 0
+end
+```
+
+```luau
+-- LocalScript
+local getCoins = game:GetService("ReplicatedStorage"):WaitForChild("GetCoins")
+print("coins:", getCoins:InvokeServer())
+```
+
+## Notes
+
+- `InvokeServer` yields until the server returns. A call made before `OnServerInvoke` is set waits for it;
+- An error inside `OnServerInvoke` is raised from `InvokeServer`;
+- For one-way messages, use a [`RemoteEvent`](./remote-events.md).

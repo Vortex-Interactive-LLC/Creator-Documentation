@@ -17,12 +17,12 @@ smoke.Parent = workspace.Chimney
 
 ## Properties
 
-- `Color` - [`Color3`](../datatypes/color3.md), defaults to grey;
+- `Color` - [`Color3`](../datatypes/color3.md), the color of the smoke. Defaults to gray;
 - `Opacity` - `number` from `0` to `1`, how solid the smoke is. Defaults to `0.5`;
 - `RiseVelocity` - `number` from `-25` to `25`, how fast the smoke rises. Negative values sink. Defaults to `1`;
-- `Size` - `number` from `0.1` to `100`, defaults to `1`;
-- `Enabled` - `boolean`, defaults to `true`;
-- `TimeScale` - `number` from `0` to `100`, speed of the effect. Defaults to `1`;
+- `Size` - `number` from `0.1` to `100`, the size of the puffs. Defaults to `1`;
+- `Enabled` - `boolean`, whether the effect is shown. Defaults to `true`;
+- `TimeScale` - `number` from `0` to `100`, the speed of the effect. Defaults to `1`;
 - `Name`, `ClassName`, `Parent`.
 
 ## Notes

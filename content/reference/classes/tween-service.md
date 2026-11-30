@@ -1,44 +1,33 @@
 ---
 title: TweenService
-description: Creates Tween objects for instance-property animation.
+description: A service that animates properties over time.
 ---
-
 <!-- 
 TweenService
-
 Written by CNK on August 30th, 2026.
 -->
 
 ## Summary
 
-`TweenService` is a service used to create tweens. A tween is a smooth interpolation between two states over a period of time.
+`TweenService` creates a [`Tween`](../datatypes/tween.md) that changes properties of an instance from their current values to goal values over time. See the [Tweening guide](../../guides/tweening.md).
 
-`TweenService` is available through `game:GetService("TweenService")`. See the [Tweening guide](../../guides/tweening.md) for a walkthrough.
+```luau
+local TweenService = game:GetService("TweenService")
 
-<details>
-<summary><b>Methods</b></summary>
-
-Methods of `TweenService`.
-<br><br>
-
-* [Create(instance: `Instance`, tweenInfo: `TweenInfo`, goals: `{[string]: any}`)](#createinstance-instance-tweeninfo-tweeninfo-goals-stringany): `Tween`
-
-</details>
+local part = workspace.Door
+local info = TweenInfo.new(2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local tween = TweenService:Create(part, info, {
+	Position = part.Position + Vector3.new(0, 10, 0),
+	Color = Color3.fromRGB(255, 100, 0),
+})
+tween:Play()
+```
 
 ## Methods
 
-### Create(instance: `Instance`, tweenInfo: `TweenInfo?`, goals: `{[string]: any}`)
+- `Create(instance: Instance, info: TweenInfo?, goals: { [string]: any }): Tween` - returns a tween that moves each property named in `goals` to its value. The tween does not start until `Play` is called. `info` defaults to `TweenInfo.new()`. See [`TweenInfo`](../datatypes/tween-info.md).
 
-> [`Tween`](../datatypes/tween.md)
-> 
-> Returns a tween based on the given instance, tween information, and goals. The tween can be played with `Tween:Play()`. 
-> 
-> An example of the `goals` table:
-> ```luau
-> -- This table uses interpolatable property names as the keys
-> -- and the values are the desired values of those properties.
-> local goals = {
->   Position = part.Position + Vector3.new(0, 10, 0),
->   Color = Color3.fromRGB(255, 100, 0),
-> }
-> ```
+## Notes
+
+- `Create` raises an error if a property in `goals` does not exist, is read-only, or has a goal value of a different type;
+- Numbers, `Vector3`, `Color3`, `UDim`, `UDim2`, and `CFrame` values change smoothly. Other values change to the goal when the tween ends.

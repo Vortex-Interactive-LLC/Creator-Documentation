@@ -5,9 +5,9 @@ description: A two-dimensional vector.
 
 ## Summary
 
-A pair of numbers, used for screen positions and sizes such as the mouse location and the camera's viewport size.
+A `Vector2` holds `X` and `Y`. It represents screen positions and sizes, such as the mouse location and the camera's viewport size.
 
-```lua
+```luau
 local v = Vector2.new(3, 4)
 print(v.Magnitude) --> 5
 print(v.Unit)      --> 0.6, 0.8
@@ -15,28 +15,34 @@ print(v.Unit)      --> 0.6, 0.8
 
 ## Constructors
 
-- `Vector2.new(x: number, y: number)` - creates a vector. With no arguments it is `0, 0`.
+- `Vector2.new(x: number?, y: number?): Vector2` - returns a vector. Missing components are `0`.
 
 ## Constants
 
 - `Vector2.zero` - `0, 0`;
 - `Vector2.one` - `1, 1`;
-- `Vector2.xAxis` - `1, 0`;
-- `Vector2.yAxis` - `0, 1`.
+- `Vector2.xAxis`, `Vector2.yAxis` - `1, 0` and `0, 1`.
 
 ## Properties
 
-- `X`, `Y` - the components. Lowercase `x` and `y` also work;
-- `Magnitude` - the length of the vector;
-- `Unit` - the vector with a length of 1. The unit of a zero vector is `Vector2.zero`.
+- `X`, `Y` - `number`, the components. `x` and `y` are the same;
+- `Magnitude` - `number`, the length of the vector;
+- `Unit` - `Vector2`, the vector with a length of `1` in the same direction. `Vector2.zero` for a zero vector.
 
 ## Methods
 
-- `Dot(other: Vector2): number` - the dot product;
-- `Lerp(other: Vector2, alpha: number): Vector2` - interpolates between the two vectors.
+- `Dot(other: Vector2): number` - returns the dot product;
+- `Cross(other: Vector2): number` - returns the 2D cross product, `X * other.Y - Y * other.X`;
+- `Lerp(goal: Vector2, alpha: number): Vector2` - returns the vector `alpha` of the way to `goal`;
+- `Angle(other: Vector2, signed: boolean?): number` - returns the angle between the vectors in radians. When `signed` is `true`, the angle has the sign of `Cross(other)`;
+- `FuzzyEq(other: Vector2, epsilon: number?): boolean` - returns whether each component is within `epsilon` of `other`;
+- `Abs(): Vector2`, `Ceil(): Vector2`, `Floor(): Vector2`, `Sign(): Vector2` - apply the math function to each component;
+- `Max(...: Vector2): Vector2`, `Min(...: Vector2): Vector2` - return the largest or smallest value of each component.
 
 ## Operators
 
-`+` and `-` between two vectors, `*` and `/` by a number or component by component with another vector, unary `-`, and `==`. Adding a plain number to a vector raises an error.
-
-A `Vector2` can be sent through a `RemoteEvent`. See [Remote Events](../../guides/remote-events.md).
+- `Vector2 + Vector2`, `Vector2 - Vector2` - add or subtract each component;
+- `Vector2 * Vector2`, `Vector2 / Vector2` - multiply or divide each component;
+- `Vector2 * number`, `Vector2 / number` - multiply or divide every component by the number;
+- `-Vector2` - negates every component;
+- `Vector2 == Vector2` - returns whether every component is equal.

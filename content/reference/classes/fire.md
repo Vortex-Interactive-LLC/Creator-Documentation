@@ -21,9 +21,9 @@ fire.Parent = workspace.Torch
 - `Color` - [`Color3`](../datatypes/color3.md), the main flame color. Defaults to orange;
 - `SecondaryColor` - [`Color3`](../datatypes/color3.md), the color the flame fades to. Defaults to a dark red-brown;
 - `Heat` - `number` from `-25` to `25`, how fast the flame rises. Defaults to `9`;
-- `Size` - `number` from `2` to `30`, how big the flame is. Defaults to `5`;
-- `Enabled` - `boolean`, defaults to `true`;
-- `TimeScale` - `number` from `0` to `100`, speed of the effect. Defaults to `1`;
+- `Size` - `number` from `2` to `30`, the size of the flame. Defaults to `5`;
+- `Enabled` - `boolean`, whether the effect is shown. Defaults to `true`;
+- `TimeScale` - `number` from `0` to `100`, the speed of the effect. Defaults to `1`;
 - `Name`, `ClassName`, `Parent`.
 
 ## Notes

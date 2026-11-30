@@ -2,7 +2,7 @@
 title: Physics Movers
 description: Push, steer, and hold unanchored parts with BodyVelocity, BodyPosition, forces, and torques.
 ---
-Physics movers are objects you place inside an unanchored `Part` to make physics push it. They are applied continuously while they are parented to the part.
+Physics movers push or spin an unanchored part through the physics simulation. They act every physics step while they are in place.
 
 ```luau
 local part = Instance.new("Part")
@@ -27,7 +27,7 @@ Movers act on the unanchored part they are inside. The velocity and position mov
 | [`VectorForce`](../reference/classes/vector-force.md) | Applies a constant force at an [`Attachment`](../reference/classes/attachment.md). | `Force` (`1000, 0, 0`), `Attachment0`, `Attachment1`, `RelativeTo`, `ApplyAtCenterOfMass`, `Enabled` |
 | [`Torque`](../reference/classes/torque.md) | Applies a constant torque on the part of an [`Attachment`](../reference/classes/attachment.md). | `Torque` (`0, 0, 0`), `Attachment0`, `Attachment1`, `RelativeTo`, `Enabled` |
 
-`P` controls how strongly the mover corrects toward its target, and `D` how strongly `BodyPosition` resists motion. `MaxForce` and `MaxTorque` limit the effort per axis. 
+`P` controls how strongly the mover corrects toward its target, and `D` how strongly `BodyPosition` resists motion. `MaxForce` and `MaxTorque` limit the effort per axis.
 
 ```luau
 local attachment = Instance.new("Attachment")
@@ -52,4 +52,4 @@ hold.Parent = part
 ```
 
 > [!NOTE]
-> Moving a part with movers is different from moving it by setting `Position` or by tweening it. Movers go through the physics simulation, so the part collides with other parts along the way. See [Tweening](tweening.md) for scripted motion.
+> Moving a part with movers is different from moving it by setting `Position` or by tweening it. Movers go through the physics simulation, so the part collides with other parts along the way. See [Tweening](./tweening.md) for scripted motion.

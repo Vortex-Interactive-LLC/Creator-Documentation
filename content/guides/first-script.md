@@ -10,28 +10,28 @@ Revision 2
 Written by Kindtracker on August 29th, 2026
 -->
 
-Let's make a Hello World script. Create a script in ServerScriptService. You will see:
-```lua
+This guide makes a script that prints a message and creates a part. In Vortex Studio, add a `Script` to `ServerScriptService`. A new script contains:
+```luau
 print("Hello, world!")
 ```
-Then playtest the game. You will see "Hello, world!" in the output. Now, let's spawn a part in Workspace.
+Playtest the game, and `Hello, world!` appears in the output. Next, create a part:
 
-```lua
+```luau
 local part = Instance.new("Part")
 ```
-We need to put it in Workspace.
-```lua
+A part is drawn only in the `Workspace`, so set its parent:
+```luau
 part.Parent = workspace
 ```
-We made a part! Let’s change its position, size, name, and color!
-```lua
+Then set its name, size, position, and color:
+```luau
 part.Name = "MyPart"
 part.Size = Vector3.new(2, 2, 2)
 part.Position = Vector3.new(0, 10, 0)
 part.Color = Color3.fromRGB(192, 32, 12)
 part.Anchored = false
 ```
-Playtest your game and you will see a red part named "MyPart" with a size of `2, 2, 2` and Anchored property set to false.
+Playtest again to see a red part named `MyPart` of size `2, 2, 2`, which falls because `Anchored` is `false`.
 
-[`workspace`](../reference/classes/workspace.md) is a built-in shortcut for the Workspace service. However, other services don't have built-in shortcuts, so you need to use `game:GetService(serviceName: string)` to access them.
+The [`workspace`](../reference/classes/workspace.md) global is the `Workspace` service. Other services are found with `game:GetService("ServiceName")`.
 

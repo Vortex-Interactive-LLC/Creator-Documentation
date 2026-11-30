@@ -5,9 +5,7 @@ description: A service whose tools are copied into every player's backpack.
 
 ## Summary
 
-Tools placed inside `StarterPack` are copied into each player's [`Backpack`](./backpack.md) when they join and every time they respawn. Get it with `game:GetService("StarterPack")`. See the [Tools & the Backpack guide](../../guides/tools-and-backpack.md).
-
-### Example
+Every archivable child of `StarterPack`, such as a [`Tool`](./tool.md), is copied into each player's [`Backpack`](./backpack.md) when they join and each time they respawn. See the [Tools & the Backpack guide](../../guides/tools-and-backpack.md).
 
 ```luau
 local tool = Instance.new("Tool")

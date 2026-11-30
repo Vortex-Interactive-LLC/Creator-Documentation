@@ -15,12 +15,12 @@ appearance.Parent = workspace.Statue
 
 ## Properties
 
-- `ColorMap` - `number`, the asset id of an [uploaded image](../../guides/meshes-and-textures.md) drawn on the mesh. When `0`, the mesh part's `TextureID` is used;
-- `NormalMap` - `number`, an image asset id of a tangent-space normal map that adds surface detail;
-- `MetalnessMap` - `number`, a grayscale image asset id. White is metal;
-- `RoughnessMap` - `number`, a grayscale image asset id. White is rough, black is shiny;
-- `Color` - [`Color3`](../datatypes/color3.md), tints the `ColorMap`. Defaults to white;
-- `AlphaMode` - `Enum.AlphaMode`. `Overlay` shows the part's `Color` through see-through areas of the `ColorMap` and is the default. `Transparency` cuts those areas out;
+- `ColorMap` - `number`, the asset id of an [uploaded image](../../guides/meshes-and-textures.md) drawn on the mesh. When `0`, the mesh part's `TextureID` is used. Defaults to `0`;
+- `NormalMap` - `number`, the image asset id of a tangent-space normal map. Defaults to `0`;
+- `MetalnessMap` - `number`, the image asset id of a grayscale map where white is metal. Defaults to `0`;
+- `RoughnessMap` - `number`, the image asset id of a grayscale map where white is rough and black is shiny. Defaults to `0`;
+- `Color` - [`Color3`](../datatypes/color3.md), multiplied with the `ColorMap`. Defaults to white;
+- `AlphaMode` - [`Enum.AlphaMode`](../globals/enum.md). `Overlay` shows the part's `Color` through see-through areas of the `ColorMap`, and `Transparency` cuts those areas out. Defaults to `Overlay`;
 - `Name`, `ClassName`, `Parent`.
 
 ## Notes

@@ -1,14 +1,21 @@
 ---
 title: ServerScriptService
-description: The service surface for editor-authored server Scripts.
+description: The service that holds server scripts.
 ---
 
 ## Summary
 
-`ServerScriptService` is a service used to store and run editor-authored server Scripts. Scripts placed here execute on the server and are not intended to run on the client.
+`ServerScriptService` holds [`Script`](./script.md) objects that run on the server. Its contents are not sent to clients, so a client sees it empty.
 
-## Runtime support
+```luau
+local ServerScriptService = game:GetService("ServerScriptService")
+for _, script in ServerScriptService:GetChildren() do
+	print(script.Name)
+end
+```
 
-`game:GetService("ServerScriptService")` is available in both Script and LocalScript contexts. It exposes `FindFirstChild`, `GetChildren`, and `WaitForChild`.
+## Notes
 
-Place server Scripts in the editor. A `Script` created at runtime has no `Source`, so it cannot run code.
+- A `Script` runs while it is in `ServerScriptService` or the `Workspace`. A `LocalScript` does not run here;
+- [`ModuleScript`](./modulescript.md) objects here can be required only by server scripts;
+- It has the properties and methods of an [`Instance`](./instance.md).

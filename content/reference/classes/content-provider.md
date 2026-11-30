@@ -5,9 +5,7 @@ description: Waits for assets to be ready before you use them.
 
 ## Summary
 
-Get the service with `game:GetService("ContentProvider")`. It is available in server and client scripts.
-
-### Example
+`ContentProvider` waits for assets to load. It works in a `Script` and a `LocalScript`.
 
 ```luau
 local ContentProvider = game:GetService("ContentProvider")
@@ -27,9 +25,8 @@ print("ready")
 
 ## Properties
 
-- `RequestQueueSize` - `number`, always `0`;
-- `Name` - `"ContentProvider"`;
-- `ClassName` - `"ContentProvider"`.
+- `RequestQueueSize` - `number`, read-only, always `0`;
+- `Name`, `ClassName`, `Parent`.
 
 ## Methods
 

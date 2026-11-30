@@ -9,99 +9,31 @@ Written by CNK (Vortex IG. CNK) on Aug 30th, 2026 based on actual code.
 
 ## Summary
 
-> If you are looking to construct a tween, reference [TweenService](../classes/tween-service.md). Then come back here after your tween has been created.
+A `Tween` changes properties of an instance over time. [`TweenService:Create`](../classes/tween-service.md) returns one. See the [Tweening guide](../../guides/tweening.md).
 
-<details>
-<summary><b>Properties</b></summary>
-
-Properties of a `Tween`.
-<br><br>
-
-* [Instance](#instance): `Instance`
-* [PlaybackState](#playbackstate): `Enum.PlaybackState`
-
-</details>
-
-<details>
-<summary><b>Methods</b></summary>
-
-Methods of a `Tween`.
-<br><br>
-
-* [Play()](#play): `nil`
-* [Pause()](#pause): `nil`
-* [Cancel()](#cancel): `nil`
-
-</details>
-<details>
-<summary><b>Events</b></summary>
-<br><br>
-
-* [Completed](#completedplaybackstate-enumplaybackstate)
-
-</details>
+```luau
+local tween = TweenService:Create(part, TweenInfo.new(1), { Transparency = 1 })
+tween.Completed:Connect(function(state)
+	print(state)
+end)
+tween:Play()
+```
 
 ## Properties
 
-
-### Instance
-
-> `Instance`
->
-> The object which the tween would act upon.
-
-<br/>
-
-### PlaybackState
-
-> `Enum.PlaybackState`
->
-> The current state of the tween.
-> 
-> #### Examples:
-> * `Enum.PlaybackState.Playing` - When the tween is active.
-> * `Enum.PlaybackState.Cancelled` - If the tween was cancelled before it finished.
-> * Reference `Enum.PlaybackState` for more states.
-
-<br/>
+- `Instance` - [`Instance`](../classes/instance.md), read-only, the instance the tween changes;
+- `PlaybackState` - `Enum.PlaybackState`, read-only, the current state, such as `Begin`, `Playing`, `Paused`, `Completed`, or `Cancelled`.
 
 ## Methods
 
+- `Play()` - starts the tween, or continues it after `Pause`. After `Cancel` or `Completed`, it starts over;
+- `Pause()` - stops the tween where it is. `Play` continues it;
+- `Cancel()` - stops the tween and leaves the properties at their current values. The next `Play` starts from the beginning.
 
-### Play()
+## Signals
 
+- `Completed(state: Enum.PlaybackState)` - fires when the tween finishes or is cancelled, with `Completed` or `Cancelled`.
 
-> Triggers the tween to start/continue playing.
+## Notes
 
-<br/>
-
-### Pause()
-
-> Pauses the tween where it is at and will continue once `Tween:Play()` is called again.
-
-<br/>
-
-### Cancel()
-
-> Stops the tween where it is at and resets the tween to the start position.
-
-<br/>
-
-## Events
-
-### .Completed(playbackState: `Enum.PlaybackState`)
-
-> Fires when the tween finishes, whether it completed naturally or was stopped early with [`Cancel()`](#cancel).
->
-> The connected function receives one argument: the resulting `Enum.PlaybackState`, either `Completed` or `Cancelled`.
->
-> ```luau
-> -- Example of the `Completed` signal being used.
-> myTween.Completed:Connect(function(playbackState)
->     if playbackState == Enum.PlaybackState.Completed then
->         print("Tween finished naturally")
->     end
-> end)
-> ```
-
-<br/>
+- Starting a tween on a property that another tween is changing cancels the other tween.

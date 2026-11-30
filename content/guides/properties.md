@@ -2,35 +2,34 @@
 title: Properties
 description: Read and write instance properties safely in Vortex.
 ---
-> [!Summary]
-> Properties are values stored on an Instance, and you read or write them with dot syntax. Some properties are always available, while others may be optional or restricted by runtime rules.
+
+## Summary
+
+Properties are the values stored on an instance, such as a part's `Size` or a light's `Color`. Each class has its own properties, listed on its reference page.
 
 ## Reading and writing
 
-Properties are read with dot syntax and written with assignment. The available properties depend on the instance class and, for character state, on runtime authority rules.
-```lua
+Properties are read with dot syntax and written with assignment.
+
+```luau
 local part = Instance.new("Part")
 part.Transparency = 0.5
-print(part.Transparency) -- 0.5
-part:Destroy()
+print(part.Transparency) --> 0.5
 ```
 
-Parts have writable appearance, transform, collision, anchoring, and name properties. A live character is more restricted: the root part's `Size` is read-only, and some character state is server-authoritative, so client writes to it are rejected.
+Read-only properties, such as `ClassName`, raise an error when assigned. A value of the wrong type also raises an error, and numbers outside a property's range are clamped.
 
-## Checking optional properties
+## Children and unknown names
 
-Vortex commonly returns `nil` for an unsupported property rather than raising an error on the read. Use `pcall` when a property may be inaccessible or when distinguishing between an unavailable member and a failed read matters.
+Reading a name that is not a property or method returns the child with that name. When there is no such child, it raises an error. `FindFirstChild` returns `nil` instead.
 
-```lua
-local ok, value = pcall(function()
-    return object.SomeOptionalProperty
-end)
-
-if ok and value ~= nil then
-    print(value)
+```luau
+local door = workspace:FindFirstChild("Door")
+if door then
+	print(door.Name)
 end
 ```
 
 ## Change signals
 
-`Changed`, `GetPropertyChangedSignal`, and `GetAttributeChangedSignal` fire when a property or attribute changes, whether or not the instance has a parent yet. Assigning the value a property already holds does not fire them. See [Signals](../reference/datatypes/signal.md) and [Attributes](./attributes.md).
+`Changed`, `GetPropertyChangedSignal`, and `GetAttributeChangedSignal` fire when a property or attribute changes, whether or not the instance has a parent. Assigning the value a property already holds does not fire them. See [Signals](../reference/datatypes/signal.md) and [Attributes](./attributes.md).

@@ -1,82 +1,34 @@
 ---
 title: task
-description: Runtime task scheduling helpers.
+description: Functions that schedule and pause threads.
 ---
 
 ## Summary
 
-<details>
-<summary><b>Functions</b></summary>
-Runtime task scheduling helpers.
-<br><br>
+The `task` library runs functions later or alongside the current code, and pauses the current thread.
 
-- [defer](#defer): queues a callback for a later scheduler cycle.
-- [delay](#delay): queues a callback after a duration.
-- [spawn](#spawn): runs a callback as soon as the scheduler can run it.
-- [wait](#wait): yields the current thread until the scheduler resumes it.
+```luau
+task.spawn(function()
+	print("runs now")
+end)
 
-</details>
+task.delay(2, function()
+	print("runs after 2 seconds")
+end)
+
+local elapsed = task.wait(1)
+print(elapsed)
+```
 
 ## Functions
 
-### defer()
-
-```luau
-task.defer(callback: Function, ...: any)
-```
-
-Queues `callback` to run in a later scheduler cycle without yielding the calling thread. Extra arguments are passed to `callback`.
-
-#### Parameters
-
-- `callback`: `Function` — the function to schedule.
-- `...`: `any` — optional arguments passed to `callback`.
-
-### delay()
-
-```luau
-task.delay(duration: Number, callback: Function, ...: any)
-```
-
-Queues `callback` to run after `duration` seconds. Extra arguments are passed to `callback`.
-
-#### Parameters
-
-- `duration`: `Number` — the delay, in seconds.
-- `callback`: `Function` — the function to schedule.
-- `...`: `any` — optional arguments passed to `callback`.
-
-### spawn()
-
-```luau
-task.spawn(callback: Function, ...: any)
-```
-
-Schedules `callback` to run as soon as possible without yielding the calling thread. Extra arguments are passed to `callback`.
-
-#### Parameters
-
-- `callback`: `Function` — the function to schedule.
-- `...`: `any` — optional arguments passed to `callback`.
-
-### wait()
-
-```luau
-task.wait(duration: Number?): Number
-```
-
-Yields the current thread until the scheduler resumes it, or until at least `duration` seconds have elapsed when a duration is supplied. Returns the elapsed time.
-
-#### Parameters
-
-- `duration`: `Number?` — an optional duration to wait, in seconds.
-
-## Availability
-
-`task.defer`, `task.delay`, `task.spawn`, `task.wait`, and `task.cancel` are available in both `Script` and `LocalScript`.
+- `task.spawn(callback: function | thread, ...: any): thread` - runs `callback` with the arguments right away, before the calling code continues, and returns its thread;
+- `task.defer(callback: function | thread, ...: any): thread` - runs `callback` with the arguments later in the same frame, and returns its thread;
+- `task.delay(duration: number, callback: function | thread, ...: any): thread` - runs `callback` with the arguments after `duration` seconds, and returns its thread;
+- `task.wait(duration: number?): number` - yields for at least `duration` seconds, or until the next frame when `duration` is missing or `0`. Returns the seconds that passed;
+- `task.cancel(thread: thread)` - stops a thread so it does not run or resume.
 
 ## Notes
 
-`task.spawn` runs the callback immediately, before the calling code continues. `task.defer` and `task.delay(0, callback)` run on the next scheduler cycle, before a following `task.wait()` returns. `task.wait()` returns the elapsed time in seconds.
-
-`task.cancel(thread)` cancels a thread returned by `task.delay` before it runs. `task.desynchronize` and `task.synchronize` are not exposed.
+- A `duration` must be finite. Negative durations count as `0`;
+- The globals `wait`, `delay`, and `spawn` are also available. `wait` and `delay` match `task.wait` and `task.delay`, and `spawn` matches `task.defer`.

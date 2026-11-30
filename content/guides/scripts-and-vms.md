@@ -3,47 +3,30 @@ title: Scripts and VMs
 description: Learn how scripts execute Luau code and interact with the Vortex engine at runtime.
 ---
 
-> [!Summary]
-> Scripts hold Luau source code that the engine executes through the Luau virtual machine. The VM compiles script code into bytecode, runs it at runtime, and lets it interact with the game through engine APIs.
+## Summary
 
-### Scripts
+Scripts hold Luau code. The engine compiles each script to bytecode and runs it in a Luau virtual machine (VM), and the code changes the game through the Vortex API.
 
-> A script is a container that holds Luau source code. Scripts are used to define gameplay logic and interact with the engine.
+## Script types
 
-> Here's a simple example:
+| Class | Runs on | Runs while it is in |
+| --- | --- | --- |
+| [`Script`](../reference/classes/script.md) | the server | the `Workspace`, `ServerScriptService`, or a tool in a player's `Backpack` |
+| [`LocalScript`](../reference/classes/localscript.md) | each player's client | `StarterPlayerScripts`, or the local player's character, `PlayerGui`, or `Backpack` |
+| [`ModuleScript`](../reference/classes/modulescript.md) | the side that calls `require` | runs only when required |
 
-```lua
+```luau
 local part = Instance.new("Part")
-part.Parent = game.Workspace
+part.Parent = workspace
 ```
 
-> [!NOTE]
-> Although this example only creates an instance and assigns its parent, scripts can be used to implement significantly more complex gameplay systems and engine interactions.
+## Execution
 
-> The source code stored within a script is not executed directly by the script container. Instead, the engine passes the source code to the Luau runtime, where it is compiled and executed by the Luau Virtual Machine (VM).
+- The server runs every `Script` in one VM, and each client runs its `LocalScript` objects in its own VM;
+- Code runs until it finishes or yields, such as with `task.wait` or `Signal:Wait`. Other scripts run while it is yielded;
+- A script that runs too long without yielding is stopped with an error. See [Sandbox limits](./sandbox-limits.md);
+- An error stops the thread it happens in, and is written to the output with the script name and line.
 
-> The currently supported script types are:
+## Engine
 
-* `LocalScript`
-* `Script`
-* [`ModuleScript`](../reference/classes/modulescript.md)
-
-### Luau Virtual Machine
-
-> The Luau Virtual Machine (VM) is responsible for executing compiled Luau code at runtime.
-
-> When a script is executed, the engine retrieves the source code stored within the script and passes it to the Luau runtime. The Luau compiler then processes the source code and produces bytecode, which is executed by the Luau VM.
-
-> The VM manages the execution state of the running code, including values, function calls, control flow, and other runtime operations.
-
-> A simplified representation of the execution pipeline is:
-
-> **Script → Luau Source Code → Luau Compiler → Bytecode → Luau VM → Engine APIs → Game**
-
-> The **Script** stores the source code, while the **Luau compiler** converts that source code into bytecode. The **Luau VM** executes the resulting bytecode, while **engine APIs** provide the functionality required for Luau code to interact with the game and engine systems.
-
-### Engine Integration
-
-> Vortex uses **Bevy** as its underlying engine layer.
-
-> Vortex exposes engine functionality to Luau through its scripting APIs, allowing scripts to interact with game objects and other engine systems.
+Vortex runs on the Bevy engine. The Vortex API exposes the game's instances, datatypes, and services to Luau.

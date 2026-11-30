@@ -16,6 +16,6 @@ ratio.Parent = icon
 ## Properties
 
 - `AspectRatio` - `number`, width divided by height. Defaults to `1`. Values of `0` or less are ignored;
-- `AspectType` - `Enum.AspectType`: `FitWithinMaxSize` shrinks the object to the largest size with that ratio that fits inside its normal size, and `ScaleWithParentSize` takes one axis from the normal size and works out the other, so the object can be larger than `Size`. Defaults to `FitWithinMaxSize`;
-- `DominantAxis` - `Enum.DominantAxis`: with `ScaleWithParentSize`, `Width` keeps the width and works out the height, and `Height` does the opposite. Defaults to `Width`;
+- `AspectType` - [`Enum.AspectType`](../globals/enum.md): `FitWithinMaxSize` shrinks the object to the largest size with that ratio that fits inside its normal size, and `ScaleWithParentSize` takes one axis from the normal size and works out the other, so the object can be larger than `Size`. Defaults to `FitWithinMaxSize`;
+- `DominantAxis` - [`Enum.DominantAxis`](../globals/enum.md): with `ScaleWithParentSize`, `Width` keeps the width and works out the height, and `Height` does the opposite. Defaults to `Width`;
 - `Name`, `ClassName`, `Parent`.

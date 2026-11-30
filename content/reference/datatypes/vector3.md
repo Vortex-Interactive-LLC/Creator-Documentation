@@ -1,6 +1,6 @@
 ---
 title: Vector3
-description: A three-dimensional vector
+description: A 3D vector of three numbers.
 ---
 
 <!-- 
@@ -16,244 +16,53 @@ Written by CNK (Vortex IG. CNK) on Aug 30th, 2026 based on actual code.
 
 ## Summary
 
-<details>
-<summary><b>Properties</b></summary>
+A `Vector3` holds `X`, `Y`, and `Z`. It represents positions, directions, sizes, and velocities. A `Vector3` cannot be changed after it is created; operations return a new one.
 
-Properties of a `Vector3`.
-<br><br>
+```luau
+local a = Vector3.new(1, 2, 3)
+local b = Vector3.new(4, 5, 6)
 
-* [zero](#zero): `Vector3`
-* [one](#one): `Vector3`
-* [xAxis](#xaxis): `Vector3`
-* [yAxis](#yaxis): `Vector3`
-* [zAxis](#zaxis): `Vector3`
-* [X](#x): `Number`
-* [Y](#y): `Number`
-* [Z](#z): `Number`
-* [Magnitude](#magnitude): `Number`
-* [Unit](#unit): `Vector3`
-
-</details>
-
-<details>
-<summary><b>Constants</b></summary>
-
-Constants of a `Vector3`.
-<br><br>
-
-* [zero](#zero): `Vector3`
-* [one](#one): `Vector3`
-* [xAxis](#xaxis): `Vector3`
-* [yAxis](#yaxis): `Vector3`
-* [zAxis](#zaxis): `Vector3`
-
-</details>
-
-<details>
-<summary><b>Constructors</b></summary>
-
-Constructors of a `Vector3`.
-<br><br>
-
-* [new(X: `Number`, Y: `Number`, Z: `Number`)](#newx-number-y-number-z-number): `Vector3`
-
-</details>
-
-<details>
-<summary><b>Methods</b></summary>
-
-Methods of a `Vector3`.
-<br><br>
-
-* [Cross](#crossother-vector3): `Vector3`
-* [Dot](#dotother-vector3): `Number`
-* [Lerp](#lerpother-vector3-alpha-number): `Vector3`
-* [tostring(Vector3)](#tostringvector3): `string`
-
-</details>
-
-## Properties
-
-### X
-
-> `Number` 
->
-> The X-axis component of the vector.
-
-<br/>
-
-### Y
-
-> `Number` 
->
-> The Y-axis component of the vector.
-
-<br/>
-
-### Z
-
-> `Number` 
->
-> The Z-axis component of the vector.
-
-<br/>
-
-### Magnitude
-
-> `Number`
->
-> The magnitude (aka. length) of the vector.
-
-<br/>
-
-### Unit
-
-> `Vector3`
->
-> The normalized vector.
-
-<br/>
-
-## Constants
-
-### zero
-
-> `Vector3`
->
-> `Vector3.zero`
->
-> The vector `(0, 0, 0)`.
-
-<br/>
-
-### one
-
-> `Vector3`
->
-> `Vector3.one`
->
-> The vector `(1, 1, 1)`.
-
-<br/>
-
-### xAxis
-
-> `Vector3`
->
-> `Vector3.xAxis`
->
-> The unit vector along the X axis, `(1, 0, 0)`.
-
-<br/>
-
-### yAxis
-
-> `Vector3`
->
-> `Vector3.yAxis`
->
-> The unit vector along the Y axis, `(0, 1, 0)`.
-
-<br/>
-
-### zAxis
-
-> `Vector3`
->
-> `Vector3.zAxis`
->
-> The unit vector along the Z axis, `(0, 0, 1)`.
-
-<br/>
+print(a + b) --> 5, 7, 9
+print(a:Dot(b)) --> 32
+print((b - a).Magnitude)
+```
 
 ## Constructors
 
-### new(X: `Number`, Y: `Number`, Z: `Number`)
+- `Vector3.new(x: number?, y: number?, z: number?): Vector3` - returns a vector. Missing components are `0`;
+- `Vector3.FromAxis(axis: Enum.Axis): Vector3` - returns the unit vector along `axis`;
+- `Vector3.FromNormalId(normal: Enum.NormalId): Vector3` - returns the unit vector out of the face `normal`.
 
-> `Vector3` 
->
-> Returns a new `Vector3` from the given components.
+## Constants
 
-<br/>
+- `Vector3.zero` - `0, 0, 0`;
+- `Vector3.one` - `1, 1, 1`;
+- `Vector3.xAxis`, `Vector3.yAxis`, `Vector3.zAxis` - `1, 0, 0`, `0, 1, 0`, and `0, 0, 1`.
+
+## Properties
+
+- `X`, `Y`, `Z` - `number`, the components;
+- `Magnitude` - `number`, the length of the vector;
+- `Unit` - `Vector3`, the vector with a length of `1` in the same direction. `Vector3.zero` for a zero vector.
 
 ## Methods
 
-### Dot(other: `Vector3`)
-
-> `Vector3`
->
-> Returns the dot product of two vectors. 
-
-<br/>
-
-### Cross(other: `Vector3`)
-
-> `Vector3`
->
-> Returns the cross product of two vectors. 
-
-### Lerp(other: `Vector3`, alpha: `Number`)
-
-> `Vector3`
->
-> Returns an interpolated vector between `self` and `other`. 
-> 
-> When alpha is `0.0` it returns `self`; when `alpha` is `0.5` it returns the vector directly between `self` and `other`; when `alpha` is `1.0` it returns `other`.
+- `Dot(other: Vector3): number` - returns the dot product;
+- `Cross(other: Vector3): Vector3` - returns the cross product;
+- `Lerp(goal: Vector3, alpha: number): Vector3` - returns the vector `alpha` of the way to `goal`;
+- `Angle(other: Vector3, axis: Vector3?): number` - returns the angle between the vectors in radians. With `axis`, the angle is signed around it;
+- `FuzzyEq(other: Vector3, epsilon: number?): boolean` - returns whether each component is within `epsilon` of `other`, scaled by its size. `epsilon` defaults to `0.00001`;
+- `Abs(): Vector3`, `Ceil(): Vector3`, `Floor(): Vector3`, `Sign(): Vector3` - apply the math function to each component;
+- `Max(...: Vector3): Vector3`, `Min(...: Vector3): Vector3` - return the largest or smallest value of each component.
 
 ## Operators
 
-### `Vector3` + `Vector3`
+- `Vector3 + Vector3`, `Vector3 - Vector3` - add or subtract each component;
+- `Vector3 * Vector3`, `Vector3 / Vector3` - multiply or divide each component;
+- `Vector3 * number`, `Vector3 / number` - multiply or divide every component by the number;
+- `-Vector3` - negates every component;
+- `Vector3 == Vector3` - returns whether every component is equal.
 
-> `Vector3`
->
-> Adds the components of two vectors.
+## Notes
 
-<br/>
-
-### `Vector3` - `Vector3`
-
-> `Vector3`
->
-> Subtracts the components of two vectors.
-
-<br/>
-
-### `Vector3` * `Vector3 | Number`
-
-> `Vector3`
->
-> Multiplies component-wise if both operands are `Vector3`, or scales every component if one operand is a `Number`.
-
-<br/>
-
-### `Vector3` / `Vector3 | Number`
-
-> `Vector3`
->
-> Divides component-wise if both operands are `Vector3`, or scales every component if the denominator is a `Number`.
-
-<br/>
-
-### -Vector3
-
-> `Vector3`
->
-> Returns the negation of the vector.
-
-<br/>
-
-### Vector3 == Vector3
-
-> `Boolean`
->
-> Returns whether two vectors have equal `X`, `Y`, and `Z` components.
-
-<br/>
-
-### tostring(Vector3)
-
-> `string`
->
-> Formats the vector as `"X, Y, Z"` with 3 decimal places, e.g. `"1.000, 2.000, 3.000"`.
-
-<br/>
+- `tostring` returns the components separated by `, `.

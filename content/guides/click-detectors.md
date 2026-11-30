@@ -13,7 +13,7 @@ detector.MouseClick:Connect(function(player)
 end)
 ```
 
-Every event passes the `Player` who caused it. You can connect from a server `Script`, which is the usual place for gameplay, or from a `LocalScript`.
+Every event passes the `Player` who caused it. The events fire in a server `Script` and in a `LocalScript`.
 
 ## Events
 

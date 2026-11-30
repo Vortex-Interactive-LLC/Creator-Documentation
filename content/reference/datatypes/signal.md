@@ -12,91 +12,24 @@ Written by TheJustDare on August 30th, 2026
 
 ## Summary
 
-<details>
-<summary><b>Methods</b></summary>
+A `Signal` is an event of an instance, such as `Part.Touched` or `Players.PlayerAdded`. Functions connected to it run each time it fires, with the event's arguments. Scripts cannot create a `Signal`; use a [`BindableEvent`](../classes/bindable-event.md) for a custom event.
 
-* [Connect()](#connect): `Connection`
-* [Fire()](#fire): `nil`
-* [Once()](#once): `Connection`
-* [Wait()](#wait): `any`
-</details>
+```luau
+local Players = game:GetService("Players")
 
-## Overview
+Players.PlayerAdded:Connect(function(player)
+	print(player.Name, "joined")
+end)
 
-[Signal](./signal.md) is a data type that is used in user-defined functions, otherwise known as **listeners**, to trigger when something happens in the game. \
- The [Signal](./signal.md) might also happen to pass arguments to each listener depending on which event it is.
+local player = Players.PlayerAdded:Wait()
+```
 
 ## Methods
 
-### Connect()
-
-Connects the given function and creates a new [Connection](./connection.md).
-
-```lua
-local part = workspace:FindFirstChild("Baseplate")
-if not part then
-    return
-end
-
-local connection = part.Changed:Connect(function(message)
-    print(message)
-end)
-
-part.Changed:Fire("changed")
-```
-
-<br>
-
-### Fire()
-
-Synchronously invokes connected callbacks with the supplied arguments.
-
-```lua
-local part = workspace:FindFirstChild("Baseplate")
-if not part then
-    return
-end
-
-local signal = part.Changed
-signal:Connect(function(message)
-    print(message)
-end)
-signal:Fire("Hello")
-```
-
-<br>
-
-### Once()
-
-Connects the given function and creates a new [Connection](./connection.md). \
-`Once` will run the function only **once**, unlike the other methods.
-
-```lua
-local part = workspace:FindFirstChild("Baseplate")
-if not part then
-    return
-end
-
-part.Changed:Once(function(message)
-    print(message)
-end)
-
-part.Changed:Fire("first")
-part.Changed:Fire("second") -- the callback does not run again
-```
-
-### Wait()
-
-Yields the current thread until the `Signal` fires. `Wait()` returns arguments passed by the signal.
-
-### new()
-
-There is no global `Signal` constructor, so `Signal.new` is not available. Use an engine-owned signal, such as `Part.Changed`.
+- `Connect(callback: (...any) -> ()): Connection` - runs `callback` every time the signal fires and returns a [`Connection`](./connection.md);
+- `Once(callback: (...any) -> ()): Connection` - runs `callback` the next time the signal fires only;
+- `Wait(): ...any` - yields until the signal fires and returns its arguments.
 
 ## Notes
 
-`Connect`, `Once`, `Wait`, and `Fire` work on engine-owned signals such as `Part.Changed`, and the lowercase aliases `connect` and `fire` are also available. A signal that is fired manually delivers to its connected functions, and stops delivering to a function once it is disconnected. `ConnectParallel` is not available.
-
-The `Part` and value-object change signals (`Changed`, `GetPropertyChangedSignal`, `GetAttributeChangedSignal`) fire when the property or attribute changes, whether or not the instance has a parent yet.
-
-In a LocalScript, `UserInputService.InputBegan:Once` and `:Wait` deliver the next input. A normal Script has no `UserInputService`.
+- `Changed`, `GetPropertyChangedSignal`, and `GetAttributeChangedSignal` fire whether or not the instance has a parent.

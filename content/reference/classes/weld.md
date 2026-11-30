@@ -20,7 +20,8 @@ weld.Parent = body
 - `Part0` - [`Part`](./part.md) | `nil`, the first part. Defaults to `nil`;
 - `Part1` - [`Part`](./part.md) | `nil`, the second part. Defaults to `nil`;
 - `C0` - [`CFrame`](../datatypes/cframe.md), where the weld sits relative to `Part0`. Defaults to the identity `CFrame`;
-- `C1` - [`CFrame`](../datatypes/cframe.md), where the weld sits relative to `Part1`. Defaults to the identity `CFrame`. The parts are placed so that `Part0.CFrame * C0` is equal to `Part1.CFrame * C1`;
-- `Enabled` - `boolean`, defaults to `true`. When `false` the parts are not held together;
-- `Active` - `boolean`, read-only. `true` while the weld is joining its two parts;
+- `C1` - [`CFrame`](../datatypes/cframe.md), where the weld sits relative to `Part1`. Defaults to the identity `CFrame`;
+- `Enabled` - `boolean`, whether the parts are held together. Defaults to `true`;
+- `Transform` - [`CFrame`](../datatypes/cframe.md), an extra offset between `C0` and `C1`, used by animations. The parts are placed so that `Part0.CFrame * C0 * Transform` equals `Part1.CFrame * C1`. Defaults to the identity `CFrame`;
+- `Active` - `boolean`, read-only, whether the weld is joining its two parts;
 - `Name`, `ClassName`, `Parent`.

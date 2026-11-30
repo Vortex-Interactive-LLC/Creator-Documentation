@@ -1,32 +1,25 @@
 ---
 title: IntValue
-description: A detached integer value container.
+description: Stores a whole number.
 ---
 
 ## Summary
 
-`IntValue` can be constructed in both `Script` and `LocalScript`. It stores a numeric `Value` and does not need a parent for its value to be read or written.
+An `IntValue` holds one number in its `Value` property. Scripts can use it to share state, and the leaderboard can show it. See [Values](../../guides/values.md).
+
+```luau
+local score = Instance.new("IntValue")
+score.Value = 3.7
+print(score.Value) --> 4
+```
 
 ## Properties
 
-### Name
+- `Value` - `number`, the stored value. Defaults to `0`;
+- `Name`, `ClassName`, `Parent`.
 
-> `string`
+## Notes
 
-The name of the instance. A new value is named `IntValue`.
-
-### Value
-
-> `number`
-
-A new `IntValue` starts at `0`. Assigning and reading integer values works:
-
-```lua
-local score = Instance.new("IntValue")
-score.Value = 42
-print(score.Value) -- 42
-```
-
-## Change notifications
-
-`Changed` and `GetPropertyChangedSignal("Value")` fire after `Value` is assigned. Fractional numbers are truncated to an integer (`3.7` becomes `3`).
+- Assigned numbers are rounded to the nearest whole number;
+- `Changed` passes the new `Value` instead of a property name;
+- Value objects in a `leaderstats` folder inside a `Player` are shown on the leaderboard. See [Leaderboards](../../guides/leaderboard.md).

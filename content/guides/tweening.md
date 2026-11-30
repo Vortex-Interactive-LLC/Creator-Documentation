@@ -20,7 +20,7 @@ tween:Play()
 
 `TweenInfo.new(time, easingStyle, easingDirection, repeatCount, reverses, delayTime)` describes how the tween plays. Every argument is optional. The defaults are one second with `Enum.EasingStyle.Quad` and `Enum.EasingDirection.Out`. See [`TweenInfo`](../reference/datatypes/tween-info.md) and the available styles in [`Enum`](../reference/globals/enum.md).
 
-The goal table lists the properties to change and the values to reach. `Position`, `Size`, `CFrame`, `Transparency`, and `Color` are supported on parts.
+The goal table lists the properties to change and the values to reach. Any writable property can be a goal. Numbers, `Vector3`, `Color3`, `UDim`, `UDim2`, and `CFrame` values change smoothly. Other values, such as a `boolean` or a `Vector2`, change to the goal when the tween ends.
 
 ## Controlling a tween
 
@@ -28,7 +28,7 @@ The goal table lists the properties to change and the values to reach. `Position
 tween:Play()
 tween:Pause()   -- keeps the current values
 tween:Play()    -- resumes from where it paused
-tween:Cancel()  -- stops where it is
+tween:Cancel()  -- stops where it is, and the next Play starts over
 ```
 
 `tween.PlaybackState` is an `Enum.PlaybackState`: `Begin` before it has played, `Playing`, `Paused`, `Completed`, and `Cancelled`.
@@ -47,7 +47,6 @@ tween.Completed:Connect(function(state)
 end)
 ```
 
-> [!NOTE]
-> A property name that is not supported does not raise an error when you call `Create`. The tween is created, but that property is not changed. Check the spelling of property names if a tween appears to do nothing.
+`Create` raises an error if a goal names a property that does not exist or is read-only, or if the goal value has the wrong type.
 
 See the [`TweenService`](../reference/classes/tween-service.md) and [`Tween`](../reference/datatypes/tween.md) reference.

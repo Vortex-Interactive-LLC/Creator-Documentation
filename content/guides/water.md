@@ -1,57 +1,51 @@
 ---
 title: Water
-description: Place water in Studio, and set how it looks and how players and parts behave in it.
+description: Add terrain water that characters swim in and parts float on.
 ---
-Water is a box you place in Studio. Everything inside the box is under water: players swim, loose parts float, and the camera gets an underwater view when it goes below the surface.
+
+## Summary
+
+Water is terrain filled with `Enum.TerrainMaterial.Water`. Characters swim in it, unanchored parts float on it, and the camera shows an underwater view below its surface. See [`Terrain`](../reference/classes/terrain.md).
 
 ```luau
--- LocalScript
-local player = game:GetService("Players").LocalPlayer
-local character = player.Character or player.CharacterAdded:Wait()
-local humanoid = character:WaitForChild("Humanoid")
-
-while task.wait(0.5) do
-    if humanoid:GetState() == Enum.HumanoidStateType.Swimming then
-        print("swimming")
-    end
-end
+local terrain = workspace.Terrain
+terrain:FillBlock(CFrame.new(0, -8, 0), Vector3.new(128, 16, 128), Enum.TerrainMaterial.Water)
 ```
 
 ## Adding water
 
-In Studio, open the Part dropdown and choose `Water`. A box of water, 64 studs wide, 16 studs tall, and 64 studs deep, is added to the world. Move, rotate, and resize it like a part. Its top face is the surface and its bottom is the floor.
+Water is added from a script with the `Terrain` fill methods and `Enum.TerrainMaterial.Water`. The terrain editor in Vortex Studio does not offer the `Water` material.
 
-The water box does not collide.
+- Water fills only empty cells and never replaces solid terrain;
+- Filling with `Enum.TerrainMaterial.Air` removes water.
 
-> [!NOTE]
-> A rotated water box is treated as the box that fits around it, so water is always level and axis aligned.
+## How it looks
 
-## Changing how it looks
-
-Select `Terrain` in the Explorer. Its properties control every body of water in the game at once: `WaterColor`, `WaterReflectance`, `WaterTransparency`, `WaterWaveSize`, and `WaterWaveSpeed`. See [`Terrain`](../reference/classes/terrain.md) for the ranges.
-
-Water gets darker the deeper it is. The depth is read from the parts under the water, so build the seabed with normal parts.
+The `Terrain` properties `WaterColor`, `WaterReflectance`, `WaterTransparency`, `WaterWaveSize`, and `WaterWaveSpeed` set the look of all water in the game. Waves move only the top surface.
 
 ## Swimming
 
-A character swims when it is deep enough in water. In a `LocalScript`, `humanoid:GetState()` returns `Enum.HumanoidStateType.Swimming` while it does.
+A character swims when it is deep enough in water. `humanoid:GetState()` returns `Enum.HumanoidStateType.Swimming` while it does.
+
+```luau
+local humanoid = game:GetService("Players").LocalPlayer.Character:WaitForChild("Humanoid")
+humanoid.StateChanged:Connect(function(_, new)
+	if new == Enum.HumanoidStateType.Swimming then
+		print("swimming")
+	end
+end)
+```
 
 - Movement follows the camera direction, so looking down and moving swims downward;
 - The jump key swims upward;
-- At the surface the character floats and cannot swim above it.
-
-Swimming is worked out on each player's own machine, and other players see the swim animation on your character. A server `Script` does not see the `Swimming` state yet.
+- At the surface, the character floats and cannot swim above it.
 
 ## Floating parts
 
-Parts that are not anchored float in water. A part that is partly under the surface is pushed up and slowed down, so a crate bobs and drifts. Anchored parts do not move.
+Unanchored parts that are partly under the surface are pushed up and slowed down. Anchored parts do not move.
 
-## Under the surface
+## Notes
 
-When the camera is under water, the sky is hidden and the view is tinted and fogged. The effect is on while the camera is below the surface, not while the character is, so a camera above the water looking down sees the water from outside.
-
-## Limits
-
-- Scripts cannot create water regions. They can fill terrain cells with `Enum.TerrainMaterial.Water`, see [`Terrain`](../reference/classes/terrain.md);
-- Every water box has the same look;
-- Water does not affect `Part.Touched` or raycasts.
+- The underwater view turns on while the camera is below the surface;
+- Raycasts and shape casts hit water unless `RaycastParams.IgnoreWater` is `true`;
+- Older places with `WaterRegion` boxes load them as terrain water. See [`WaterRegion`](../reference/classes/water-region.md).

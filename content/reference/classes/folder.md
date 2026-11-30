@@ -1,14 +1,18 @@
 ---
 title: Folder
-description: A general-purpose container for instances.
+description: A container that groups instances.
 ---
 
-## Runtime support
+## Summary
 
-`Folder` can be constructed in both `Script` and `LocalScript`. It exposes the generic instance and hierarchy methods, including `FindFirstChild`, `GetChildren`, `GetDescendants`, and `WaitForChild`.
+A `Folder` holds other instances to organize them. It has no behavior of its own and is not drawn. Unlike a [`Model`](./model.md), it has no pivot and cannot be moved as a group.
 
-## Hierarchy
+```luau
+local folder = Instance.new("Folder")
+folder.Name = "Coins"
+folder.Parent = workspace
+```
 
-Instances parented to a Folder become its children: `child.Parent == folder` is `true`, and `FindFirstChild`, `GetChildren()`, `GetDescendants()`, and `WaitForChild` all find them. A Folder can itself be parented to `Workspace` or another container.
+## Properties
 
-Folders are used to organize instances; they have no other behavior.
+- `Name`, `ClassName`, `Parent`.

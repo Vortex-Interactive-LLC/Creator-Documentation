@@ -1,21 +1,32 @@
 ---
 title: Ray
-description: An origin and a direction in the world.
+description: A line with a start point and a direction.
 ---
 
 ## Summary
 
-A `Ray` is returned by [`Mouse.UnitRay`](../classes/mouse.md) and [`Camera:ScreenPointToRay`](../classes/camera.md). There is no `Ray` constructor.
+A `Ray` has an `Origin` and a `Direction`. [`Mouse.UnitRay`](../classes/mouse.md) and [`Camera:ViewportPointToRay`](../classes/camera.md) return one.
 
-```lua
-local ray = workspace.CurrentCamera:ScreenPointToRay(mouse.X, mouse.Y)
+```luau
+local ray = workspace.CurrentCamera:ViewportPointToRay(mouse.X, mouse.Y)
 local result = workspace:Raycast(ray.Origin, ray.Direction * 500)
 ```
 
+## Constructors
+
+- `Ray.new(origin: Vector3, direction: Vector3): Ray` - returns a ray.
+
 ## Properties
 
-- `Origin` - [`Vector3`](./vector3.md), where the ray starts;
-- `Direction` - [`Vector3`](./vector3.md), a unit vector for the way the ray points;
-- `Unit` - the ray itself.
+- `Origin` - [`Vector3`](./vector3.md), the start point;
+- `Direction` - [`Vector3`](./vector3.md), the direction and length;
+- `Unit` - `Ray`, the same ray with a `Direction` of length `1`.
 
-Multiply `Direction` by a distance to use it with [`workspace:Raycast`](../classes/workspace.md).
+## Methods
+
+- `ClosestPoint(point: Vector3): Vector3` - returns the point on the ray closest to `point`. Points behind `Origin` return `Origin`;
+- `Distance(point: Vector3): number` - returns the distance from `point` to `ClosestPoint(point)`.
+
+## Notes
+
+- `ClosestPoint` and `Distance` expect a `Direction` of length `1`. Use `Unit` first for other rays.

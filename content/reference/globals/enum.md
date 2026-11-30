@@ -1,10 +1,22 @@
 ---
 title: Enum
-description: The runtime enum namespace.
+description: Every enum and its items.
 ---
 
-> [!Summary]
-> `Enum` provides named groups of constants, such as `Enum.KeyCode` and `Enum.Material`. Each item converts to its `Enum.<group>.<item>` string form.
+## Summary
+
+The `Enum` global holds every enum, such as `Enum.KeyCode` and `Enum.Material`. Each enum is an [`Enum`](../datatypes/enum.md), and each item is an [`EnumItem`](../datatypes/enumitem.md). `tostring` of an item returns `Enum.<enum>.<item>`.
+
+```luau
+part.Material = Enum.Material.Neon
+print(Enum.KeyCode:FromName("Space"))
+```
+
+## Enums
+
+### AccessoryType
+
+`Back`, `Face`, `Front`, `Hair`, `Hat`, `Neck`, `Shoulder`, `Unknown`, `Waist`
 
 ### ActuatorRelativeTo
 
@@ -17,6 +29,10 @@ description: The runtime enum namespace.
 ### AlphaMode
 
 `Overlay`, `Transparency`
+
+### AnimationPriority
+
+`Action`, `Action2`, `Action3`, `Action4`, `Core`, `Idle`, `Movement`
 
 ### ApplyStrokeMode
 
@@ -48,7 +64,11 @@ description: The runtime enum namespace.
 
 ### AvatarAnimation
 
-`Backflip`, `Climb`, `ClubPenguin`, `EeveeDance`, `Fall`, `Headless`, `Idle`, `Jump`, `Sit`, `Sturdy`, `Swim`, `SwimIdle`, `Walk`, `Wave`
+`Climb`, `Fall`, `Idle`, `Jump`, `Sit`, `Swim`, `SwimIdle`, `Walk`
+
+### Axis
+
+`X`, `Y`, `Z`
 
 ### BodyType
 
@@ -90,6 +110,10 @@ description: The runtime enum namespace.
 
 `Back`, `Bounce`, `Circular`, `Cubic`, `Elastic`, `Exponential`, `Linear`, `Quad`, `Quart`, `Quint`, `Sine`
 
+### ExplosionType
+
+`Craters`, `CratersAndDebris`, `NoCraters`
+
 ### FillDirection
 
 `Horizontal`, `Vertical`
@@ -109,6 +133,10 @@ description: The runtime enum namespace.
 ### GradientInterpolation
 
 `Perceptual`, `Rgb`
+
+### HighlightDepthMode
+
+`AlwaysOnTop`, `Occluded`
 
 ### HorizontalAlignment
 
@@ -140,7 +168,7 @@ description: The runtime enum namespace.
 
 ### Material
 
-`Brick`, `Carpet`, `Concrete`, `DiamondPlate`, `ForceField`, `Glass`, `Grass`, `Ice`, `Metal`, `Neon`, `Paint`, `Plastic`, `Sand`, `Smooth`, `Wood`
+`Brick`, `Carpet`, `Concrete`, `DiamondPlate`, `ForceField`, `Glass`, `Grass`, `Ice`, `Metal`, `Neon`, `Paint`, `Plastic`, `Sand`, `Satin`, `Smooth`, `Water`, `Wood`
 
 ### MouseBehavior
 
@@ -152,7 +180,31 @@ description: The runtime enum namespace.
 
 ### PartType
 
-`Ball`, `Block`, `CornerWedge`, `Cylinder`, `Mesh`, `Wedge`
+`Ball`, `Block`, `CornerWedge`, `Cylinder`, `Wedge`
+
+### ParticleEmitterShape
+
+`Box`, `Cylinder`, `Disc`, `Sphere`
+
+### ParticleEmitterShapeInOut
+
+`InAndOut`, `Inward`, `Outward`
+
+### ParticleEmitterShapeStyle
+
+`Surface`, `Volume`
+
+### ParticleFlipbookLayout
+
+`Grid2x2`, `Grid4x4`, `Grid8x8`, `None`
+
+### ParticleFlipbookMode
+
+`Loop`, `OneShot`, `PingPong`, `Random`
+
+### ParticleOrientation
+
+`FacingCamera`, `FacingCameraWorldUp`, `VelocityParallel`, `VelocityPerpendicular`
 
 ### PlaybackState
 
@@ -218,6 +270,10 @@ description: The runtime enum namespace.
 
 `Inlet`, `Smooth`, `Studs`
 
+### TerrainMaterial
+
+`Air`, `Asphalt`, `Basalt`, `Cobblestone`, `Concrete`, `CrackedLava`, `Glacier`, `Grass`, `Ground`, `Ice`, `LeafyGrass`, `Limestone`, `Mud`, `Pavement`, `Rock`, `Salt`, `Sand`, `Sandstone`, `Slate`, `Snow`, `Water`, `WoodPlanks`
+
 ### TextFilterContext
 
 `PrivateChat`, `PublicChat`
@@ -233,6 +289,10 @@ description: The runtime enum namespace.
 ### TextYAlignment
 
 `Bottom`, `Center`, `Top`
+
+### TextureMode
+
+`Static`, `Stretch`, `Wrap`
 
 ### UserInputState
 
@@ -250,30 +310,6 @@ description: The runtime enum namespace.
 
 `Global`, `Sibling`
 
-## EnumType Methods
+## Methods
 
-Each enum group, such as `Enum.KeyCode`, exposes these lookup methods.
-
-### FromName()
-
-> [`EnumItem`](../datatypes/enumitem.md) | `nil`
->
-> `enumType:FromName(name: string)`
->
-> Returns the item with the given name, or `nil` when the name is not part of the enum group.
-
-### FromValue()
-
-> [`EnumItem`](../datatypes/enumitem.md)
->
-> `enumType:FromValue(value: Number)`
->
-> Returns the item with the given integral value.
-
-### GetEnumItems()
-
-> `{ EnumItem }`
->
-> `enumType:GetEnumItems()`
->
-> Returns a table containing the items in the enum group.
+- `Enum:GetEnums(): { Enum }` - returns every enum. The methods of each enum are on the [`Enum`](../datatypes/enum.md) page.

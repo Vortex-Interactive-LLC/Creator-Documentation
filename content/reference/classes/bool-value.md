@@ -1,32 +1,24 @@
 ---
 title: BoolValue
-description: A detached boolean value container.
+description: Stores a boolean.
 ---
 
 ## Summary
 
-`BoolValue` stores a boolean `Value`. It can be constructed in both `Script` and `LocalScript` and does not need a parent for its value to be read or written.
+A `BoolValue` holds one boolean in its `Value` property. Scripts can use it to share state, and the leaderboard can show it. See [Values](../../guides/values.md).
+
+```luau
+local flag = Instance.new("BoolValue")
+flag.Value = true
+print(flag.Value) --> true
+```
 
 ## Properties
 
-### Name
+- `Value` - `boolean`, the stored value. Defaults to `false`;
+- `Name`, `ClassName`, `Parent`.
 
-> `string`
+## Notes
 
-The name of the instance. A new value is named `BoolValue`.
-
-### Value
-
-> `boolean`
-
-A new `BoolValue` starts at `false`.
-
-```lua
-local flag = Instance.new("BoolValue")
-flag.Value = true
-print(flag.Value) -- true
-```
-
-## Change notifications
-
-`Changed` and `GetPropertyChangedSignal("Value")` fire after `Value` is assigned.
+- `Changed` passes the new `Value` instead of a property name;
+- Value objects in a `leaderstats` folder inside a `Player` are shown on the leaderboard. See [Leaderboards](../../guides/leaderboard.md).

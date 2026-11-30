@@ -17,18 +17,18 @@ highlight.Parent = workspace.Statue
 
 ## Properties
 
-- `Adornee` - the `Instance` to highlight. When `nil`, the parent is used;
-- `Enabled` - `boolean`, defaults to `true`;
-- `FillColor` - [`Color3`](../datatypes/color3.md), defaults to red;
-- `FillTransparency` - `number` from `0` to `1`. Defaults to `0.5`;
-- `OutlineColor` - [`Color3`](../datatypes/color3.md), defaults to white;
-- `OutlineTransparency` - `number` from `0` to `1`. Defaults to `0`;
-- `DepthMode` - `Enum.HighlightDepthMode`. `AlwaysOnTop` shows the highlight through walls and is the default. `Occluded` hides it behind other parts;
+- `Adornee` - [`Instance`](./instance.md) | `nil`, the part or model to highlight. When `nil`, the parent is used. Defaults to `nil`;
+- `Enabled` - `boolean`, whether the highlight is drawn. Defaults to `true`;
+- `FillColor` - [`Color3`](../datatypes/color3.md), the color drawn over the parts. Defaults to red;
+- `FillTransparency` - `number` from `0` to `1`, the transparency of the fill. Defaults to `0.5`;
+- `OutlineColor` - [`Color3`](../datatypes/color3.md), the color of the outline. Defaults to white;
+- `OutlineTransparency` - `number` from `0` to `1`, the transparency of the outline. Defaults to `0`;
+- `DepthMode` - [`Enum.HighlightDepthMode`](../globals/enum.md). `AlwaysOnTop` shows the highlight through other parts, and `Occluded` hides it behind them. Defaults to `AlwaysOnTop`;
 - `Name`, `ClassName`, `Parent`.
 
 ## Notes
 
 - A model highlights up to 128 of its parts;
-- Wedges and mesh parts are highlighted as their bounding box;
+- Wedges, corner wedges, and mesh parts are highlighted as their bounding box;
 - Parts added to or removed from a highlighted model are picked up within a quarter of a second;
 - The outline follows the outer edge of the whole model, not each part.

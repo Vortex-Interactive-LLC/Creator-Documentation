@@ -26,7 +26,7 @@ hinge.UpperAngle = 100
 hinge.Parent = post
 ```
 
-The two attachments mark where the parts are joined, so they should be at the same place in the world when you create the constraint. A constraint does nothing while an attachment is missing, while it is disabled, while it is not in the `Workspace`, or while both parts are anchored.
+The two attachments mark where the parts are joined. When they are at different places in the world, the constraint pulls them together. A constraint does nothing while an attachment is missing, while it is disabled, while it is not in the `Workspace`, or while both parts are anchored.
 
 ## The constraints
 
@@ -43,7 +43,7 @@ Every constraint also has `Attachment0`, `Attachment1`, `Enabled`, `Visible` (`f
 
 A hinge turns around the X axis of its attachments. Rotate the attachments, not the parts, to choose the direction: an orientation of `0, 0, 90` makes the hinge turn around the vertical axis, and `0, 90, 0` around the Z axis. An angle of `0` is where the two attachments point the same way. With `LimitsEnabled` the angle stays between `LowerAngle` and `UpperAngle`.
 
-Parts joined by a constraint still collide with each other. Leave a small gap where they meet, or they may push each other away.
+Parts joined by a constraint still collide with each other. Parts that touch where they are joined push each other apart.
 
 ### Motors and servos
 
@@ -60,7 +60,7 @@ hinge.ActuatorType = Enum.ActuatorType.Servo
 hinge.TargetAngle = 90
 ```
 
-Changing the speed or the target while the game runs does not rebuild the hinge, so you can animate a servo every frame.
+Changing the speed or the target while the game runs does not rebuild the hinge, so a script can change them every frame.
 
 Motors and servos work best on an axis that gravity does not turn the part around, such as a door or a turntable. On a horizontal axis with a heavy part far from the pivot, the part sags under its own weight.
 

@@ -15,10 +15,10 @@ bloom.Parent = game:GetService("Lighting")
 
 ## Properties
 
-- `Enabled` - `boolean`, defaults to `true`. A disabled `BloomEffect` turns bloom off;
+- `Enabled` - `boolean`, whether the effect is used. A disabled `BloomEffect` turns bloom off. Defaults to `true`;
 - `Intensity` - `number` from `0` to `1`, how strong the glow is. Defaults to `0.4`;
 - `Size` - `number` from `0` to `56`, how far the glow spreads. Defaults to `24`;
-- `Threshold` - `number`, how bright a pixel has to be before it glows. Defaults to `0.95`;
+- `Threshold` - `number` from `0`, how bright a pixel has to be before it glows. Defaults to `0.95`;
 - `Name`, `ClassName`, `Parent`.
 
 ## Notes

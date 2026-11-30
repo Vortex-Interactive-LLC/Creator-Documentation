@@ -2,7 +2,7 @@
 title: Accessories
 description: Make and sell hats, hair, and other avatar accessories.
 ---
-Accessories are 3D items that avatars wear, such as hats, hair, and backpacks. You can make them in any 3D tool and sell them in the catalog.
+Accessories are 3D items that avatars wear, such as hats, hair, and backpacks. Creators make them in a 3D tool and sell them in the catalog. To put an accessory on a character from a script, see [`Accessory`](../reference/classes/accessory.md).
 
 ## Accessory types
 

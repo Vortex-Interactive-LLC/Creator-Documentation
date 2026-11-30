@@ -1,66 +1,31 @@
 ---
 title: Debris
-description: A service that allows removal of instances without yielding
+description: A service that destroys instances after a delay.
 ---
-
 <!--
 Debris
 Revision 1
-
 Written by TheJustDare on August 30th, 2026
 -->
 
 ## Summary
 
-<details>
-<summary><b>Methods</b></summary>
+`Debris` destroys an instance after a number of seconds without yielding the calling script. It works in a `Script` and a `LocalScript`.
 
-Methods available on `Debris`.
-<br><br>
-
-* [AddItem](#additem)
-* [SetMaxItems](#setmaxitems)
-
-</details>
-
-## Overview
-
-`Debris` is a service that allows instances that may lose utility after a set period of time to be removed without yielding.
-
-```lua
+```luau
 local Debris = game:GetService("Debris")
 
 local part = Instance.new("Part")
 part.Parent = workspace
-
 Debris:AddItem(part, 5)
 ```
 
 ## Methods
 
-### AddItem
-
-> `Debris:AddItem(instance: Instance, lifetime: Number)`
->
-> Schedules `instance` for removal after `lifetime` seconds without yielding.
-
-#### Parameters
-
-- `instance`: `Instance` — the instance to remove.
-- `lifetime`: `Number` — the delay before removal, in seconds.
-
-<br/>
-
-### SetMaxItems
-
-> `Debris:SetMaxItems(maxItems: Number)`
->
-> Sets the service's maximum number of tracked items.
-
-#### Parameters
-
-- `maxItems`: `Number` — the maximum number of tracked items.
+- `AddItem(item: Instance, lifetime: number?)` - destroys `item` after `lifetime` seconds. `lifetime` defaults to `10`. Does nothing when `item` is `nil`;
+- `SetMaxItems(maxItems: number)` - does nothing. It exists so scripts that call it keep working.
 
 ## Notes
 
-`AddItem` and `SetMaxItems` are exposed in both `Script` and `LocalScript`. Calling `Debris:AddItem(part, 0)` removes the `Part` on the next scheduler tick; its `Parent` becomes `nil`.
+- An item that was already destroyed when its time comes is skipped;
+- `AddItem(item, 0)` destroys `item` on the next frame.

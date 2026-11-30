@@ -1,72 +1,31 @@
 ---
 title: SpawnLocation
-description: A special part that provides a spawn position for player characters.
+description: A part that characters spawn on.
 ---
-
 <!-- 
 SpawnLocation
 Revision 1
-
 Written by KingTasaz on August 28th, 2026
 -->
 
 ## Summary
-> [!NOTE]
-> `SpawnLocation` inherits from [`part`](./part.md).
 
-## Runtime availability
+A `SpawnLocation` is a [`Part`](./part.md) that player characters spawn on top of. When a character spawns, Vortex picks one enabled `SpawnLocation` in the `Workspace` at random. With none, characters spawn at `0, 0, 0`.
 
-`Instance.new("SpawnLocation")` fails in both Script and LocalScript contexts. SpawnLocations are placed in the editor, and the editor-facing behavior described below is not available through runtime scripting.
+```luau
+local spawn = Instance.new("SpawnLocation")
+spawn.Size = Vector3.new(6, 1, 6)
+spawn.Position = Vector3.new(0, 5, 0)
+spawn.Duration = 0
+spawn.Parent = workspace
+```
 
-<details>
-<summary><b>Properties</b></summary>
-Properties of a SpawnLocation, in the order they appear in Vortex Studio.
-<br><br>
-<ul>
-<details>
-<summary><b>Appearance</b></summary>
+## Properties
 
-- [Color](./part.md#color): [`Color3`](../datatypes/color3.md)
-- [Transparency](./part.md#transparency): `Float`
-- [Material](./part.md#material): [`Enum.Material`](../globals/enum.md#material)
-- [CastShadow](./part.md#castshadow): `Boolean`
+- `Enabled` - `boolean`, whether characters can spawn here. Defaults to `true`;
+- `Duration` - `number`, how many seconds a spawned character keeps a [`ForceField`](./force-field.md). `0` gives no `ForceField`. Defaults to `3`;
+- every property of a [`Part`](./part.md).
 
-</details>
+## Notes
 
-<details>
-<summary><b>Behaviour</b></summary>
-
-- [Anchored](./part.md#anchored): `Boolean`
-- [CanCollide](./part.md#cancollide): `Boolean`
-- [Truss](./part.md#truss): `Boolean`
-
-</details>
-
-<details>
-<summary><b>Transform</b></summary>
-
-- [Name](./part.md#name): `string`
-- [Position](./part.md#position): [`Vector3`](../datatypes/vector3.md)
-- [Rotation](./part.md#rotation): [`Vector3`](../datatypes/vector3.md)
-- [Size](./part.md#size): [`Vector3`](../datatypes/vector3.md)
-
-</details>
-
-</ul>
-</details>
-
-## Spawn properties
-
-### Enabled
-> `Boolean` \
-\
-Defaults to `true`. Whether players can spawn at this `SpawnLocation`.
-
-<br/>
-
-### Duration
-> `number` \
-\
-Defaults to `3`. How many seconds a [`ForceField`](./force-field.md) protects a character after it spawns here.
-
-<br/>
+- The character stands on the top face and faces the same way as the `SpawnLocation`, turned only around the Y axis.

@@ -1,82 +1,32 @@
 ---
 title: RunService
-description: Provides runtime-context helpers and a per-frame heartbeat signal.
+description: The service that reports where code runs and fires every frame.
 ---
-
-`RunService` is available through `game:GetService("RunService")`.
 
 ## Summary
 
-<details>
-<summary><b>Methods</b></summary>
+`RunService` tells a script whether it runs on the server or a client, and has signals that fire every frame.
 
-Methods of `RunService`.
-<br><br>
+```luau
+local RunService = game:GetService("RunService")
 
-* [IsClient](#isclient): `Boolean`
-* [IsServer](#isserver): `Boolean`
-* [IsStudio](#isstudio): `Boolean`
-
-</details>
-
-<details>
-<summary><b>Signals</b></summary>
-
-Signals of `RunService`.
-<br><br>
-
-* [Heartbeat](#heartbeat): [`Signal`](../datatypes/signal.md)
-
-</details>
+RunService.Heartbeat:Connect(function(deltaTime)
+	part.CFrame *= CFrame.Angles(0, deltaTime, 0)
+end)
+```
 
 ## Methods
 
-### IsClient
-
-> `Boolean`
->
-> `RunService:IsClient()`
->
-> Returns whether the current script runs in a client context.
-
-<br/>
-
-### IsServer
-
-> `Boolean`
->
-> `RunService:IsServer()`
->
-> Returns whether the current script runs in a server context.
-
-<br/>
-
-### IsStudio
-
-> `Boolean`
->
-> `RunService:IsStudio()`
->
-> Returns whether the current runtime is Vortex Studio.
-
-<br/>
+- `IsServer(): boolean` - returns whether the code runs on the server;
+- `IsClient(): boolean` - returns whether the code runs on a client;
+- `IsStudio(): boolean` - returns whether the code runs in Vortex Studio.
 
 ## Signals
 
-### Heartbeat
-
-> [`Signal`](../datatypes/signal.md)
->
-> `RunService.Heartbeat`
->
-> Fires once per runtime update with the elapsed time since the previous update.
-
-#### Parameters
-
-- `deltaTime`: `Number` — elapsed time in seconds since the previous heartbeat.
+- `Stepped(time: number, deltaTime: number)` - fires every frame before physics, with the elapsed game time and the seconds since the last frame;
+- `Heartbeat(deltaTime: number)` - fires every frame after physics, with the seconds since the last frame;
+- `RenderStepped(deltaTime: number)` - fires every frame before the frame is drawn. Connecting to it raises an error outside a `LocalScript`.
 
 ## Notes
 
-`IsClient()` returns `true` in a `LocalScript` and `false` in a `Script`. `IsServer()` returns the inverse. `IsStudio()` returns `true` when the code is running inside Vortex Studio.
-
-`Heartbeat` supports `Connect`, `Once`, and `Wait`. Its `deltaTime` varies between updates, so it should not be treated as a fixed interval.
+- `deltaTime` changes from frame to frame.

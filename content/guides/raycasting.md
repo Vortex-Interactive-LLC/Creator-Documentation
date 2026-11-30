@@ -2,7 +2,7 @@
 title: Raycasting
 description: Find what is in front of a point by casting a ray.
 ---
-`workspace:Raycast(origin, direction, params)` fires an invisible ray and tells you the first thing it hits.
+`workspace:Raycast(origin, direction, params)` casts a ray and returns the first thing it hits.
 
 ```luau
 local origin = Vector3.new(0, 5, 0)
@@ -20,30 +20,30 @@ end
 
 A [`RaycastResult`](../reference/datatypes/raycast-result.md) has:
 
-- `Instance` - the part that was hit;
+- `Instance` - the part or terrain that was hit;
 - `Position` - the point of impact;
 - `Normal` - the direction the surface faces at that point;
 - `Distance` - how far the ray travelled before hitting;
-- `Material` - the material of the part.
+- `Material` - the material at the hit.
 
 ## Ignoring or limiting what is hit
 
-Pass a [`RaycastParams`](../reference/datatypes/raycast-params.md) table as the third argument. It is an ordinary table with two fields.
+Pass a [`RaycastParams`](../reference/datatypes/raycast-params.md) as the third argument. A table with the same fields also works.
 
 ```luau
-local params = {
-    FilterDescendantsInstances = { workspace.Wall, player.Character },
-    FilterType = "Exclude",
-}
+local params = RaycastParams.new()
+params.FilterDescendantsInstances = { workspace.Wall, player.Character }
+params.FilterType = Enum.RaycastFilterType.Exclude
 
 local result = workspace:Raycast(origin, direction, params)
 ```
 
-With `"Exclude"` the listed instances and their descendants are ignored. With `"Include"` only they can be hit. The field names are exact: `ExcludeInstances` and `IncludeInstances` are not recognised and have no effect.
+With `Exclude`, the listed instances and their descendants are ignored. With `Include`, only they can be hit. `IgnoreWater` skips terrain water, and `RespectCanCollide` skips parts with `CanCollide` set to `false`.
+
+## Shape casts
+
+`workspace:Spherecast(position, radius, direction, params)` and `workspace:Blockcast(cframe, size, direction, params)` sweep a sphere or a box instead of a thin ray, and return the first hit the same way. See [`Workspace`](../reference/classes/workspace.md).
 
 ## Casting from the camera
 
-In a `LocalScript`, combine a ray from the camera with `Raycast` to find what the cursor points at. See [Mouse & Camera](mouse-and-camera.md).
-
-> [!NOTE]
-> `workspace:Spherecast` and `workspace:Blockcast` exist, but calling them from a server `Script` currently raises `Cast is not supported on the game server yet`.
+In a `LocalScript`, combine a ray from the camera with `Raycast` to find what the cursor points at. See [Mouse & Camera](./mouse-and-camera.md).

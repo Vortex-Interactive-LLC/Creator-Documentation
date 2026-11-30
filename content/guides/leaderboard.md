@@ -3,55 +3,33 @@ title: Leaderboards
 description: Learn how to create and update player leaderboards using leaderstats.
 ---
 
-> Leaderboards display player statistics using a `Folder` named `leaderstats` parented to a player. Value objects such as `IntValue`, `StringValue`, and `BoolValue` can be placed inside this folder to display stats on the built-in leaderboard.
+## Summary
 
-The leaderboard is a built-in feature that lists all players and their stats.
+The built-in leaderboard lists every player and their stats. A player's stats are the value objects in a `Folder` named `leaderstats` inside their [`Player`](../reference/classes/player.md).
 
-### Creating a Leaderboard
+## Adding stats
 
-A leaderboard can be created by adding a `Folder` named `leaderstats` to a player. Value objects parented to this folder are displayed on the built-in leaderboard.
-
-Here's a simple example:
-
-```lua
-local Players = game.Players
+```luau
+local Players = game:GetService("Players")
 
 Players.PlayerAdded:Connect(function(player)
-    local leaderstats = Instance.new("Folder")
-    leaderstats.Name = "leaderstats"
-    leaderstats.Parent = player
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	leaderstats.Parent = player
 
-    local cash = Instance.new("IntValue")
-    cash.Name = "Cash"
-    cash.Value = 50
-    cash.Parent = leaderstats
+	local cash = Instance.new("IntValue")
+	cash.Name = "Cash"
+	cash.Value = 50
+	cash.Parent = leaderstats
 end)
 ```
 
- This example creates a `Cash` statistic for each player, initialized to `50`.
+Each value object becomes a column named after it. [`IntValue`](../reference/classes/int-value.md), [`NumberValue`](../reference/classes/number-value.md), [`StringValue`](../reference/classes/string-value.md), and [`BoolValue`](../reference/classes/bool-value.md) are shown.
 
-> [!NOTE]
-> The folder must be named `leaderstats` for its values to appear on the built-in leaderboard.
+## Updating stats
 
-### Updating Statistics
+Setting `Value` updates the leaderboard for every player.
 
-Statistics can be updated by changing the `Value` property of their corresponding value objects.
-
-For example, the following code adds 10 cash to a player's existing cash value:
-
-```lua
+```luau
 player.leaderstats.Cash.Value += 10
 ```
-
-Changes to these values are reflected on the leaderboard.
-
-### Supported Value Types
-
- These value types work on leaderboards:
-
-* `IntValue`
-* `NumberValue`
-* `StringValue`
-* `BoolValue`
-
-> Choose a value type based on the kind of statistic you want to display.

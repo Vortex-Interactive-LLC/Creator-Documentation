@@ -1,63 +1,48 @@
 ---
 title: RemoteEvent
-description: An event that sends information between clients and the server.
+description: Sends messages between the server and clients.
 ---
 
 ## Summary
 
-A `RemoteEvent` can be used to communicate from the server to a client (or all clients) and vice versa.
-
-For additional information, see [RemoteFunction](./remote-function.md).
-
-### Example
+A `RemoteEvent` sends one-way messages from the server to clients and from clients to the server. It is usually kept in [`ReplicatedStorage`](./replicated-storage.md) so both sides can find it. See [Remote events](../../guides/remote-events.md).
 
 ```luau
--- server
-
+-- Script
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Players = game:GetService("Players")
-local MyRemote = ReplicatedStorage:WaitForChild("MyRemote") -- WaitForChild is important.
+local remote = ReplicatedStorage:WaitForChild("Message")
 
-local activePlayers = Players:GetPlayers()
-local random_player = activePlayers[math.random(1, #activePlayers)]
-MyRemote:FireClient(random_player, "Message coming from the server!")
-MyRemote:FireAllClients("Minions, tonight, we'll steal the moon!!!")
-
-local function reply_received(player, reply)
-    print("Reply received from " .. player.Name .. ": " .. reply)
-end
-
-MyRemote.OnServerEvent:Connect(reply_received)
+remote.OnServerEvent:Connect(function(player, text)
+	print(player.Name, "sent", text)
+	remote:FireAllClients(player.Name .. ": " .. text)
+end)
 ```
 
 ```luau
 -- LocalScript
-
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local MyRemote = ReplicatedStorage:WaitForChild("MyRemote")
+local remote = ReplicatedStorage:WaitForChild("Message")
 
-function received_msg(msg)
-    print("Message received: " .. msg .. ". Replying.")
-    MyRemote:FireServer("Copy that.")
-end
+remote.OnClientEvent:Connect(function(text)
+	print(text)
+end)
 
-MyRemote.OnClientEvent:Connect(received_msg)
+remote:FireServer("Hello")
 ```
 
 ## Methods
 
-- `FireAllClients(arguments: Tuple) : ()` - Sends data to all clients;
-- `FireClient(player: Player, arguments: Tuple) : ()` - Sends data from the server to a client;
-- `FireServer(arguments: Tuple) : ()` - Sends data from the client to the server.
+- `FireServer(...: any)` - sends the arguments to the server. Client only;
+- `FireClient(player: Player, ...: any)` - sends the arguments to one client. Server only;
+- `FireAllClients(...: any)` - sends the arguments to every client. Server only.
 
-## Events
+## Signals
 
-- `OnClientEvent(arguments: Tuple) : Signal` - Fires when the client receives data from the server;
-- `OnServerEvent(player: Player, arguments: Tuple) : Signal` - Fires when the server receives data from the client.
+- `OnServerEvent(player: Player, ...: any)` - fires on the server when a client calls `FireServer`, with the sending player first;
+- `OnClientEvent(...: any)` - fires on a client when the server calls `FireClient` or `FireAllClients`.
 
 ## Notes
 
-- Create RemoteEvents in `ReplicatedStorage` through the editor before play. Editor-authored remotes dispatch from `FireServer` to `OnServerEvent`; remotes created by a script at runtime do not dispatch to the server handler.
-- `OnServerEvent` receives the `Player` who fired the event as its first argument.
-- Arguments can be numbers, strings, booleans, `nil`, `Vector2`, `Vector3`, `Color3`, and tables of those. Instances, including a `Player` and the character, cannot be sent.
-- `FireServer` can only be called from a client script.
+- Arguments can be `nil`, booleans, numbers, strings, `Vector3`, `Vector2`, `CFrame`, `Color3`, `UDim`, `UDim2`, `Rect`, `NumberRange`, `EnumItem`, instances, and tables of those. Other values raise an error;
+- An instance the receiving side cannot see arrives as `nil`;
+- A call can have at most 1024 arguments, tables nested at most 16 deep, and 256 KB of text in total.

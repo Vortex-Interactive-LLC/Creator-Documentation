@@ -1,108 +1,53 @@
 ---
 title: Attributes
-description: Attributes are custom properties that can be given to an Instance. A value can be a boolean, number, or string.
+description: Store custom named values on any instance.
 ---
-> [!Summary]
-> Attributes let you store custom metadata on an Instance using name-value pairs. Use `SetAttribute` to create or update values, `GetAttribute` to read one value, and `GetAttributes` to inspect all stored attributes on the object.
 
-### Methods
-___________________
-### SetAttribute
-Creates, updates, or removes an attribute value.
-```
-Instance:SetAttribute(Attribute: string, Value: boolean | number | string | nil)
-```
-#### Parameters
+## Summary
 
-```
-Attribute: string
-The name of the attribute being set.
-```
-```
-Value: boolean | number | string | nil
-The value to set the specified attribute to.
-```
+Attributes are custom values stored on an instance under a name. Any instance can hold attributes, including a `Player` and a character. The methods are listed on the [`Instance`](../reference/classes/instance.md) page.
 
-#### Returns
-```
-()
-```
-The SetAttribute method is used for modifying an attribute's value or creating a new attribute if it does not already exist. If the value given is nil, the attribute will be removed.
-#### Examples
-In the code snippet below, it sets the `"Id"` attribute of the Part to `1`.
-```luau
-local Part = workspace:WaitForChild("Part")
-Part:SetAttribute("Id", 1)
-```
+## Setting and reading
 
-___________________
-### GetAttribute
-
-```
-Instance:GetAttribute(Attribute: string): boolean | number | string | nil
-```
-#### Parameters
-
-```
-Attribute: string
-The name of the attribute being retrieved.
-```
-#### Returns
-```
-boolean | number | string | nil
-The value assigned to the specified attribute. If no value has been assigned to the attribute, nil is returned.
-```
-The GetAttribute method is used for retrieving the value assigned to the specified attribute.
-#### Examples
-In the code snippet below, it retrieves the Id attribute and then prints it.
-```luau
-local Part = workspace:WaitForChild("Part")
-local Id = Part:GetAttribute("Id")
-print(Id)
-```
-
-___________________
-### GetAttributes
-GetAttributes returns a dictionary containing the attributes of an Instance.
-
-___________________
-### GetAttributeChangedSignal
-```
-Instance:GetAttributeChangedSignal(Attribute: string)
-```
-
-#### Parameters
-```
-Attribute: string
-The name of the specified attribute for which the change signal is being returned. 
-```
-#### Returns
-```
-ScriptSignal
-An event that fires when the specified attribute changes.
-```
-### Creating Attributes
-
-Call `SetAttribute` with a new name to create an attribute. Set the same name again to update it, or pass `nil` to remove it.
+`SetAttribute` creates an attribute or changes it, and setting it to `nil` removes it. `GetAttribute` returns the value, or `nil` when the attribute is not set.
 
 ```luau
 local part = workspace:WaitForChild("Part")
 
-part:SetAttribute("Id", 1)       -- create
-part:SetAttribute("Id", 2)       -- update
-part:SetAttribute("Id", nil)     -- remove
+part:SetAttribute("Id", 1)
+part:SetAttribute("Id", 2)
+print(part:GetAttribute("Id")) --> 2
+
+part:SetAttribute("Id", nil)
+print(part:GetAttribute("Id")) --> nil
 ```
 
-Use `GetAttributes()` when several current values are needed; it returns a table keyed by attribute name.
+`GetAttributes` returns a table of every attribute, keyed by name.
 
-## Supported value types
+```luau
+for name, value in part:GetAttributes() do
+	print(name, value)
+end
+```
 
-An attribute value must be `nil`, a `boolean`, a `number`, or a `string`. Other values, such as `Vector3`, `Color3`, and tables, raise an error. Attribute names cannot be empty.
+## Listening for changes
 
-## Behavior
+`GetAttributeChangedSignal(name)` returns a signal for one attribute. `AttributeChanged` fires for every attribute and passes its name. Neither fires when an attribute is set to the value it already holds.
 
-`SetAttribute`, `GetAttribute`, `GetAttributes`, and removal through `SetAttribute(name, nil)` work on any instance, including `Player` objects. `GetAttributes` returns a table containing the current values.
+```luau
+part:GetAttributeChangedSignal("Health"):Connect(function()
+	print("Health is now", part:GetAttribute("Health"))
+end)
+```
 
-`GetAttributeChangedSignal` fires when the attribute changes, whether or not the instance has a parent yet. Setting an attribute to the value it already holds does not fire it.
+## Value types
 
-A player's `Character` is an exception to the client/server boundary: attributes a server Script sets on it reach the owning client, where a LocalScript reads them through `LocalPlayer.Character:GetAttribute`. Attributes a LocalScript sets are not sent to the server.
+An attribute value can be a `boolean`, `number`, `string`, `Vector3`, `Vector2`, `CFrame`, `Color3`, `UDim`, `UDim2`, `Rect`, `NumberRange`, or `EnumItem`. An instance, a table, a `ColorSequence`, or a `NumberSequence` raises an error.
+
+## Names
+
+A name is 1 to 100 characters of letters, digits, `_`, `.`, `-`, and `/`, and cannot start with `VRTX`. The attributes of one instance can use at most 1 MB in total.
+
+## Replication
+
+Attributes set by a server `Script` reach every client that can see the instance. Attributes set by a `LocalScript` stay on that client.

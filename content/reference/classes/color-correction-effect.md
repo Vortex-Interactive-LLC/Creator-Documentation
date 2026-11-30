@@ -16,15 +16,14 @@ correction.Parent = game:GetService("Lighting")
 
 ## Properties
 
-- `Enabled` - `boolean`, defaults to `true`;
-- `Brightness` - `number` from `-1` to `1`. Defaults to `0`;
-- `Contrast` - `number` from `-1` to `1`. Defaults to `0`;
-- `Saturation` - `number` from `-1` to `1`. `-1` is black and white. Defaults to `0`;
-- `TintColor` - [`Color3`](../datatypes/color3.md), defaults to white;
+- `Enabled` - `boolean`, whether the effect is used. Defaults to `true`;
+- `Brightness` - `number` from `-1` to `1`, added to every color. Defaults to `0`;
+- `Contrast` - `number` from `-1` to `1`, how far colors are pushed from middle gray. Defaults to `0`;
+- `Saturation` - `number` from `-1` to `1`, where `-1` is black and white. Defaults to `0`;
+- `TintColor` - [`Color3`](../datatypes/color3.md), multiplied with every color. Defaults to white;
 - `Name`, `ClassName`, `Parent`.
 
 ## Notes
 
-- It works at every graphics quality;
-- Several enabled `ColorCorrectionEffect` objects in `Lighting` and the camera add together;
-- `TintColor` is approximated with a warm to cool and green to magenta shift, so strong tints are not exact.
+- Several enabled `ColorCorrectionEffect` objects in `Lighting` and the camera combine. `Brightness`, `Contrast`, and `Saturation` add, and `TintColor` values multiply;
+- On the OpenGL backend, `TintColor` is approximated with a warm to cool and green to magenta shift.

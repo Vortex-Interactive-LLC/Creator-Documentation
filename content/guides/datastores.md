@@ -2,7 +2,7 @@
 title: DataStores
 description: Save and load player data that persists between servers and sessions.
 ---
-[`DataStoreService`](../reference/classes/data-store-service.md) saves data that lives beyond a single server, such as a player's coins or inventory. It is only available in server scripts. Calling `game:GetService("DataStoreService")` from a `LocalScript` raises an error.
+[`DataStoreService`](../reference/classes/data-store-service.md) saves data that lives beyond a single server, such as a player's coins or inventory. It works only in a server `Script`; its methods raise an error in a `LocalScript`.
 
 ```luau
 -- Script
@@ -40,7 +40,7 @@ local old = store:RemoveAsync("key")
 - `GetAsync(key)` returns the value and a [`DataStoreKeyInfo`](../reference/datatypes/data-store-key-info.md). A key that was never saved returns `nil`.
 - `SetAsync(key, value)` saves the value and returns the new version string.
 - `RemoveAsync(key)` deletes the key and returns the value it held.
-- `IncrementAsync(key, delta)` adds to a number and returns the result. `delta` defaults to `1`, and a missing key starts from `0`.
+- `IncrementAsync(key, delta)` adds to a number and returns the result and a `DataStoreKeyInfo`. `delta` defaults to `1`, and a missing key starts from `0`.
 
 A key is a string of 1 to 50 characters. A number is also accepted and converted to a string, so `12345` and `"12345"` are the same key.
 
@@ -62,7 +62,7 @@ Numbers, strings, booleans, and tables of those can be stored, including nested 
 
 ## Errors
 
-Failures raise an error whose message starts with a numeric code. Wrap calls in `pcall` so one failed save does not stop your script.
+Failures raise an error whose message starts with a numeric code. `pcall` catches the error.
 
 ```luau
 local ok, result = pcall(function()
@@ -92,7 +92,7 @@ Each kind of request has a budget that refills over time and grows with the numb
 local left = DataStoreService:GetRequestBudgetForRequestType(Enum.DataStoreRequestType.GetAsync)
 ```
 
-Writing the same key more than once every 6 seconds queues the later writes instead of sending them straight away, and reading a key you just read within about 4 seconds returns the cached value. Save when a player leaves rather than on every change.
+Writing the same key more than once every 6 seconds queues the later writes instead of sending them straight away, and reading a key you just read within about 4 seconds returns the cached value. 
 
 ## Saving when the server closes
 
@@ -108,7 +108,7 @@ end)
 
 ## Ordered stores
 
-An [`OrderedDataStore`](../reference/classes/ordered-data-store.md) keeps integer values and can return them sorted, which makes it the tool for leaderboards.
+An [`OrderedDataStore`](../reference/classes/ordered-data-store.md) keeps integer values and can return them sorted, such as for a leaderboard.
 
 ```luau
 local scores = DataStoreService:GetOrderedDataStore("TopScores")

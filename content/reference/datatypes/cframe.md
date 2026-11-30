@@ -1,491 +1,70 @@
 ---
 title: CFrame
-description: A data type that represents both a 3D position and orientation.
+description: A position and rotation in 3D space.
 ---
 
 ## Summary
 
-<details>
-<summary><b>Properties</b></summary>
+A `CFrame` (coordinate frame) holds a position and a rotation. Parts, attachments, and the camera use it for placement. A `CFrame` cannot be changed after it is created; operations return a new one.
 
-Properties of a `CFrame`.
-<br><br>
+```luau
+local start = CFrame.new(0, 10, 0)
+local turned = start * CFrame.Angles(0, math.rad(90), 0)
+local facing = CFrame.lookAt(Vector3.new(0, 5, 0), Vector3.new(10, 5, 10))
 
-* [Position](#position): `Vector3`
-* [Rotation](#rotation): `CFrame`
-* [X](#x), [Y](#y), [Z](#z): `Number`
-* [LookVector](#lookvector), [RightVector](#rightvector), [UpVector](#upvector): `Vector3`
-* [XVector](#xvector), [YVector](#yvector), [ZVector](#zvector): `Vector3`
-
-</details>
-
-<details>
-<summary><b>Constants</b></summary>
-
-Constants of a `CFrame`.
-<br><br>
-
-* [identity](#identity): `CFrame`
-
-</details>
-
-<details>
-<summary><b>Constructors</b></summary>
-
-Constructors of a `CFrame`.
-<br><br>
-
-* [new](#new): `CFrame`
-* [Angles](#angles): `CFrame`
-* [fromAxisAngle](#fromaxisangle): `CFrame`
-* [fromEulerAnglesXYZ](#fromeuleranglesxyz): `CFrame`
-* [fromEulerAnglesYXZ](#fromeuleranglesyxz): `CFrame`
-* [fromMatrix](#frommatrix): `CFrame`
-* [fromOrientation](#fromorientation): `CFrame`
-* [lookAt](#lookat): `CFrame`
-
-</details>
-
-<details>
-<summary><b>Methods</b></summary>
-
-Methods of a `CFrame`.
-<br><br>
-
-* [GetComponents](#getcomponents): `...Number`
-* [Inverse](#inverse): `CFrame`
-* [Lerp](#lerp): `CFrame`
-* [PointToObjectSpace](#pointtoobjectspace): `Vector3`
-* [PointToWorldSpace](#pointtoworldspace): `Vector3`
-* [ToEulerAnglesXYZ](#toeuleranglesxyz): `Number, Number, Number`
-* [ToEulerAnglesYXZ](#toeuleranglesyxz): `Number, Number, Number`
-* [ToObjectSpace](#toobjectspace): `CFrame`
-* [ToOrientation](#toorientation): `Number, Number, Number`
-* [ToWorldSpace](#toworldspace): `CFrame`
-* [VectorToObjectSpace](#vectortoobjectspace): `Vector3`
-* [VectorToWorldSpace](#vectortoworldspace): `Vector3`
-
-</details>
-
-## Properties
-
-### Position
-
-> `Vector3`
->
-> The position component of the CFrame.
-
-<br/>
-
-### Rotation
-
-> `CFrame`
->
-> The rotation component of the CFrame, with its position reset to the origin.
-
-<br/>
-
-### X
-
-> `Number`
->
-> The X coordinate of the CFrame position.
-
-<br/>
-
-### Y
-
-> `Number`
->
-> The Y coordinate of the CFrame position.
-
-<br/>
-
-### Z
-
-> `Number`
->
-> The Z coordinate of the CFrame position.
-
-<br/>
-
-### LookVector
-
-> `Vector3`
->
-> The normalized forward direction of the CFrame.
-
-<br/>
-
-### RightVector
-
-> `Vector3`
->
-> The normalized right direction of the CFrame.
-
-<br/>
-
-### UpVector
-
-> `Vector3`
->
-> The normalized up direction of the CFrame.
-
-<br/>
-
-### XVector
-
-> `Vector3`
->
-> The X basis vector of the rotation matrix. Equivalent to `RightVector`.
-
-<br/>
-
-### YVector
-
-> `Vector3`
->
-> The Y basis vector of the rotation matrix. Equivalent to `UpVector`.
-
-<br/>
-
-### ZVector
-
-> `Vector3`
->
-> The Z basis vector of the rotation matrix. Equivalent to `-LookVector`.
-
-<br/>
-
-## Constants
-
-### identity
-
-> `CFrame`
->
-> `CFrame.identity`
->
-> The CFrame at `(0, 0, 0)` with no rotation.
-
-<br/>
+workspace.Part.CFrame = turned
+print(facing.LookVector)
+```
 
 ## Constructors
 
-### new
+- `CFrame.new(): CFrame` - returns the identity `CFrame`;
+- `CFrame.new(position: Vector3): CFrame` - returns a `CFrame` at `position` with no rotation;
+- `CFrame.new(position: Vector3, lookAt: Vector3): CFrame` - returns a `CFrame` at `position` facing `lookAt`;
+- `CFrame.new(x: number, y: number, z: number): CFrame` - returns a `CFrame` at `x`, `y`, `z` with no rotation;
+- `CFrame.new(x, y, z, qX, qY, qZ, qW): CFrame` - returns a `CFrame` with a position and a rotation quaternion;
+- `CFrame.new(x, y, z, r00, r01, r02, r10, r11, r12, r20, r21, r22): CFrame` - returns a `CFrame` with a position and a rotation matrix given by rows;
+- `CFrame.lookAt(at: Vector3, target: Vector3, up: Vector3?): CFrame` - returns a `CFrame` at `at` whose `LookVector` points at `target`. `up` defaults to `Vector3.yAxis`;
+- `CFrame.Angles(rx: number, ry: number, rz: number): CFrame` - returns a rotation from angles in radians around the X, Y, and Z axes. `CFrame.fromEulerAnglesXYZ` is the same;
+- `CFrame.fromEulerAnglesYXZ(rx: number, ry: number, rz: number): CFrame` - returns a rotation from angles in radians, applied in Y, X, Z order. `CFrame.fromOrientation` is the same;
+- `CFrame.fromAxisAngle(axis: Vector3, angle: number): CFrame` - returns a rotation of `angle` radians around `axis`;
+- `CFrame.fromMatrix(position: Vector3, vX: Vector3, vY: Vector3, vZ: Vector3?): CFrame` - returns a `CFrame` from a position and the right, up, and back vectors. `vZ` defaults to the cross product of `vX` and `vY`.
 
-> `CFrame`
->
-> `CFrame.new()`
->
-> `CFrame.new(position: Vector3)`
->
-> `CFrame.new(x: Number, y: Number, z: Number)`
->
-> Creates a CFrame at the origin, from a position vector, or from three position coordinates.
+## Constants
 
-#### Parameters
+- `CFrame.identity` - the `CFrame` at `0, 0, 0` with no rotation.
 
-- `position`: `Vector3` — the position of the CFrame.
-- `x`: `Number` — the X position.
-- `y`: `Number` — the Y position.
-- `z`: `Number` — the Z position.
+## Properties
 
-<br/>
-
-### Angles
-
-> `CFrame`
->
-> `CFrame.Angles(rotationX: Number, rotationY: Number, rotationZ: Number)`
->
-> Creates a CFrame rotated by the supplied angles in radians.
-
-#### Parameters
-
-- `rotationX`: `Number` — the X-axis rotation in radians.
-- `rotationY`: `Number` — the Y-axis rotation in radians.
-- `rotationZ`: `Number` — the Z-axis rotation in radians.
-
-<br/>
-
-### fromAxisAngle
-
-> `CFrame`
->
-> `CFrame.fromAxisAngle(axis: Vector3, angle: Number)`
->
-> Creates a CFrame rotated around `axis` by `angle` radians.
-
-#### Parameters
-
-- `axis`: `Vector3` — the axis of rotation.
-- `angle`: `Number` — the rotation angle in radians.
-
-<br/>
-
-### fromEulerAnglesXYZ
-
-> `CFrame`
->
-> `CFrame.fromEulerAnglesXYZ(rotationX: Number, rotationY: Number, rotationZ: Number)`
->
-> Creates a CFrame using Euler rotations in XYZ order.
-
-#### Parameters
-
-- `rotationX`: `Number` — the X-axis rotation in radians.
-- `rotationY`: `Number` — the Y-axis rotation in radians.
-- `rotationZ`: `Number` — the Z-axis rotation in radians.
-
-<br/>
-
-### fromEulerAnglesYXZ
-
-> `CFrame`
->
-> `CFrame.fromEulerAnglesYXZ(rotationX: Number, rotationY: Number, rotationZ: Number)`
->
-> Creates a CFrame using Euler rotations in YXZ order.
-
-#### Parameters
-
-- `rotationX`: `Number` — the X-axis rotation in radians.
-- `rotationY`: `Number` — the Y-axis rotation in radians.
-- `rotationZ`: `Number` — the Z-axis rotation in radians.
-
-<br/>
-
-### fromMatrix
-
-> `CFrame`
->
-> `CFrame.fromMatrix(position: Vector3, vX: Vector3, vY: Vector3, vZ: Vector3)`
->
-> Creates a CFrame from a position and its three rotation basis vectors.
-
-#### Parameters
-
-- `position`: `Vector3` — the position of the CFrame.
-- `vX`: `Vector3` — the X basis vector.
-- `vY`: `Vector3` — the Y basis vector.
-- `vZ`: `Vector3` — the Z basis vector.
-
-<br/>
-
-### fromOrientation
-
-> `CFrame`
->
-> `CFrame.fromOrientation(rotationX: Number, rotationY: Number, rotationZ: Number)`
->
-> Creates a CFrame from X, Y, and Z orientation angles in radians.
-
-#### Parameters
-
-- `rotationX`: `Number` — the X-axis rotation in radians.
-- `rotationY`: `Number` — the Y-axis rotation in radians.
-- `rotationZ`: `Number` — the Z-axis rotation in radians.
-
-<br/>
-
-### lookAt
-
-> `CFrame`
->
-> `CFrame.lookAt(position: Vector3, target: Vector3)`
->
-> Creates a CFrame at `position` oriented toward `target`.
-
-#### Parameters
-
-- `position`: `Vector3` — the position of the CFrame.
-- `target`: `Vector3` — the point toward which the CFrame faces.
-
-<br/>
+- `Position` - [`Vector3`](./vector3.md), the position. `p` is the same;
+- `X`, `Y`, `Z` - `number`, the components of `Position`;
+- `Rotation` - `CFrame`, the same rotation at `0, 0, 0`;
+- `LookVector` - [`Vector3`](./vector3.md), the forward direction, which is the negative Z axis;
+- `RightVector` - [`Vector3`](./vector3.md), the X axis. `XVector` is the same;
+- `UpVector` - [`Vector3`](./vector3.md), the Y axis. `YVector` is the same;
+- `ZVector` - [`Vector3`](./vector3.md), the Z axis, which points backward.
 
 ## Methods
 
-### GetComponents
-
-> `...Number`
->
-> `cframe:GetComponents()`
->
-> Returns the position and rotation-matrix components of the CFrame.
-
-<br/>
-
-### Inverse
-
-> `CFrame`
->
-> `cframe:Inverse()`
->
-> Returns the inverse transformation of `cframe`.
-
-<br/>
-
-### Lerp
-
-> `CFrame`
->
-> `cframe:Lerp(goal: CFrame, alpha: Number)`
->
-> Interpolates between `cframe` and `goal`.
-
-#### Parameters
-
-- `goal`: `CFrame` — the target transformation.
-- `alpha`: `Number` — the interpolation amount, from `0` to `1`.
-
-<br/>
-
-### PointToObjectSpace
-
-> `Vector3`
->
-> `cframe:PointToObjectSpace(point: Vector3)`
->
-> Converts a world-space point to the CFrame's object space.
-
-#### Parameters
-
-- `point`: `Vector3` — the world-space point.
-
-<br/>
-
-### PointToWorldSpace
-
-> `Vector3`
->
-> `cframe:PointToWorldSpace(point: Vector3)`
->
-> Converts an object-space point to world space.
-
-#### Parameters
-
-- `point`: `Vector3` — the object-space point.
-
-<br/>
-
-### ToEulerAnglesXYZ
-
-> `Number, Number, Number`
->
-> `cframe:ToEulerAnglesXYZ()`
->
-> Returns the CFrame rotation as X, Y, and Z Euler angles in radians.
-
-<br/>
-
-### ToEulerAnglesYXZ
-
-> `Number, Number, Number`
->
-> `cframe:ToEulerAnglesYXZ()`
->
-> Returns the CFrame rotation as X, Y, and Z Euler angles in radians, using YXZ order.
-
-<br/>
-
-### ToObjectSpace
-
-> `CFrame`
->
-> `cframe:ToObjectSpace(other: CFrame)`
->
-> Converts `other` into `cframe`'s object space.
-
-#### Parameters
-
-- `other`: `CFrame` — the world-space transformation.
-
-<br/>
-
-### ToOrientation
-
-> `Number, Number, Number`
->
-> `cframe:ToOrientation()`
->
-> Returns the CFrame rotation as X, Y, and Z orientation angles in radians.
-
-<br/>
-
-### ToWorldSpace
-
-> `CFrame`
->
-> `cframe:ToWorldSpace(other: CFrame)`
->
-> Converts `other` from `cframe`'s object space to world space.
-
-#### Parameters
-
-- `other`: `CFrame` — the object-space transformation.
-
-<br/>
-
-### VectorToObjectSpace
-
-> `Vector3`
->
-> `cframe:VectorToObjectSpace(vector: Vector3)`
->
-> Converts a world-space direction vector to object space without applying position.
-
-#### Parameters
-
-- `vector`: `Vector3` — the world-space direction vector.
-
-<br/>
-
-### VectorToWorldSpace
-
-> `Vector3`
->
-> `cframe:VectorToWorldSpace(vector: Vector3)`
->
-> Converts an object-space direction vector to world space without applying position.
-
-#### Parameters
-
-- `vector`: `Vector3` — the object-space direction vector.
-
-<br/>
-
-## Position and rotation example
-
-A CFrame stores position and rotation together. Angles use radians, so `math.rad` makes degree values easier to read:
-
-```luau
-local position = CFrame.new(0, 5, 0)
-local quarterTurn = CFrame.Angles(0, math.rad(90), 0)
-local transform = position * quarterTurn
-
-local part = workspace:FindFirstChild("MyPart")
-if part then
-    part.CFrame = transform
-end
-```
-
-Multiplication composes transforms. In this example, the Part is placed five studs above the origin and rotated 90 degrees around the Y axis.
+- `Inverse(): CFrame` - returns the inverse, so that `cf * cf:Inverse()` is the identity;
+- `Lerp(goal: CFrame, alpha: number): CFrame` - returns the `CFrame` `alpha` of the way to `goal`, blending position and rotation;
+- `ToWorldSpace(cf: CFrame): CFrame` - returns `self * cf`;
+- `ToObjectSpace(cf: CFrame): CFrame` - returns `self:Inverse() * cf`;
+- `PointToWorldSpace(point: Vector3): Vector3` - returns `self * point`;
+- `PointToObjectSpace(point: Vector3): Vector3` - returns `self:Inverse() * point`;
+- `VectorToWorldSpace(vector: Vector3): Vector3` - rotates `vector` by the rotation, ignoring the position;
+- `VectorToObjectSpace(vector: Vector3): Vector3` - rotates `vector` by the inverse rotation, ignoring the position;
+- `ToEulerAnglesXYZ(): (number, number, number)` - returns the angles in radians that `CFrame.Angles` takes;
+- `ToEulerAnglesYXZ(): (number, number, number)` - returns the angles in radians that `CFrame.fromEulerAnglesYXZ` takes. `ToOrientation` is the same;
+- `GetComponents(): ...number` - returns the 12 numbers that `CFrame.new` takes: the position, then the rotation matrix by rows. `components` is the same.
 
 ## Operators
 
-The following expressions completed successfully in both `Script` and `LocalScript`:
-
-```lua
-cframe + vector3
-cframe - vector3
-cframe * otherCFrame
-cframe * vector3
-```
-
-Addition and subtraction translate the CFrame. Multiplication composes two CFrames or transforms a `Vector3` point.
+- `CFrame * CFrame` - returns the combined `CFrame`, applying the right side in the space of the left;
+- `CFrame * Vector3` - returns the point moved into world space, the same as `PointToWorldSpace`;
+- `CFrame + Vector3`, `CFrame - Vector3` - returns the `CFrame` moved by the vector, with the same rotation;
+- `CFrame == CFrame` - returns whether every component is equal.
 
 ## Notes
 
-`CFrame.fromMatrix` requires all three basis vectors. Calling it without `vZ` fails.
-
-The lowercase aliases `components`, `toEulerAnglesXYZ`, and `toEulerAnglesYXZ` are also exposed; this reference uses the canonical names.
+- Angles are in radians. `math.rad` converts degrees to radians.

@@ -5,9 +5,7 @@ description: Settings for TextService:GetTextBoundsAsync.
 
 ## Summary
 
-Create one with `Instance.new("GetTextBoundsParams")`, set the properties, and pass it to [`TextService:GetTextBoundsAsync`](./text-service.md). It cannot be parented to anything.
-
-### Example
+A `GetTextBoundsParams` describes text to measure with [`TextService:GetTextBoundsAsync`](./text-service.md). It cannot be parented to anything.
 
 ```luau
 local TextService = game:GetService("TextService")
@@ -23,8 +21,9 @@ local size = TextService:GetTextBoundsAsync(params)
 
 ## Properties
 
-- `Text: string` - the text to measure. Defaults to an empty string;
-- `Font: Font` - the font to measure with. Defaults to the first bundled font;
-- `Size: number` - the text size. Defaults to `14`;
-- `Width: number` - the width the text wraps at. Defaults to `math.huge`, which means no wrapping;
-- `RichText: boolean` - when `true`, tags such as `<b>` are removed before measuring. Defaults to `false`. Text labels do not draw rich text yet, so this only affects the measurement.
+- `Text` - `string`, the text to measure. Defaults to `""`;
+- `Font` - [`Font`](../datatypes/font.md), the font to measure with. Defaults to `Figtree`;
+- `Size` - `number`, the text size in pixels. Defaults to `14`;
+- `Width` - `number`, the width in pixels the text wraps at. `math.huge` means no wrapping. Defaults to `math.huge`;
+- `RichText` - `boolean`, whether `Text` is measured as [rich text](./text-label.md) markup. Defaults to `false`;
+- `Name`, `ClassName`.

@@ -2,7 +2,7 @@
 title: Lighting Effects
 description: Change the mood of a place with bloom, blur, color grading, sky, haze, and highlights.
 ---
-Lighting effects are children of `Lighting`. Add them in Studio from the `Lighting` entry in the Explorer, or from a script.
+Lighting effects are children of [`Lighting`](../reference/classes/lighting.md). Post effects can also go in `workspace.CurrentCamera` from a `LocalScript` to affect only that player.
 
 ```luau
 local bloom = Instance.new("BloomEffect")
@@ -15,10 +15,10 @@ bloom.Parent = game:GetService("Lighting")
 - [`BloomEffect`](../reference/classes/bloom-effect.md) makes bright areas glow;
 - [`ColorCorrectionEffect`](../reference/classes/color-correction-effect.md) changes `Brightness`, `Contrast`, `Saturation`, and `TintColor`. Several of them add together;
 - [`DepthOfFieldEffect`](../reference/classes/depth-of-field-effect.md) blurs what is far from `FocusDistance`;
-- [`BlurEffect`](../reference/classes/blur-effect.md) blurs the whole screen, for menus and fades;
+- [`BlurEffect`](../reference/classes/blur-effect.md) blurs the whole screen;
 - [`SunRaysEffect`](../reference/classes/sun-rays-effect.md) draws light shafts from the sun.
 
-Bloom and depth of field only draw at the two highest graphics qualities. Blur and sun rays draw on every backend except OpenGL. Color correction works everywhere.
+Bloom and depth of field draw only at the two highest graphics qualities and not on the OpenGL backend. Blur and sun rays do not draw on the OpenGL backend. Color correction draws everywhere.
 
 ```luau
 local TweenService = game:GetService("TweenService")
@@ -32,7 +32,7 @@ TweenService:Create(blur, TweenInfo.new(0.5), { Size = 24 }):Play()
 
 ## Sky
 
-A [`Sky`](../reference/classes/sky.md) changes the stars and celestial bodies, and can replace the sky with a skybox made of six images.
+A [`Sky`](../reference/classes/sky.md) changes the stars and celestial bodies, and can replace the sky with a skybox made of six images. `SunTextureId` and `MoonTextureId` replace the sun and moon, and `SkyboxOrientation` rotates the skybox.
 
 ```luau
 local sky = Instance.new("Sky")

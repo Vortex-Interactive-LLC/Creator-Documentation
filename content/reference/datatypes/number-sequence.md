@@ -7,7 +7,7 @@ description: A number that changes along a line, defined by keypoints.
 
 A `NumberSequence` blends between numbers from `0` to `1` along a line. It is made of [`NumberSequenceKeypoint`](#numbersequencekeypoint)s, and it is the type of the `Transparency` property of a gradient.
 
-```lua
+```luau
 local fade = NumberSequence.new({
 	NumberSequenceKeypoint.new(0, 0),
 	NumberSequenceKeypoint.new(0.7, 0),
@@ -17,20 +17,26 @@ local fade = NumberSequence.new({
 
 ## Constructors
 
-- `NumberSequence.new(value: number)` - one number all the way along;
-- `NumberSequence.new(value0: number, value1: number)` - blends from the first to the second;
-- `NumberSequence.new(keypoints: {NumberSequenceKeypoint})` - between 2 and 20 keypoints. The first must be at time `0`, the last at time `1`, and times must not go backwards.
+- `NumberSequence.new(value: number): NumberSequence` - returns one number all the way along;
+- `NumberSequence.new(value0: number, value1: number): NumberSequence` - returns a blend from `value0` to `value1`;
+- `NumberSequence.new(keypoints: { NumberSequenceKeypoint }): NumberSequence` - returns a sequence of 2 to 20 keypoints. The first must be at time `0`, the last at time `1`, and times must not go backwards.
 
 ## Properties
 
-- `Keypoints` - the list of keypoints.
+- `Keypoints` - `{ NumberSequenceKeypoint }`, the keypoints in time order.
 
 ## Methods
 
-- `Lerp(goal: NumberSequence, alpha: number)` - blends keypoint by keypoint when both have the same number of keypoints. Otherwise it returns `self` below `alpha` of `0.5` and `goal` from there.
+- `Lerp(goal: NumberSequence, alpha: number): NumberSequence` - blends keypoint by keypoint when both have the same number of keypoints. Otherwise it returns `self` below `alpha` of `0.5` and `goal` from there.
 
-`==` compares two sequences keypoint by keypoint.
+
+## Operators
+
+- `NumberSequence == NumberSequence` - returns whether every keypoint is equal.
 
 ## NumberSequenceKeypoint
 
-`NumberSequenceKeypoint.new(time: number, value: number, envelope: number)` has `Time`, from `0` to `1`, `Value`, and `Envelope`, which defaults to `0`. GUI gradients only use `Value`.
+- `NumberSequenceKeypoint.new(time: number, value: number?, envelope: number?): NumberSequenceKeypoint` - returns a keypoint. `value` and `envelope` default to `0`;
+- `Time` - `number` from `0` to `1`, the position of the keypoint;
+- `Value` - `number`, the value at `Time`;
+- `Envelope` - `number`, the random variation around `Value`. GUI gradients ignore it.

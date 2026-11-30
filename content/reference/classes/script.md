@@ -1,16 +1,27 @@
 ---
 title: Script
-description: An editor-authored server execution asset.
+description: Code that runs on the server.
 ---
 
-## Runtime support
+## Summary
 
-`Script` can be created in both `Script` and `LocalScript` contexts. The temporary instance exposes its `ClassName` and `Name`, but `Source`, `Disabled`, and `RunContext` read as `nil`.
+A `Script` runs its code on the server. The global `script` refers to the running `Script`. See [Scripts and VMs](../../guides/scripts-and-vms.md) and [Client and server](../../guides/client-server.md).
 
-`Source` is not settable. A runtime-created Script therefore cannot be given code and cannot become an executable server script.
+```luau
+local Players = game:GetService("Players")
 
-Use an editor-authored Script to run server-side code. Within one, the global `script` refers to the current Script instance.
+Players.PlayerAdded:Connect(function(player)
+	print(player.Name, "joined")
+end)
+```
 
 ## Properties
 
-- `Enabled` - `boolean`, defaults to `true`. While `false`, the script does not run. Setting it back to `true` starts the script again.
+- `Enabled` - `boolean`, whether the script runs. Setting it to `false` stops the script, and setting it back to `true` starts it again. Defaults to `true`;
+- `Name`, `ClassName`, `Parent`.
+
+## Notes
+
+- A `Script` runs while it is in the `Workspace`, in `ServerScriptService`, or in a [`Tool`](./tool.md) in a player's `Backpack`;
+- A running script keeps running when its `Parent` is set to `nil`, and stops when it is destroyed;
+- `Source` cannot be read or set from a script. Code is written in Vortex Studio.

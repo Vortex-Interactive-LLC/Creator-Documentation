@@ -7,7 +7,7 @@ description: Protects a character from damage dealt with TakeDamage.
 
 While a `ForceField` is a child of a character, [`Humanoid:TakeDamage`](./humanoid.md) does nothing. A newly spawned character has one for a few seconds.
 
-```lua
+```luau
 local forceField = Instance.new("ForceField")
 forceField.Parent = character
 
@@ -17,7 +17,10 @@ forceField:Destroy()
 
 ## Properties
 
-- `Visible` - `boolean`, defaults to `true`. Whether the shimmering shield is drawn around the character. A hidden `ForceField` still blocks damage;
+- `Visible` - `boolean`, whether the shield is drawn around the character. A hidden `ForceField` still blocks damage. Defaults to `true`;
 - `Name`, `ClassName`, `Parent`.
 
-Setting `Health` directly is not blocked by a `ForceField`.
+## Notes
+
+- Setting `Humanoid.Health` directly is not blocked by a `ForceField`;
+- An `Explosion` does not kill a character with a `ForceField`.

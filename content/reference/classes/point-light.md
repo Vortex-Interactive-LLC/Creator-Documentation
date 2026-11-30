@@ -1,72 +1,29 @@
 ---
 title: PointLight
-description: A spherical light emitted from a single point.
+description: A light that shines in every direction from one point.
 ---
-
 <!-- 
 PointLight
 Revision 1
-
 Written by KingTasaz on August 28th, 2026
 -->
 
 ## Summary
-A `PointLight` lights the area around its parent. Put it in a [`Part`](./part.md) to light from the part's center, or in an [`Attachment`](./attachment.md) to light from the attachment's position and direction.
 
-`Enabled` turns the light on and off. All of its properties can be changed from scripts.
+A `PointLight` lights everything within `Range` of its parent. In a [`Part`](./part.md), it shines from the part's center. In an [`Attachment`](./attachment.md), it shines from the attachment's position. It is drawn only while it is in the `Workspace`.
 
-<details>
-<summary><b>Properties</b></summary>
-Properties of a Pointlight, in the order they appear in Vortex Studio.
-<br><br>
-<ul>
-<details>
-<summary><b>Appearance</b></summary>
-
-- [Color](#color): [`Color3`](../datatypes/color3.md)
-- [Brightness](#brightness): `Float`
-- [Range](#range): `Float`
-
-</details>
-
-<details>
-<summary><b>Transform</b></summary>
-
-- [Name](#name): `string`
-
-</details>
-
-</ul>
-</details>
+```luau
+local light = Instance.new("PointLight")
+light.Color = Color3.fromRGB(255, 200, 120)
+light.Range = 20
+light.Parent = workspace.Lamp
+```
 
 ## Properties
 
-### Brightness
-> `Float` \
-\
-The emission brightness of the light. It does not affect the range.
-
-<br/>
-
-### Color
-> [`Color3`](../datatypes/color3.md) \
-\
-Determines the color of the emitted light. Darker colors have the same effect as turning off the light.
-
-<br/>
-
-
-### Name
-> `string` \
-\
-The name of the `Pointlight` and its label in the explorer.
-
-<br/>
-
-
-### Range
-> `Float` \
-\
-The maximum spherical range of the light. This controls the brightness falloff over distance but does not increase the brightness.
-
-<br/>
+- `Brightness` - `number`, how bright the light is. It does not change `Range`. Defaults to `2`;
+- `Color` - [`Color3`](../datatypes/color3.md), the color of the light. Defaults to white;
+- `Range` - `number` from `0` to `120`, the distance in studs the light reaches. Defaults to `30`;
+- `Shadows` - `boolean`, whether the light casts shadows. Defaults to `false`;
+- `Enabled` - `boolean`, whether the light shines. Defaults to `true`;
+- `Name`, `ClassName`, `Parent`.

@@ -5,7 +5,7 @@ description: Pulls an unanchored part toward a world position.
 
 ## Summary
 
-Place a `BodyPosition` inside a `Part` to affect it. See the [Physics Movers guide](../../guides/physics-movers.md).
+A `BodyPosition` inside an unanchored [`Part`](./part.md) pulls the part's assembly toward `Position`. See the [Physics Movers guide](../../guides/physics-movers.md).
 
 ## Properties
 

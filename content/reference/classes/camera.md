@@ -1,16 +1,13 @@
 ---
 title: Camera
-description: The player's view of the world.
+description: The view the local player sees the world through.
 ---
 
 ## Summary
 
-The current camera is available as `workspace.CurrentCamera` in a `LocalScript`. See the [Mouse & Camera guide](../../guides/mouse-and-camera.md).
-
-### Example
+`workspace.CurrentCamera` is the camera the local player views the world through. A `LocalScript` can move it. See the [Mouse & Camera guide](../../guides/mouse-and-camera.md).
 
 ```luau
--- LocalScript
 local camera = workspace.CurrentCamera
 
 camera.CameraType = Enum.CameraType.Scriptable
@@ -20,26 +17,20 @@ camera.FieldOfView = 50
 
 ## Properties
 
-- `CameraType` - `Enum.CameraType`, defaults to `Custom`. `Custom` is the default camera that follows the character. `Scriptable` and `Fixed` stop it and keep the view where it is, until a script sets `CFrame`;
-- `CFrame` - [`CFrame`](../datatypes/cframe.md), the camera position and orientation. Writing it moves the camera while `CameraType` is `Scriptable` or `Fixed`. While it is `Custom`, the default camera overwrites it;
-- `FieldOfView` - `number`, the vertical field of view in degrees. Defaults to `70`. Values are clamped to `1` to `120`;
-- `NearPlaneZ` - `number`, read-only. The distance of the near clipping plane in front of the camera, as a negative number. Anything closer than this is not drawn;
-- `ViewportSize` - [`Vector2`](../datatypes/vector2.md), the size of the game view in pixels. Read-only;
-- `Name`, `ClassName` - `"Camera"`.
-
-All other members are read-only; writing one raises an error. `CameraType` accepts only an `Enum.CameraType`, `CFrame` only a `CFrame`, and `FieldOfView` only a number.
+- `CameraType` - [`Enum.CameraType`](../globals/enum.md), how the camera is controlled. With `Scriptable`, the default camera script stops moving the camera and it stays where scripts put it. Every other value uses the default camera that follows the character. Defaults to `Custom`;
+- `CFrame` - [`CFrame`](../datatypes/cframe.md), the position and rotation of the camera. While `CameraType` is not `Scriptable`, the default camera overwrites it every frame;
+- `FieldOfView` - `number` from `1` to `120`, the vertical field of view in degrees. Defaults to `70`;
+- `ViewportSize` - [`Vector2`](../datatypes/vector2.md), read-only, the size of the game view in pixels;
+- `NearPlaneZ` - `number`, read-only, the distance of the near clipping plane as a negative number. Anything closer is not drawn;
+- `Name`, `ClassName`, `Parent`.
 
 ## Methods
 
-- `ScreenPointToRay(x: number, y: number, depth: number?)` - returns a ray through that screen position. `Origin` is the camera position moved forward by `depth` (default `0`) and `Direction` is a unit vector;
-- `ViewportPointToRay(x, y, depth?)` - the same method.
+- `ViewportPointToRay(x: number, y: number, depth: number?): Ray` - returns a [`Ray`](../datatypes/ray.md) from the camera through the pixel at `x`, `y`. `Origin` is moved forward by `depth`, which defaults to `0`. `Direction` has a length of `1`;
+- `ScreenPointToRay(x: number, y: number, depth: number?): Ray` - the same as `ViewportPointToRay`.
 
 ## Notes
 
-In Studio, the `Camera` under `Workspace` in the Explorer sets the starting `CameraType` and `FieldOfView` for the game. A `Scriptable` or `Fixed` camera starts frozen at the default view until a script sets `CFrame`.
-
-A write is visible to reads in the same frame, so a camera that follows something every `RenderStepped` does not lag behind it.
-
-While `CameraType` is not `Custom`, the default mouse look and zoom do not move the camera. Movement keys still move the character relative to the direction the camera faces. Setting `CameraType` back to `Custom` returns the camera to the default one, which continues from the last direction it faced.
-
-Only the local player's camera can be scripted.
+- The default camera is a `LocalScript` named `CameraController` in `StarterPlayerScripts`. Putting a child with that name in `StarterPlayerScripts` replaces it;
+- While `CameraType` is `Scriptable`, mouse look and zoom do not move the camera. Movement keys still move the character relative to the camera's direction;
+- In Vortex Studio, the `Camera` in `Workspace` sets the starting `CameraType` and `FieldOfView`.

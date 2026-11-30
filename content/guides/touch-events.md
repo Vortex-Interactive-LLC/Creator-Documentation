@@ -30,7 +30,7 @@ When a player touches a part, `hit` is one of the character's body parts. `hit.P
 
 `Touched` fires when contact begins, not every frame. A player standing still on a pad does not fire it again. Walking off fires `TouchEnded`, and walking back on fires `Touched` again.
 
-Parts with `CanCollide` off still fire touch events, which makes them good invisible trigger zones. Parts that are not inside the `Workspace` do not.
+Parts with `CanCollide` set to `false` still fire touch events. Parts outside the `Workspace` do not.
 
 ## Connecting
 
@@ -47,4 +47,4 @@ trigger.Parent = workspace
 
 If `CanTouch` is `false`, connecting to `Touched` or `TouchEnded` raises an error. Setting `CanTouch` to `false` later disconnects the connections already made, and you need to connect again after turning it back on. Destroying a part disconnects its connections.
 
-`Signal:Once` and `Signal:Wait` also work with these events. See [Events](events.md).
+`Signal:Once` and `Signal:Wait` also work with these events. See [Events](./events.md).

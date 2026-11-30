@@ -16,6 +16,6 @@ limit.Parent = label
 
 ## Properties
 
-- `MinTextSize` - `number`, defaults to `1`;
-- `MaxTextSize` - `number`, defaults to `100`. If it is smaller than `MinTextSize`, `MinTextSize` wins;
+- `MinTextSize` - `number`, the smallest text size in pixels. Defaults to `1`;
+- `MaxTextSize` - `number`, the largest text size in pixels. If it is smaller than `MinTextSize`, `MinTextSize` is used. Defaults to `100`;
 - `Name`, `ClassName`, `Parent`.

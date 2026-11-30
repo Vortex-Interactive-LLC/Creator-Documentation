@@ -57,5 +57,5 @@ trail.Parent = sword
 ## Notes
 
 - Both are drawn on the client. A player who joins late sees a short trail that grows as the parts move;
-- A beam or trail without both attachments draws nothing;
+- A beam or trail without both attachments, or whose attachments are not in parts in the `Workspace`, draws nothing;
 - Set `Enabled` to `false` to hide one.

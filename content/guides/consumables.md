@@ -2,7 +2,7 @@
 title: Consumables
 description: Sell purchases a player can buy again and again, and deliver them reliably.
 ---
-A consumable is a purchase that belongs to a game and can be bought any number of times, such as a currency pack or a boost. Buying one does not give the player anything by itself. Your server script grants it from a receipt callback. [`MarketplaceService`](../reference/classes/marketplace-service.md) prompts the purchase and delivers receipts. It is only available in server scripts.
+A consumable is a purchase that belongs to a game and can be bought any number of times, such as a currency pack or a boost. Buying one does not give the player anything by itself; a server `Script` grants it from a receipt callback. [`MarketplaceService`](../reference/classes/marketplace-service.md) prompts the purchase and delivers receipts. It is only available in server scripts.
 
 ```luau
 -- Script
@@ -48,7 +48,7 @@ A consumable can only be sold in the game that owns it. If no `ProcessConsumable
 | `insufficient_funds` | The player did not have enough Volts. |
 | `unavailable` | The consumable or the store could not be reached or is not for sale, or no receipt function is set. |
 
-Other codes can appear if a request fails, so treat any `purchased == false` as "did not buy" and use `result` only for logging or messages.
+Other codes can appear when a request fails. `purchased` is `false` for every result except `purchased`.
 
 ## Receipts
 

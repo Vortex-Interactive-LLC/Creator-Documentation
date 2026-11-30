@@ -14,7 +14,7 @@ StarterGui
         └── TextButton
 ```
 
-GUIs are drawn and handled on the player's own machine, so script them with a `LocalScript`.
+GUIs are drawn and handled on each player's client, so they are scripted with a `LocalScript`.
 
 ## Where GUIs live
 
@@ -27,10 +27,10 @@ Put the `ScreenGui` in [`StarterGui`](../reference/classes/starter-gui.md). When
 ```luau
 frame.Size = UDim2.new(0.5, 0, 0, 100)  -- half the parent's width, 100 pixels tall
 frame.Position = UDim2.fromScale(0.5, 0.5)
-frame.AnchorPoint = Vector2.new(0.5, 0.5) -- position the centre of the frame
+frame.AnchorPoint = Vector2.new(0.5, 0.5) -- position the center of the frame
 ```
 
-`AnchorPoint` chooses which point of the object `Position` refers to. `(0, 0)` is the top left and `(0.5, 0.5)` is the centre.
+`AnchorPoint` chooses which point of the object `Position` refers to. `(0, 0)` is the top left and `(0.5, 0.5)` is the center.
 
 ## Text and images
 
@@ -45,11 +45,11 @@ image.Image = 1234567       -- the asset id of the image (see Meshes & Textures)
 image.ScaleType = Enum.ScaleType.Fit
 ```
 
-An `ImageLabel` draws nothing until `Image` is set to the asset id of an [uploaded image](meshes-and-textures.md). `ScaleType` is `Stretch` to fill the box, `Fit` to keep the aspect ratio inside it, `Crop` to fill it and trim the image, `Tile` to repeat it at `TileSize`, or `Slice` to stretch only the middle of the image so a bordered panel keeps its corners.
+An `ImageLabel` draws nothing until `Image` is set to the asset id of an [uploaded image](./meshes-and-textures.md). `ScaleType` is `Stretch` to fill the box, `Fit` to keep the aspect ratio inside it, `Crop` to fill it and trim the image, `Tile` to repeat it at `TileSize`, or `Slice` to stretch only the middle of the image so a bordered panel keeps its corners.
 
 ## Layout
 
-A [`CanvasGroup`](../reference/classes/canvas-group.md) is a frame whose `GroupTransparency` fades everything inside it at once. [`UIListLayout`](../reference/classes/ui-list-layout.md) stacks the children of a frame in a row or column, and ignores their `Position`. [`UIGridLayout`](../reference/classes/ui-grid-layout.md) lays them out in a wrapping grid of equal cells. [`UIPadding`](../reference/classes/ui-padding.md) insets the children, [`UICorner`](../reference/classes/ui-corner.md) rounds the corners, [`UIGradient`](../reference/classes/ui-gradient.md) fades the colour and transparency along a line, [`UIStroke`](../reference/classes/ui-stroke.md) draws an outline, and [`UIScale`](../reference/classes/ui-scale.md) scales the object and everything in it, [`UISizeConstraint`](../reference/classes/ui-size-constraint.md) clamps its size, [`UIAspectRatioConstraint`](../reference/classes/ui-aspect-ratio-constraint.md) keeps its proportions, and [`UITextSizeConstraint`](../reference/classes/ui-text-size-constraint.md) limits its text size. Put them inside the object they change.
+A [`CanvasGroup`](../reference/classes/canvas-group.md) is a frame whose `GroupTransparency` fades everything inside it at once. [`UIListLayout`](../reference/classes/ui-list-layout.md) stacks the children of a frame in a row or column, and ignores their `Position`. [`UIGridLayout`](../reference/classes/ui-grid-layout.md) lays them out in a wrapping grid of equal cells. [`UIPadding`](../reference/classes/ui-padding.md) insets the children, [`UICorner`](../reference/classes/ui-corner.md) rounds the corners, [`UIGradient`](../reference/classes/ui-gradient.md) fades the color and transparency along a line, [`UIStroke`](../reference/classes/ui-stroke.md) draws an outline, and [`UIScale`](../reference/classes/ui-scale.md) scales the object and everything in it, [`UISizeConstraint`](../reference/classes/ui-size-constraint.md) clamps its size, [`UIAspectRatioConstraint`](../reference/classes/ui-aspect-ratio-constraint.md) keeps its proportions, and [`UITextSizeConstraint`](../reference/classes/ui-text-size-constraint.md) limits its text size. Put them inside the object they change.
 
 A [`TextBox`](../reference/classes/text-box.md) lets the player type; read its `Text` when `FocusLost` fires. A [`ScrollingFrame`](../reference/classes/scrolling-frame.md) is a frame with a larger canvas that scrolls with the mouse wheel or its scroll bar. Set `AutomaticCanvasSize` to `Y` and add a `UIListLayout` to make a scrolling list that grows with its content.
 
@@ -73,7 +73,7 @@ end)
 | Signal | Passes |
 | --- | --- |
 | `MouseButton1Click`, `MouseButton2Click` | nothing |
-| `Activated` | an `InputObject` and `0` |
+| `Activated` | an `InputObject`, and the number of quick repeat clicks before this one |
 | `MouseButton1Down`, `MouseButton1Up`, `MouseButton2Down`, `MouseButton2Up` | `x, y`, the pointer position within the object |
 | `MouseEnter`, `MouseLeave` | `x, y` |
 | `MouseMoved`, `MouseWheelForward`, `MouseWheelBackward` | `x, y` |
@@ -86,12 +86,12 @@ A click needs the button to be pressed and released on the same object. Releasin
 
 ## Styling GUIs
 
-These pieces combine to build the chunky panel, button and badge look common in simulator and tycoon games.
+These properties change how GUI objects look.
 
 - **Panels and buttons from one image.** Set `ScaleType` to `Slice` and `SliceCenter` to a [`Rect`](../reference/datatypes/rect.md) holding the stretchable middle of the picture. The corners keep their shape at any size, and `SliceScale` scales them. Use `Tile` with `TileSize` for repeating patterns, and `ImageRectOffset` with `ImageRectSize` to pick one icon out of a sheet. A `UICorner` rounds `Stretch`, `Fit` and `Crop` images, but not `Tile` or `Slice`;
-- **Outlines.** [`UIStroke`](../reference/classes/ui-stroke.md) outlines a frame, or the text of a label. For heavy text outlines use a thick stroke in a dark colour. `Enabled` switches it off without removing it;
-- **Shine and fades.** A [`UIGradient`](../reference/classes/ui-gradient.md) inside a button darkens its lower half with a two-key `ColorSequence` at `Rotation` `90`. It multiplies the colour the object already has, so a white image or frame takes the gradient colours directly;
-- **Tilt.** `Rotation` turns any object and everything inside it around its centre. Small tilts of 5 to 15 degrees suit badges and ribbons. Tween it for a wobble;
+- **Outlines.** [`UIStroke`](../reference/classes/ui-stroke.md) outlines a frame, or the text of a label. `Enabled` switches it off without removing it;
+- **Shine and fades.** A [`UIGradient`](../reference/classes/ui-gradient.md) inside a button darkens its lower half with a two-key `ColorSequence` at `Rotation` `90`. It multiplies the color the object already has, so a white image or frame takes the gradient colors directly;
+- **Tilt.** `Rotation` turns any object and everything inside it around its center. A tween of `Rotation` animates it;
 - **Fading a whole menu.** Make the panel a [`CanvasGroup`](../reference/classes/canvas-group.md) and tween its `GroupTransparency` between `1` and `0`. Combine it with a tween of a [`UIScale`](../reference/classes/ui-scale.md) for a pop-in;
 - **Hover and press art.** On an [`ImageButton`](../reference/classes/image-button.md), `HoverImage` and `PressedImage` swap in other pictures;
 - **Fitting any screen.** Give the main panel a [`UIAspectRatioConstraint`](../reference/classes/ui-aspect-ratio-constraint.md) and a [`UISizeConstraint`](../reference/classes/ui-size-constraint.md), size its children with `Scale`, and use [`UIGridLayout`](../reference/classes/ui-grid-layout.md) inside a `ScrollingFrame` with `AutomaticCanvasSize` for item grids;
@@ -117,4 +117,4 @@ A [`BillboardGui`](../reference/classes/billboard-gui.md) inside a part shows it
 
 ## Setting properties
 
-Properties check their values. Assigning the wrong type, for example a number to `Size`, raises an error. Colours are clamped to the 0 to 1 range, `Text` is cut off at 2000 characters, and pixel offsets are whole numbers.
+Properties check their values. Assigning the wrong type, for example a number to `Size`, raises an error. Colors are clamped to the 0 to 1 range, `Text` is cut off at 2000 characters, and pixel offsets are whole numbers.

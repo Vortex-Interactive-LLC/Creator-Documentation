@@ -15,9 +15,9 @@ sparkles.Parent = workspace.Crystal
 
 ## Properties
 
-- `SparkleColor` - [`Color3`](../datatypes/color3.md), defaults to purple;
-- `Enabled` - `boolean`, defaults to `true`;
-- `TimeScale` - `number` from `0` to `100`, speed of the effect. Defaults to `1`;
+- `SparkleColor` - [`Color3`](../datatypes/color3.md), the color of the sparkles. Defaults to purple;
+- `Enabled` - `boolean`, whether the effect is shown. Defaults to `true`;
+- `TimeScale` - `number` from `0` to `100`, the speed of the effect. Defaults to `1`;
 - `Name`, `ClassName`, `Parent`.
 
 ## Notes

@@ -2,21 +2,23 @@
 title: Values
 description: Store simple script-visible values in Vortex.
 ---
-> [!Summary]
-> Values are simple containers used to store small pieces of state like counters or labels. Vortex provides `IntValue`, `NumberValue`, `StringValue`, and `BoolValue`.
+## Summary
+
+Values are simple containers used to store small pieces of state like counters or labels. Vortex provides `IntValue`, `NumberValue`, `StringValue`, `BoolValue`, and `ObjectValue`.
 
 ## Available containers
 
 | Class | Stores | Default |
 | --- | --- | --- |
-| [`IntValue`](../reference/classes/int-value.md) | An integer. Fractional values are truncated (`3.7` becomes `3`). | `0` |
-| `NumberValue` | Any number. | `0` |
+| [`IntValue`](../reference/classes/int-value.md) | A whole number. Assigned values are rounded (`3.7` becomes `4`). | `0` |
+| [`NumberValue`](../reference/classes/number-value.md) | Any number. | `0` |
 | [`StringValue`](../reference/classes/string-value.md) | A string. | `""` |
 | [`BoolValue`](../reference/classes/bool-value.md) | A boolean. | `false` |
+| `ObjectValue` | A reference to an instance. | `nil` |
 
 Their `Value` properties are readable and writable in both Script and LocalScript.
 
-```lua
+```luau
 local coins = Instance.new("IntValue")
 coins.Value = 25
 

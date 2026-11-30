@@ -16,5 +16,5 @@ padding.Parent = frame
 
 ## Properties
 
-- `PaddingTop`, `PaddingBottom`, `PaddingLeft`, `PaddingRight` - [`UDim`](../datatypes/udim.md), each defaults to `0, 0`;
+- `PaddingTop`, `PaddingBottom`, `PaddingLeft`, `PaddingRight` - [`UDim`](../datatypes/udim.md), the space kept clear inside each edge. Default to `0, 0`;
 - `Name`, `ClassName`, `Parent`.

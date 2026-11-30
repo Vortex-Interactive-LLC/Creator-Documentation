@@ -1,43 +1,20 @@
 ---
 title: HumanoidRootPart
-description: The root Part of a visible Player Character.
+description: The root part of a character.
 ---
 
-`HumanoidRootPart` is the root object exposed by a visible player's Character model. It reports `ClassName == "Part"`, but it is a narrow character-state projection rather than a normal [`Part`](./part.md) instance. It is not a separately constructible Vortex class; access it from the character that Vortex exposes:
+## Summary
+
+`HumanoidRootPart` is the [`Part`](./part.md) at the center of a [character](./character.md). It is a normal `Part` named `HumanoidRootPart`, not a separate class. The [`Humanoid`](./humanoid.md) moves it, and the limbs are welded to it.
 
 ```luau
--- LocalScript
-local rootPart = game:GetService("Players").LocalPlayer.Character.HumanoidRootPart
+local character = game:GetService("Players").LocalPlayer.Character
+local root = character:WaitForChild("HumanoidRootPart")
+print(root.Position, root.AssemblyLinearVelocity)
 ```
 
-A server `Script` can read the same projection from the first visible player:
+## Notes
 
-```luau
-local player = game:GetService("Players"):GetPlayers()[1]
-local rootPart = player.Character.HumanoidRootPart
-```
-
-## Members
-
-These fields are readable in both a `LocalScript` and a server `Script`:
-
-- `ClassName`, with the value `"Part"`;
-- `Name`, with the value `"HumanoidRootPart"`;
-- `Parent`, the visible Character Model;
-- `Position`, a [`Vector3`](../datatypes/vector3.md);
-- `Size`, a [`Vector3`](../datatypes/vector3.md);
-- `CFrame`, a [`CFrame`](../datatypes/cframe.md);
-- `Orientation` and `Rotation`, a [`Vector3`](../datatypes/vector3.md) of Euler angles in degrees;
-- `Velocity`, `AssemblyLinearVelocity`, `AssemblyAngularVelocity`, and `RotVelocity`, each a [`Vector3`](../datatypes/vector3.md).
-
-The four velocity fields always read as `Vector3.new(0, 0, 0)`; the character's actual movement is not reported through them. To follow the character's motion, compare `Position` across frames.
-
-`IsA` is the only method exposed. It returns `true` for `"Part"` and `"BasePart"`.
-
-Ordinary Part fields such as `Anchored` and `CanCollide` read as `nil`, and the Instance methods other than `IsA` (hierarchy, `Clone`, `Destroy`, attributes, and property signals) are not available.
-
-## Writing
-
-`HumanoidRootPart.Size` is read-only: assigning it raises an error saying that character state is server-authoritative. Assigning `Position`, `CFrame`, `Orientation`, or `Rotation` from a server `Script` is accepted and moves or turns the character. You can also use `Character:MoveTo()` or `Character:PivotTo()`.
-
-This applies to the live character root part only; ordinary script-created Parts have writable transform properties.
+- It has `Size` `2, 2, 1`, `Transparency` `1`, and `Anchored` set to `false`;
+- It is the character's `PrimaryPart`, so `Character:GetPivot()` returns its pivot;
+- Setting its `CFrame` or `Position` from a server `Script` moves the character.

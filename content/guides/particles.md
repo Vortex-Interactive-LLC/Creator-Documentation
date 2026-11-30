@@ -36,13 +36,15 @@ emitter.Parent = workspace.Part
 
 - `NumberRange.new(min, max)` picks a random value between the two for each particle;
 - `NumberSequence` and `ColorSequence` run from the start to the end of a particle's life, so `NumberSequence.new(1.5, 0)` shrinks a particle to nothing;
-- `LightEmission` of `1` adds the color to what is behind it, which suits fire and magic. `0` blends normally, which suits smoke and dust;
+- `LightEmission` of `1` adds the color to what is behind it, and `0` blends normally;
 - `Acceleration` and `Drag` bend the path. An upward `Acceleration` makes smoke rise;
-- `Texture` takes the asset id of an uploaded image. Without one, particles are soft round dots.
+- `Texture` takes the asset id of an uploaded image. Without one, a `ParticleEmitter` draws a built-in sparkle;
+- `LightInfluence` sets how much the scene's lighting darkens particles, and `Brightness` multiplies their color;
+- `Squash` stretches particles over their life, and `WindAffectsDrag` lets `Workspace.GlobalWind` push them.
 
 ## Bursts
 
-`Emit(count)` spawns particles at once, which suits impacts and pickups. Turn `Enabled` off so only bursts show.
+`Emit(count)` spawns particles at once. With `Enabled` set to `false`, only bursts show.
 
 ```luau
 emitter.Enabled = false
@@ -55,11 +57,11 @@ end)
 
 ## Moving parts
 
-By default, particles stay where they were born when the part moves, which leaves a trail. Set `LockedToPart` to `true` to carry them along, or raise `VelocityInheritance` to pass some of the part's speed to new particles.
+By default, particles stay where they were emitted when the part moves. Set `LockedToPart` to `true` to carry them along, or raise `VelocityInheritance` to pass some of the part's speed to new particles.
 
 ## Explosions
 
-An [`Explosion`](../reference/classes/explosion.md) plays a fireball and also pushes parts and breaks joints. Only the server runs the blast.
+An [`Explosion`](../reference/classes/explosion.md) plays a fireball, pushes parts, breaks joints, and carves terrain.
 
 ```luau
 local explosion = Instance.new("Explosion")
@@ -68,8 +70,8 @@ explosion.BlastRadius = 12
 explosion.Parent = workspace
 ```
 
-## Limits
+## Notes
 
 - Each emitter shows at most about 1000 particles at once. Very high `Rate` and `Lifetime` values are capped;
 - Lower graphics quality shows fewer particles;
-- `ShapePartial` and `LightInfluence` are saved but do not change the picture yet.
+- `ShapePartial` is saved but has no effect.

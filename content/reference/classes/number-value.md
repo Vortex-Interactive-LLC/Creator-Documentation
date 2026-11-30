@@ -5,9 +5,9 @@ description: Stores a number.
 
 ## Summary
 
-A `NumberValue` stores a number in its `Value` property. Unlike an [`IntValue`](./int-value.md), it keeps fractional values.
+A `NumberValue` holds one number in its `Value` property. Scripts can use it to share state, and the leaderboard can show it. See [Values](../../guides/values.md).
 
-```lua
+```luau
 local speed = Instance.new("NumberValue")
 speed.Value = 3.7
 print(speed.Value) --> 3.7
@@ -15,11 +15,10 @@ print(speed.Value) --> 3.7
 
 ## Properties
 
-- `Value` - `number`, starts at `0`;
+- `Value` - `number`, the stored value. Defaults to `0`;
 - `Name`, `ClassName`, `Parent`.
 
-Like the other value objects it is useful as a stat under a player's `leaderstats` folder. See [Leaderboards](../../guides/leaderboard.md).
+## Notes
 
-## Change notifications
-
-`Changed` and `GetPropertyChangedSignal("Value")` fire after `Value` is assigned.
+- `Changed` passes the new `Value` instead of a property name;
+- Value objects in a `leaderstats` folder inside a `Player` are shown on the leaderboard. See [Leaderboards](../../guides/leaderboard.md).

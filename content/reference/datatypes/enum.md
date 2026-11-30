@@ -12,72 +12,21 @@ Written by Kindtracker on August 28th, 2026
 
 ## Summary
 
-<details>
-<summary><b>Methods</b></summary>
+An `Enum` is a list of named values, such as `Enum.KeyCode` or `Enum.Material`. Each value is an [`EnumItem`](./enumitem.md). The `Enum` global holds every enum. See the [enum list](../globals/enum.md).
 
-Methods of an `Enum`.
-<br><br>
-
-* [GetEnumItems()](#getenumitems): `EnumItem[]`
-* [FromName(name: `string`)](#fromnamename-string): `EnumItem | nil`
-* [FromValue(value: `Number`)](#fromvaluevalue-number): `EnumItem`
-
-</details>
+```luau
+local key = Enum.KeyCode:FromName("Space")
+for _, material in Enum.Material:GetEnumItems() do
+	print(material.Name)
+end
+```
 
 ## Methods
 
-### GetEnumItems()
+- `GetEnumItems(): { EnumItem }` - returns every item of the enum;
+- `FromName(name: string): EnumItem?` - returns the item named `name`, or `nil`;
+- `FromValue(value: number): EnumItem?` - returns the item with `value`, or `nil`.
 
-> `EnumItem[]`
->
-> Returns an array of all `EnumItem` options available for the enum.
+## Notes
 
-<br/>
-
-### FromName(name: `string`)
-
-> `EnumItem | nil`
->
-> Finds an `EnumItem` by name.
-
-<br/>
-
-### FromValue(value: `Number`)
-
-> `EnumItem`
->
-> Finds an `EnumItem` by value.
-
-<br/>
-
-## Examples
-
-Use an enum group to look up a named item:
-
-```luau
-local jumpKey = Enum.KeyCode:FromName("Space")
-
-if jumpKey == Enum.KeyCode.Space then
-    print("Space is the jump key")
-end
-```
-
-An unknown name returns `nil`, so check user-supplied names before using the result:
-
-```luau
-local key = Enum.KeyCode:FromName("NotAKey")
-
-if key == nil then
-    print("Unknown key name")
-end
-```
-
-`GetEnumItems()` is useful when building a list of allowed choices:
-
-```luau
-for _, material in ipairs(Enum.Material:GetEnumItems()) do
-    print(material.Name)
-end
-```
-
-`FromName("R")` returns `Enum.KeyCode.R`, and an unknown name returns `nil`.
+- `Enum:GetEnums()` returns every enum.

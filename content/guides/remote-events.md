@@ -2,22 +2,23 @@
 title: Remote Events
 description: One way communication between the server and clients.
 ---
-> [!Summary]
-> RemoteEvents send one-way messages between the server and clients for events like input, state changes, or game actions. Use `FireServer` from the client and `OnServerEvent` on the server, or use `FireClient`/`FireAllClients` from the server and handle `OnClientEvent` on the client.
+## Summary
 
-A [`RemoteEvent`](../reference/classes/remote-event.md) enables one-way communication between the server and clients. It doesn't wait for a response and has no return value. It's built for telling the other side what happened, not asking the other side for a result. For a call that needs a response, use [RemoteFunction](./remote-functions.md) instead.
+RemoteEvents send one-way messages between the server and clients for events like input, state changes, or game actions. Use `FireServer` from the client and `OnServerEvent` on the server, or use `FireClient`/`FireAllClients` from the server and handle `OnClientEvent` on the client.
 
-The primary parent container for remote events is [`ReplicatedStorage`](../reference/classes/replicated-storage.md), as both the server and client can see and access it.
+A [`RemoteEvent`](../reference/classes/remote-event.md) enables one-way communication between the server and clients. It does not wait for a response and returns nothing. For a call that needs a response, use [RemoteFunction](./remote-functions.md) instead.
+
+Remote events are usually kept in [`ReplicatedStorage`](../reference/classes/replicated-storage.md), which both the server and clients can see.
 > [!WARNING]
-> **Security note:** never trust arguments a client sends via `FireServer` at face value - a modified client can call it with anything. Re-validate any arguments on the server before acting on them.
+> A modified client can call `FireServer` with any arguments. The server checks every argument before acting on it.
 
 ## Example
-In this example, pressing `E` changes a part named `ColorBlock` to a random color. Key presses can only be detected on the client, but the color change needs to happen on the server so every player sees the same result, which is what the remote event is for.
+In this example, pressing `E` changes a part named `ColorBlock` to a random color. Key presses are detected on the client, and the color change happens on the server so every player sees it.
 
 ## Server Script
 - placed in [`ServerScriptService`](../reference/classes/server-script-service.md)
-- Be sure to create an event named `ChangeColor` parented to `ReplicatedStorage`
-```lua
+- with a `RemoteEvent` named `ChangeColor` in `ReplicatedStorage`
+```luau
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local changeColor = ReplicatedStorage.ChangeColor
@@ -30,7 +31,7 @@ end)
 
 ## Client Script
 - placed in `StarterPlayerScripts`
-```lua
+```luau
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
@@ -43,23 +44,8 @@ UserInputService.InputBegan:Connect(function(input)
 end)
 ```
 
-## Methods
-
-| Method | Returns | Description |
-|---|---|---|
-| `FireServer(...)` | void | Called from a client. Sends arguments to the server. |
-| `FireClient(...)` | void | Called from the server. Sends arguments to the chosen client. |
-| `FireAllClients(...)` | void | Called from the server. Sends arguments to every client. |
-
-## Events
-| Event | Parameters | Description |
-|---|---|---|
-| `OnServerEvent` | player, ... | Fires on the server when a client calls FireServer. |
-| `OnClientEvent` | ... | Fires on the client when the server calls FireClient or FireAllClients |
-
 ## Notes
 
-- Create RemoteEvents in `ReplicatedStorage` through the editor before play. Editor-authored remotes dispatch from `FireServer` to `OnServerEvent`; remotes created by a script at runtime do not dispatch to the server handler.
-- The first value `OnServerEvent` receives is the `Player` who fired the event.
-- Remote arguments can be numbers, strings, booleans, `nil`, `Vector2`, `Vector3`, `Color3`, and tables of those. They cannot be Instances, including a `Player` or a Character.
-- `FireServer` can only be called from a client script.
+- `OnServerEvent` receives the `Player` who fired the event first;
+- Arguments can be `nil`, booleans, numbers, strings, most datatypes, instances, and tables of those. An instance the receiving side cannot see arrives as `nil`;
+- See the [`RemoteEvent`](../reference/classes/remote-event.md) reference for every method, signal, and limit.

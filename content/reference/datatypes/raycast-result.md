@@ -1,69 +1,28 @@
 ---
 title: RaycastResult
-description: Stores result from a raycast operation.
+description: The hit returned by a raycast.
 ---
-
 <!-- 
 RaycastResult
 Revision 1
-
 Written by Kindtracker on September 19, 2026
 -->
 
 ## Summary
 
-<details>
-<summary><b>Properties</b></summary>
+A `RaycastResult` describes what a cast hit. [`Workspace:Raycast`](../classes/workspace.md), `Spherecast`, and `Blockcast` return one, or `nil` when nothing is hit.
 
-Properties of a `RaycastResult`.
-<br><br>
-
-* [Distance](#distance): `number`
-* [Instance](#instance): `BasePart`
-* [Position](#position): `Vector3`
-* [Normal](#normal): `Vector3`
-* [Material](#material): `Enum.Material`
-
-</details>
+```luau
+local result = workspace:Raycast(Vector3.new(0, 50, 0), Vector3.new(0, -100, 0))
+if result then
+	print(result.Instance.Name, result.Position, result.Distance)
+end
+```
 
 ## Properties
 
-### Distance
-
-> `number`
->
-> The distance between the ray origin and the intersection point.
-
-<br/>
-
-### Instance
-
-> `BasePart`
->
-> The `BasePart` that the ray intersected.
-
-<br/>
-
-### Position
-
-> `Vector3`
->
-> The point at which the intersection occurred.
-
-<br/>
-
-### Material
-
-> `Enum.Material`
->
-> The `Enum.Material` at the intersection point.
-
-<br/>
-
-### Normal
-
-> `Vector3`
->
-> The normal face of the intersected face.
-
-<br/>
+- `Instance` - [`Part`](../classes/part.md) | [`Terrain`](../classes/terrain.md), the part or terrain that was hit;
+- `Position` - [`Vector3`](./vector3.md), the point of the hit;
+- `Normal` - [`Vector3`](./vector3.md), the direction the hit surface faces;
+- `Distance` - `number`, the distance from the origin to the hit;
+- `Material` - `Enum.Material`, the material at the hit.

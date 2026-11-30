@@ -5,9 +5,7 @@ description: A part a character can sit on.
 
 ## Summary
 
-A `Seat` is a part a character sits on when they touch it. See the [Seats guide](../../guides/seats.md).
-
-### Example
+A `Seat` is a [`Part`](./part.md) that a character sits on when it touches it. See the [Seats guide](../../guides/seats.md).
 
 ```luau
 local seat = Instance.new("Seat")
@@ -21,14 +19,17 @@ end)
 
 ## Properties
 
-- `Occupant` - the [`Humanoid`](./humanoid.md) sitting in the seat, or `nil`. Read-only;
-- `Disabled` - `Boolean`, defaults to `false`. While `true` nobody can sit, and the current occupant is removed;
-- all the properties of a [`Part`](./part.md).
+- `Occupant` - [`Humanoid`](./humanoid.md) | `nil`, read-only, the humanoid sitting in the seat;
+- `Disabled` - `boolean`, whether sitting is blocked. Setting it to `true` removes the occupant. Defaults to `false`;
+- every property of a [`Part`](./part.md).
 
 ## Methods
 
-- `Sit(humanoid: Humanoid): nil` - seats the character that owns `humanoid`. On the server it works for any character. In a `LocalScript` it works only for the local player's own character. The seat must be in the game, and the usual occupancy rules apply.
+- `Sit(humanoid: Humanoid)` - seats the character of `humanoid`. In a `LocalScript`, it works only for the local player's character. The seat must be in the `Workspace`, and the occupancy rules below apply;
+- every method of a [`Part`](./part.md).
 
 ## Notes
 
-The server decides occupancy. A seat holds one character, and a character occupies one seat. The occupant is removed if they die, and a sit request from more than about 12 studs from the seat is rejected. `Humanoid.SeatPart` and the `Humanoid.Seated` signal report the same state from the character's side.
+- The server decides who sits. A seat holds one character, and a character sits in one seat;
+- The occupant is removed when they die. A sit request from more than about 12 studs away is rejected;
+- `Humanoid.SeatPart` and `Humanoid.Seated` report the same state from the character's side.

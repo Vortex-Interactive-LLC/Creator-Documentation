@@ -2,7 +2,7 @@
 title: Badges
 description: Reward players for achievements in your game and check who has earned them.
 ---
-A badge is an achievement that belongs to a game, such as finishing a level or finding a secret. Your server script awards it with [`BadgeService`](../reference/classes/badge-service.md). The player sees a notification, and the badge appears on their profile and on your game's page. It is only available in server scripts.
+A badge is an achievement that belongs to a game, such as finishing a level or finding a secret. A server `Script` awards it with [`BadgeService`](../reference/classes/badge-service.md), which works only on the server. The player sees a notification, and the badge appears on their profile and on the game's page.
 
 ```luau
 -- Script
@@ -27,7 +27,7 @@ end)
 
 ## Awarding
 
-`AwardBadge(user, badgeId)` gives the badge to a player and waits for the answer. `user` is a player or a user id. It returns `true` the first time the badge is awarded and `false` if the player already has it, so it is safe to call every time the player does the thing.
+`AwardBadge(user, badgeId)` gives the badge to a player and waits for the answer. `user` is a player or a user id. It returns `true` the first time the badge is awarded and `false` if the player already has it.
 
 When it returns `true`, the player sees a notification and `BadgeAwarded` fires with `(player, badgeId)`. It does not fire for a repeat award.
 
@@ -40,11 +40,13 @@ When it returns `true`, the player sees a notification and `BadgeAwarded` fires 
 | `disabled` | The badge is turned off. |
 | `not_played` | The player has never joined this game. |
 
-A badge can only be awarded by a server of the game that owns it. Use `pcall` if a failed award should not stop your script.
+A badge can only be awarded by a server of the game that owns it. `pcall` catches the error.
 
 ## Checking
 
-`UserHasBadgeAsync(user, badgeId)` returns whether the user has the badge. `user` is a player or a user id. Waits for the answer.
+`UserHasBadgeAsync(user, badgeId)` returns whether the user has the badge. `user` is a player or a user id. It waits for the answer.
+
+`CheckUserBadgesAsync(user, badgeIds)` checks up to 10 badges at once and returns the ids the user has.
 
 ## Describing a badge
 

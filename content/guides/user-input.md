@@ -25,7 +25,7 @@ UserInputService.InputEnded:Connect(function(input)
 end)
 ```
 
-`input` is an [`InputObject`](../reference/datatypes/input-object.md). `gameProcessed` is `true` when the game already handled the input, for example when it clicked a GUI button. Check it first so your script does not react to the same click twice.
+`input` is an [`InputObject`](../reference/datatypes/input-object.md). `gameProcessed` is `true` when the game already handled the input, for example when it clicked a GUI button. Checking it first keeps the script from reacting to input the game already used.
 
 ## Held keys
 
@@ -46,7 +46,7 @@ local pos = UserInputService:GetMouseLocation()
 print(pos.X, pos.Y)
 ```
 
-For the 3D position under the cursor, see [Mouse & Camera](mouse-and-camera.md).
+For the 3D position under the cursor, see [Mouse & Camera](./mouse-and-camera.md).
 
 ## Sending input to the server
 
@@ -56,7 +56,6 @@ A `Vector2` can be sent through a `RemoteEvent`, so you can pass the mouse posit
 remoteEvent:FireServer(UserInputService:GetMouseLocation())
 ```
 
-> [!NOTE]
-> The engine currently reports `KeyboardEnabled` and `MouseEnabled` as `true` and `TouchEnabled` and `GamepadEnabled` as `false`. Touch and gamepad input are not delivered.
+Touch and gamepad input are not supported. `KeyboardEnabled` and `MouseEnabled` are always `true`, and `TouchEnabled` and `GamepadEnabled` are always `false`.
 
 See the [`UserInputService`](../reference/classes/user-input-service.md) reference.

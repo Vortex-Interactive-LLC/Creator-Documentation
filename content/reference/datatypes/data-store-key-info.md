@@ -5,13 +5,13 @@ description: Information about the saved version of a data store key.
 
 ## Summary
 
-Returned as the second value of [`DataStore:GetAsync`](../classes/data-store.md), and passed to the `UpdateAsync` callback.
+A `DataStoreKeyInfo` describes a saved key. [`DataStore`](../classes/data-store.md) methods return it after the value, and `UpdateAsync` passes it to its callback.
 
 ## Properties
 
-- `Version` - `string`, the version of the saved value. It is the same string `SetAsync` returned when the value was saved;
-- `CreatedTime` - `number`, when the key was first saved;
-- `UpdatedTime` - `number`, when it was last saved.
+- `Version` - `string`, read-only, the version of the saved value, the same string `SetAsync` returned;
+- `CreatedTime` - `number`, read-only, when the key was first saved, in Unix milliseconds;
+- `UpdatedTime` - `number`, read-only, when the key was last saved, in Unix milliseconds.
 
 ## Methods
 

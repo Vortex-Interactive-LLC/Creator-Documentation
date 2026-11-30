@@ -5,9 +5,7 @@ description: A server-only service for awarding and checking game badges.
 
 ## Summary
 
-Get the service with `game:GetService("BadgeService")`. It is only available in server scripts. See the [Badges guide](../../guides/badges.md).
-
-### Example
+`BadgeService` awards badges and checks which badges a user has. It works only in a server `Script`. See the [Badges guide](../../guides/badges.md).
 
 ```luau
 local BadgeService = game:GetService("BadgeService")

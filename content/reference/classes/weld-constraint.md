@@ -18,6 +18,6 @@ weld.Parent = base
 
 - `Part0` - [`Part`](./part.md) | `nil`, the first part. Defaults to `nil`;
 - `Part1` - [`Part`](./part.md) | `nil`, the second part. Defaults to `nil`;
-- `Enabled` - `boolean`, defaults to `true`. When `false` the parts are not held together;
-- `Active` - `boolean`, read-only. `true` while the constraint is joining its two parts;
+- `Enabled` - `boolean`, whether the parts are held together. Defaults to `true`;
+- `Active` - `boolean`, read-only, whether the constraint is joining its two parts;
 - `Name`, `ClassName`, `Parent`.

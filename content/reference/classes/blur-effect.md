@@ -15,7 +15,7 @@ blur.Parent = game:GetService("Lighting")
 
 ## Properties
 
-- `Enabled` - `boolean`, defaults to `true`;
+- `Enabled` - `boolean`, whether the effect is used. Defaults to `true`;
 - `Size` - `number` from `0` to `56`, how far the blur spreads in pixels. Defaults to `24`;
 - `Name`, `ClassName`, `Parent`.
 

@@ -2,77 +2,75 @@
 title: Humanoids & Characters
 description: Read and change a player's health, speed, and position from a script.
 ---
-Each player's body in the world is a [`Character`](../reference/classes/character.md), and its [`Humanoid`](../reference/classes/humanoid.md) holds health and movement settings. Get the character from `player.Character`, or from the `CharacterAdded` signal. See [Players Joining & Leaving](player-events.md).
+
+## Summary
+
+Each player's body in the world is a [character](../reference/classes/character.md): a `Model` with a [`Humanoid`](../reference/classes/humanoid.md) that holds its health and movement settings. Get it from `player.Character`, or from the `CharacterAdded` signal. See [Players Joining & Leaving](./player-events.md).
 
 ```luau
 -- Script
 local Players = game:GetService("Players")
 
 Players.PlayerAdded:Connect(function(player)
-    player.CharacterAdded:Connect(function(character)
-        local humanoid = character:FindFirstChild("Humanoid")
-        local root = character:FindFirstChild("HumanoidRootPart")
-        print(player.Name, humanoid.Health, root.Position)
-    end)
+	player.CharacterAdded:Connect(function(character)
+		local humanoid = character:WaitForChild("Humanoid")
+		local root = character:WaitForChild("HumanoidRootPart")
+		print(player.Name, humanoid.Health, root.Position)
+	end)
 end)
 ```
 
-`Humanoid` and `HumanoidRootPart` are the only children you can rely on. The usual body part names are not children of the character.
+A character holds `Humanoid`, `HumanoidRootPart`, the body parts `Head`, `Torso`, `Left Arm`, `Right Arm`, `Left Leg`, and `Right Leg`, and the avatar's clothing and accessories. See [`Character`](../reference/classes/character.md).
 
 ## Health
 
-A new character has `Health` and `MaxHealth` of `100`. In a server `Script` you can assign both, and setting `Health` to `0` kills the character, which then respawns with full health.
+A new character has `Health` and `MaxHealth` of `100`. Setting `Health` to `0` kills the character, and the player respawns after `Players.RespawnTime` seconds.
 
 ```luau
 humanoid.Health = 50
-humanoid:TakeDamage(20)  -- 30 left
-humanoid.Health = 0      -- dies
+humanoid:TakeDamage(20) --> 30 left
+humanoid.Health = 0 --> dies
 ```
 
-`TakeDamage` can only be called from a server `Script`. A freshly spawned character has a `ForceField` for about three seconds, and `TakeDamage` does nothing while it is present. Assigning to `Health` directly is not blocked.
+`TakeDamage` works only in a server `Script`, and does nothing while the character has a [`ForceField`](../reference/classes/force-field.md). A character that spawns on a [`SpawnLocation`](../reference/classes/spawnlocation.md) gets a `ForceField` for its `Duration`, `3` seconds by default. Setting `Health` directly is not blocked.
 
 ```luau
 humanoid.Died:Connect(function()
-    print("died")
+	print("died")
 end)
 
 humanoid.HealthChanged:Connect(function(health)
-    print("health is now", health)
+	print("health is now", health)
 end)
 ```
 
-`humanoid:IsDead()` returns whether the character is dead.
-
 ## Movement settings
 
-| Property | Default | Notes |
-| --- | --- | --- |
-| `WalkSpeed` | `16` | Can be assigned from a server `Script`. |
-| `JumpPower` | `50` | Can be assigned from a server `Script`. |
-| `JumpHeight` | about `6.4` | |
-| `HipHeight` | `0` | |
-| `AutoRotate` | `true` | |
-| `Sit` | `false` | |
+| Property | Default |
+| --- | --- |
+| `WalkSpeed` | `16` |
+| `JumpPower` | `50` |
+| `JumpHeight` | about `6.4` |
+| `HipHeight` | `0` |
+| `AutoRotate` | `true` |
 
 ```luau
 humanoid.WalkSpeed = 30
 humanoid.JumpPower = 80
 ```
 
-`StateChanged`, `Jumping`, `FreeFalling`, `Running`, and `Seated` are available as signals.
+[`StarterPlayer`](../reference/classes/starter-player.md) sets the starting `WalkSpeed` and `JumpPower` of every new character.
 
 ## Moving a character
 
-Move a character by setting its position, either through the model or the root part.
+A server `Script` moves a character with `PivotTo` or `MoveTo`, or by setting the `CFrame` of its root part. A rotated `CFrame` also turns it.
 
 ```luau
+character:PivotTo(CFrame.new(0, 10, 0) * CFrame.Angles(0, math.rad(90), 0))
 character:MoveTo(Vector3.new(0, 10, 0))
-character:PivotTo(CFrame.new(0, 10, 0))
 root.CFrame = CFrame.new(0, 10, 0)
 ```
 
-To turn a character, set `Character.Orientation` or `root.Orientation`, or pass a rotated `CFrame` to `PivotTo`. The root part's `Size` is read-only, because the server controls the character's physical state. See [`HumanoidRootPart`](../reference/classes/humanoid-root-part.md).
-
 ## Holding tools
 
-`humanoid:EquipTool(tool)` and `humanoid:UnequipTools()` move tools between the backpack and the character. See [Tools & the Backpack](tools-and-backpack.md).
+`humanoid:EquipTool(tool)` and `humanoid:UnequipTools()` move tools between the backpack and the character. See [Tools & the Backpack](./tools-and-backpack.md).

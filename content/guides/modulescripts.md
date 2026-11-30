@@ -54,12 +54,12 @@ Counter.increment() -- correct
 Counter()           -- error: attempt to call a table value
 ```
 
-## Behaviour
+## Behavior
 
-- A module runs once per script runtime, the first time it is required. Later `require` calls return the same value, so `require(m) == require(m)` is `true` and state stored in the table is shared.
+- A module runs once on each side, the first time it is required. Later `require` calls return the same value, so `require(m) == require(m)` is `true` and state stored in the table is shared.
 - Server scripts and local scripts each load their own copy. A module required on the server and on the client does not share state between them.
 - A module must return exactly one value. Returning none, or more than one, raises an error.
-- An error inside a module propagates to the script that required it. Wrap `require` in `pcall` to handle it.
+- An error inside a module propagates to the script that required it. `pcall` catches it.
 - `require` only accepts a `ModuleScript` instance. Passing a string, `nil`, or another instance raises an error.
 - A module cannot require itself, directly or through a cycle.
 

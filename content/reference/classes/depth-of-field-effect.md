@@ -16,9 +16,9 @@ focus.Parent = game:GetService("Lighting")
 
 ## Properties
 
-- `Enabled` - `boolean`, defaults to `true`;
-- `FocusDistance` - `number`, studs from the camera to what is in focus. Defaults to `0.05`;
-- `InFocusRadius` - `number`, studs around the focus distance that stay sharp. Defaults to `10`;
+- `Enabled` - `boolean`, whether the effect is used. Defaults to `true`;
+- `FocusDistance` - `number` from `0`, the distance in studs from the camera to what is in focus. Defaults to `0.05`;
+- `InFocusRadius` - `number` from `0`, the distance in studs around `FocusDistance` that stays sharp. Defaults to `10`;
 - `FarIntensity` - `number` from `0` to `1`, how much things behind the focus blur. Defaults to `0.75`;
 - `NearIntensity` - `number` from `0` to `1`, how much things in front of the focus blur. Defaults to `0.75`;
 - `Name`, `ClassName`, `Parent`.
@@ -26,5 +26,5 @@ focus.Parent = game:GetService("Lighting")
 ## Notes
 
 - Depth of field only draws at the two highest graphics qualities, and not on the OpenGL backend;
-- The blur is a lens approximation, so `FarIntensity` and `NearIntensity` act as one strength (the larger of the two) and `InFocusRadius` shifts the focus distance;
+- The blur uses the larger of `FarIntensity` and `NearIntensity` for both sides of the focus, and `InFocusRadius` moves the focus point instead of widening it;
 - Only the first enabled `DepthOfFieldEffect` in `Lighting` and the camera is used.

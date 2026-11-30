@@ -2,7 +2,7 @@
 title: Prompting Purchases
 description: Offer catalog items for Volts from inside your game.
 ---
-[`MarketplaceService`](../reference/classes/marketplace-service.md) lets a server `Script` ask a player to buy an item from the [catalog](https://playvortex.io/catalog) without leaving the game. The player sees a confirmation window showing the item and its price in Volts, and the item is added to their inventory if they accept.
+[`MarketplaceService`](../reference/classes/marketplace-service.md) lets a script ask a player to buy an item from the [catalog](https://playvortex.io/catalog) without leaving the game. The player sees a confirmation window showing the item and its price in Volts, and the item is added to their inventory if they accept.
 
 ```luau
 -- Script
@@ -30,7 +30,7 @@ MarketplaceService.PromptPurchaseFinished:Connect(function(player, itemId, purch
 end)
 ```
 
-`MarketplaceService` is only available in server scripts. `itemId` is the id of a catalog item. To sell a one-time purchase that belongs to your game, see [Gamepasses](gamepasses.md). For purchases a player can buy repeatedly, see [Consumables](consumables.md).
+`PromptPurchase` also works in a `LocalScript` for the local player, but `PlayerOwnsAsset` and `GetProductInfo` work only on the server. `itemId` is the id of a catalog item. For a one-time purchase that belongs to the game, see [Gamepasses](./gamepasses.md). For purchases a player can buy repeatedly, see [Consumables](./consumables.md).
 
 ## Prompting
 
@@ -50,7 +50,7 @@ end)
 | `limited` | The item is a limited item, which cannot be bought this way. |
 | `unavailable` | The item or the store could not be reached or is not for sale. |
 
-Other codes can appear if a request fails, so treat any `purchased == false` as "did not buy" and use `result` only for logging or messages.
+Other codes can appear when a request fails. `purchased` is `false` for every result except `purchased`.
 
 ## Checking and describing items
 

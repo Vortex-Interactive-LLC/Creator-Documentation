@@ -1,33 +1,38 @@
 ---
 title: Character
-description: The runtime Model projection associated with a Player.
+description: The Model that represents a player in the world.
 ---
 
-A Character is the live [`Model`](./model.md) exposed by a player's [`Player.Character`](./player.md#character) field. It is not a separately constructible Vortex class. Obtain it from the local player in a LocalScript or from a Player returned by `Players:GetPlayers()` in a server Script.
+## Summary
+
+A character is a [`Model`](./model.md) that Vortex builds for each player when they spawn and puts in the `Workspace`. `Player.Character` refers to it. It is not a separate class: `ClassName` is `"Model"`.
 
 ```luau
--- LocalScript
-local character = game:GetService("Players").LocalPlayer.Character
+local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+	player.CharacterAdded:Connect(function(character)
+		local humanoid = character:WaitForChild("Humanoid")
+		humanoid.WalkSpeed = 24
+	end)
+end)
 ```
 
-```luau
--- Script
-local player = game:GetService("Players"):GetPlayers()[1]
-local character = player and player.Character
-```
+## Contents
 
-## Public members
+A character holds:
 
-The live Character reports `ClassName == "Model"`. Its public fields are `ClassName`, `Name`, `Position`, [`Humanoid`](./humanoid.md), and [`HumanoidRootPart`](./humanoid-root-part.md). `Parent` reads as `nil`.
+- `Humanoid` - the [`Humanoid`](./humanoid.md) that moves the character and tracks its health;
+- `HumanoidRootPart` - an invisible [`Part`](./part.md) of size `2, 2, 1`. It is the `PrimaryPart` and the root of the character's assembly. See [`HumanoidRootPart`](./humanoid-root-part.md);
+- `Head`, `Torso`, `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg` - [`MeshPart`](./mesh-part.md) limbs, each joined to `HumanoidRootPart` by a [`Weld`](./weld.md) inside it. They have `CanCollide` set to `false` and `Massless` set to `true`;
+- `Body Colors` - the [`BodyColors`](./body-colors.md) of the avatar;
+- the avatar's [`Shirt`](./shirt.md), [`Pants`](./pants.md), and [`Accessory`](./accessory.md) items, when it has them;
+- `Health` - a `Script` that regenerates health, unless [`StarterCharacterScripts`](./starter-character-scripts.md) has a child named `Health`;
+- a copy of every archivable child of [`StarterCharacterScripts`](./starter-character-scripts.md);
+- a [`ForceField`](./force-field.md), when the [`SpawnLocation`](./spawnlocation.md) has a `Duration` above `0`. It is removed after `Duration` seconds.
 
-The generic Instance methods are available, including `GetChildren`, `GetDescendants`, `FindFirstChild`, `FindFirstChildOfClass`, `WaitForChild`, `IsA`, `Clone`, `Destroy`, and the attribute methods. `MoveTo` and `PivotTo` move the character, and `GetPivot` returns its current [`CFrame`](../datatypes/cframe.md). `PrimaryPart` is not available.
+## Notes
 
-`Character:FindFirstChild("Humanoid")` and `Character:FindFirstChild("HumanoidRootPart")` resolve the same direct values as the public fields. The standard R6/R15 limb names are not children of the character.
-
-## Rotating a character
-
-A server `Script` can turn a character by assigning `Character.Orientation` (or `HumanoidRootPart.Orientation`) or by passing a rotated `CFrame` to `Character:PivotTo(cframe)`. Only the rotation around the Y axis is used, and the character keeps that facing until the player moves and turns them. `Character:MoveTo(position)` changes the position only.
-
-## Lifecycle
-
-`Player.CharacterAdded` and `Player.CharacterRemoving` fire when a character spawns or is removed. When a character's Humanoid dies, the player respawns with a new character. A newly spawned character has a `ForceField` child for a few seconds.
+- The character's `Name` is the player's `Name`;
+- `Player.CharacterAdded` fires when a character spawns, and `Player.CharacterRemoving` fires before it is removed. When the `Humanoid` dies, the player respawns with a new character;
+- The character's owning player simulates its physics. A server `Script` can move it with `PivotTo` or `MoveTo`, or by setting the `CFrame` or `Position` of `HumanoidRootPart`.

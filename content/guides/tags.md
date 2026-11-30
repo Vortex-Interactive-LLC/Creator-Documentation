@@ -2,8 +2,9 @@
 title: Tags
 description: Tags are labels you put on instances so a script can find all of them at once.
 ---
-> [!Summary]
-> A tag is a string label on an Instance. Tag many objects with the same tag, then use `CollectionService:GetTagged` to get all of them in one call.
+## Summary
+
+A tag is a string label on an Instance. Tag many objects with the same tag, then use `CollectionService:GetTagged` to get all of them in one call.
 
 ### Adding tags
 

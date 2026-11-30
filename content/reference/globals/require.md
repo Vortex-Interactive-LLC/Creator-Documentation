@@ -5,7 +5,7 @@ description: Loads a ModuleScript and returns what it returns.
 
 `require(module)` runs a [`ModuleScript`](../classes/modulescript.md) the first time it is required and returns the single value the module returned. Later calls return the same value.
 
-```lua
+```luau
 local Counter = require(game.ReplicatedStorage.Counter)
 Counter.increment()
 ```

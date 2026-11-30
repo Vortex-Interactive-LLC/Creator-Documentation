@@ -1,10 +1,14 @@
 ---
 title: StarterGui
-description: A service holding the GUIs given to every player.
+description: The service holding the GUIs given to every player.
 ---
 
 ## Summary
 
-Get the service with `game:GetService("StarterGui")`. Place a [`ScreenGui`](./screen-gui.md) inside it, and every player receives a copy in their [`PlayerGui`](./player-gui.md) when they join. See [Building GUIs](../../guides/gui.md).
+Every child of `StarterGui`, such as a [`ScreenGui`](./screen-gui.md), is copied into each player's [`PlayerGui`](./player-gui.md) when they join. See [Building GUIs](../../guides/gui.md).
 
-Changing a `ScreenGui` in `StarterGui` does not change the copies players already have.
+## Notes
+
+- A `ScreenGui` with `ResetOnSpawn` set to `true` is copied again each time the player's character respawns;
+- Changing an object in `StarterGui` does not change the copies players already have;
+- It has the properties and methods of an [`Instance`](./instance.md).

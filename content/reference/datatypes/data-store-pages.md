@@ -5,9 +5,7 @@ description: A sorted list of data store entries, read one page at a time.
 
 ## Summary
 
-Returned by [`OrderedDataStore:GetSortedAsync`](../classes/ordered-data-store.md).
-
-### Example
+A `DataStorePages` holds sorted entries one page at a time. [`OrderedDataStore:GetSortedAsync`](../classes/ordered-data-store.md) returns one.
 
 ```luau
 local pages = store:GetSortedAsync(false, 5)
@@ -26,9 +24,9 @@ end
 
 ## Properties
 
-- `IsFinished` - `boolean`, `true` when there are no more pages after the current one.
+- `IsFinished` - `boolean`, read-only, whether the current page is the last one.
 
 ## Methods
 
 - `GetCurrentPage(): { { key: string, value: number } }` - returns the entries on the current page;
-- `AdvanceToNextPageAsync()` - loads the next page. It does nothing once `IsFinished` is `true`.
+- `AdvanceToNextPageAsync()` - loads the next page. Does nothing once `IsFinished` is `true`. Yields.

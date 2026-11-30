@@ -2,7 +2,7 @@
 title: Meshes & Textures
 description: Upload models and images, then use them in Studio.
 ---
-Custom models and images are uploaded as assets. Each upload gets a numeric asset id, which you use in Studio or in a script. Scripts cannot create meshes or textures: `Instance.new` does not support `MeshPart`, so place models in Studio and only change their other properties from scripts. A [`SurfaceAppearance`](../reference/classes/surface-appearance.md) inside a mesh part replaces its texture.
+Custom models and images are uploaded as assets. Each upload gets a numeric asset id, which you use in Studio or in a script. A script can create a [`MeshPart`](../reference/classes/mesh-part.md) and set its `MeshId` to an uploaded model. A [`SurfaceAppearance`](../reference/classes/surface-appearance.md) inside a mesh part replaces its texture.
 
 ## Uploading a model
 
@@ -29,11 +29,11 @@ Models, their textures, and images share a 64 MB storage limit per account.
 
 Add a `MeshPart`, select it, and set `MeshId` in the Model section of the Properties panel to the asset id. Studio checks that the asset exists, is a model, and is available to you, then resizes the part to the model's proportions. If the id is wrong or belongs to an image, Studio shows an error instead.
 
-`CollisionFidelity` chooses the collision shape: `Default`, `Hull`, `Box`, or `Precise`.
+`CollisionFidelity` chooses the collision shape: `Default`, `Hull`, `Box`, `PreciseConvexDecomposition`, or `Tunable`.
 
 ## Using an image
 
-Images go anywhere a GUI takes an image. Set `ImageLabel.Image` to the asset id. See [Building GUIs](gui.md).
+Images go anywhere a GUI takes an image. Set `ImageLabel.Image` to the asset id. See [Building GUIs](./gui.md).
 
 ```luau
 imageLabel.Image = 1234567

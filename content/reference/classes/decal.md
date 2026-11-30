@@ -16,11 +16,11 @@ decal.Parent = workspace.Sign
 
 ## Properties
 
-- `Texture` - `number`, the asset id of an [uploaded image](../../guides/meshes-and-textures.md). Defaults to `0`, which draws nothing;
-- `Face` - [`Enum.NormalId`](../datatypes/enum.md), the face of the part the image is on. Defaults to `Front`;
-- `Color3` - [`Color3`](../datatypes/color3.md) that multiplies the image. Defaults to white;
-- `Transparency` - `number` from `0` to `1`. Defaults to `0`;
-- `ZIndex` - `number`, defaults to `1`;
+- `Texture` - `number`, the asset id of an [uploaded image](../../guides/meshes-and-textures.md). `0` draws nothing. Defaults to `0`;
+- `Face` - [`Enum.NormalId`](../globals/enum.md), the face of the part the image is on. Defaults to `Front`;
+- `Color3` - [`Color3`](../datatypes/color3.md), multiplied with the image. Defaults to white;
+- `Transparency` - `number` from `0` to `1`, where `1` is invisible. Defaults to `0`;
+- `ZIndex` - `number`, the drawing order when several images are on the same face. Higher values are drawn on top. Defaults to `1`;
 - `Name`, `ClassName`, `Parent`.
 
 ## Notes

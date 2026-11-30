@@ -2,7 +2,7 @@
 title: Gamepasses
 description: Sell one-time purchases for your game and check who owns them.
 ---
-A gamepass is a one-time purchase that belongs to a game. A player buys it once and keeps it. [`MarketplaceService`](../reference/classes/marketplace-service.md) prompts the purchase and checks ownership. It is only available in server scripts.
+A gamepass is a one-time purchase that belongs to a game. A player buys it once and keeps it. [`MarketplaceService`](../reference/classes/marketplace-service.md) prompts the purchase and checks ownership. In a `LocalScript`, the prompt and ownership check work for the local player only, and `GetProductInfo` works only on the server.
 
 ```luau
 -- Script
@@ -45,7 +45,7 @@ end)
 | `insufficient_funds` | The player did not have enough Volts. |
 | `unavailable` | The gamepass or the store could not be reached or is not for sale. |
 
-Other codes can appear if a request fails, so treat any `purchased == false` as "did not buy" and use `result` only for logging or messages.
+Other codes can appear when a request fails. `purchased` is `false` for every result except `purchased`.
 
 ## Checking ownership
 

@@ -1,89 +1,32 @@
 ---
 title: SpotLight
-description: A conical light emitted from a single point.
+description: A light that shines in a cone.
 ---
-
 <!-- 
 SpotLight
 Revision 1
-
 Written by KingTasaz on August 28th, 2026
 -->
 
 ## Summary
-A `SpotLight` lights the area around its parent. Put it in a [`Part`](./part.md) to light from the part's center, or in an [`Attachment`](./attachment.md) to light from the attachment's position and direction. It shines out of the face set by `Face`.
 
-`Enabled` turns the light on and off. All of its properties can be changed from scripts.
+A `SpotLight` shines a cone of light from its parent. In a [`Part`](./part.md), the cone points out of the face set by `Face`. In an [`Attachment`](./attachment.md), it starts at the attachment's position and follows its rotation. It is drawn only while it is in the `Workspace`.
 
-<details>
-<summary><b>Properties</b></summary>
-Properties of a SpotLight, in the order they appear in Vortex Studio.
-<br><br>
-<ul>
-<details>
-<summary><b>Appearance</b></summary>
-
-- [Color](#color): [`Color3`](../datatypes/color3.md)
-- [Brightness](#brightness): `Float`
-- [Range](#range): `Float`
-- [Angle](#angle): `Float`
-- [Face](#face): [`Enum.Face`](../datatypes/enumitem.md)
-
-</details>
-
-<details>
-<summary><b>Transform</b></summary>
-
-- [Name](#name): `string`
-
-</details>
-
-</ul>
-</details>
+```luau
+local light = Instance.new("SpotLight")
+light.Face = Enum.NormalId.Bottom
+light.Angle = 60
+light.Range = 30
+light.Parent = workspace.CeilingLamp
+```
 
 ## Properties
 
-### Angle
-> `Float` \
-\
-The angle of the emission cone. Smaller angles can produce sharper cutoffs, while wider angles create a softer falloff.
-
-<br/>
-
-### Brightness
-> `Float` \
-\
-The emission brightness of the light. It does not affect the range.
-
-<br/>
-
-### Color
-> [`Color3`](../datatypes/color3.md) \
-\
-Determines the color of the emitted light. Darker colors have the same effect as turning off the light.
-
-<br/>
-
-
-### Face
-> [`Enum.Face`](../datatypes/enumitem.md) \
-\
-Controls the face of the parent [`Part`](./part.md) from which the light is emitted.
-
-<br/>
-
-
-### Name
-> `string` \
-\
-The name of the `spotlight` and its label in the explorer.
-
-<br/>
-
-
-### Range
-> `Float` \
-\
-The maximum (linear) range that the light can reach. This controls the brightness falloff over distance but does not increase the brightness.
-
-<br/>
+- `Brightness` - `number`, how bright the light is. It does not change `Range`. Defaults to `1`;
+- `Color` - [`Color3`](../datatypes/color3.md), the color of the light. Defaults to white;
+- `Range` - `number` from `0` to `120`, the distance in studs the light reaches. Defaults to `16`;
+- `Angle` - `number` from `0` to `180`, the width of the cone in degrees. Defaults to `90`;
+- `Face` - [`Enum.NormalId`](../globals/enum.md), the face of the part the light shines out of. Defaults to `Front`;
+- `Shadows` - `boolean`, whether the light casts shadows. Defaults to `false`;
+- `Enabled` - `boolean`, whether the light shines. Defaults to `true`;
+- `Name`, `ClassName`, `Parent`.

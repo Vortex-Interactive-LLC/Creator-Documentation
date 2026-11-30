@@ -2,7 +2,7 @@
 title: Mouse & Camera
 description: Read the mouse position, what it points at, and the camera in a LocalScript.
 ---
-The mouse and the camera exist on the player's own machine, so these APIs are only available in a `LocalScript`.
+The mouse and the camera exist on each player's client, so these APIs work only in a `LocalScript`.
 
 ## The mouse
 
@@ -23,7 +23,7 @@ local mouse = Players.LocalPlayer:GetMouse()
 | `mouse.Target` | The part under the cursor, or `nil` if the cursor points at empty space. |
 | `mouse.UnitRay` | A ray from the camera through the cursor. |
 | `mouse.Origin` | A `CFrame` at the start of that ray. |
-| `mouse.TargetFilter` | An instance that `Hit` and `Target` look through. Writable. |
+| `mouse.TargetFilter` | An instance that `Hit` and `Target` ignore, with its descendants. Writable. |
 
 ```luau
 mouse.Button1Down:Connect(function()
@@ -34,15 +34,15 @@ mouse.Button1Down:Connect(function()
 end)
 ```
 
-The mouse also has `Button1Up`, `Button2Down`, `Button2Up`, and `Move` signals. Only `TargetFilter` and `Icon` can be set. Writing to any other member raises an error.
+The mouse also has `Button1Up`, `Button2Down`, `Button2Up`, `Move`, `Idle`, `WheelForward`, and `WheelBackward` signals. Only `TargetFilter` and `Icon` can be set; writing any other property raises an error.
 
-To stop the cursor hitting your own character, or something you are dragging, set `TargetFilter`:
+`Hit` and `Target` already ignore the local player's character. `TargetFilter` makes them ignore one more instance, such as a part being dragged:
 
 ```luau
-mouse.TargetFilter = Players.LocalPlayer.Character
+mouse.TargetFilter = workspace.DraggedPart
 ```
 
-For plain cursor coordinates without a world lookup, `UserInputService:GetMouseLocation()` returns a `Vector2`. See [User Input](user-input.md).
+For plain cursor coordinates without a world lookup, `UserInputService:GetMouseLocation()` returns a `Vector2`. See [User Input](./user-input.md).
 
 ## The camera
 
@@ -79,11 +79,11 @@ camera.FieldOfView = 50
 
 Switching to `Scriptable` keeps the camera where it was until you set `CFrame`. Set `CameraType` back to `Custom` to return to the default camera.
 
-While `CameraType` is `Scriptable`, the default mouse look and zoom are off, so read the mouse yourself if you want them. Movement keys still move the character relative to where the camera faces.
+While `CameraType` is `Scriptable`, the default mouse look and zoom are off. Movement keys still move the character relative to where the camera faces.
 
 ## Camera limits
 
-[`StarterPlayer`](../reference/classes/starter-player.md) sets how far the camera can zoom, whether the camera is locked to first person, and whether players can use shift lock. Set them in Studio, or from a `LocalScript`:
+[`StarterPlayer`](../reference/classes/starter-player.md) sets how far the camera can zoom, whether the camera is locked to first person, and whether players can use shift lock. They are set in Vortex Studio or from a script:
 
 ```luau
 -- LocalScript
@@ -96,7 +96,7 @@ starter.EnableMouseLockOption = false
 
 ## Turning the camera in steps
 
-This keeps the camera behind the character and turns it 45 degrees with the comma and period keys. Holding the right mouse button and dragging looks around. `R` returns to the default camera.
+This keeps the camera behind the character and turns it 45 degrees with the `[` and `]` keys. Holding the right mouse button and dragging looks around. `R` returns to the default camera.
 
 ```luau
 -- LocalScript
@@ -133,10 +133,10 @@ end)
 UserInputService.InputBegan:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.MouseButton2 then
         looking = true
-    elseif input.KeyCode == Enum.KeyCode.Comma then
+    elseif input.KeyCode == Enum.KeyCode.LeftBracket then
         activate()
         yaw = math.floor((yaw + step) / step + 0.5) * step
-    elseif input.KeyCode == Enum.KeyCode.Period then
+    elseif input.KeyCode == Enum.KeyCode.RightBracket then
         activate()
         yaw = math.floor((yaw - step) / step + 0.5) * step
     elseif input.KeyCode == Enum.KeyCode.R then
@@ -158,5 +158,4 @@ UserInputService.InputChanged:Connect(function(input)
 end)
 ```
 
-> [!NOTE]
-> The period key also opens the emote wheel while it is held. Use `Enum.KeyCode.LeftBracket` and `Enum.KeyCode.RightBracket` to avoid that.
+The period key is not used because it opens the emote wheel.
