@@ -51,5 +51,5 @@ sound:Play()
 
 ## Notes
 
-- Sounds are uploaded on the Sounds page of the creator dashboard. MP3, WAV, OGG, FLAC, and M4A files up to 20 MB and 5 minutes are accepted, and each upload costs Volts based on its length. Uploads are reviewed before they are approved;
-- A sound can be used while it is under review, but a game can be published only when every sound in it is approved. See also [`ContentProvider`](./content-provider.md).
+- Sounds are uploaded on the Sounds page of the creator dashboard. MP3, WAV, OGG, FLAC, and M4A files up to 20 MB and 5 minutes are accepted, and each upload costs Volts based on its length. Sounds are reviewed when you publish a game that uses them;
+- A sound can be used before it is reviewed, but a game can be published only when every sound in it is approved. See also [`ContentProvider`](./content-provider.md).

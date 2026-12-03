@@ -13,7 +13,7 @@ Upload models on [Vortex Create](https://create.playvortex.io/models).
 - Static models only. Animated or rigged models are rejected;
 - A `.glb` must be a single self-contained file, with its textures embedded and no external files or extensions.
 
-A `.obj` model can be uploaded together with its `.mtl` file and texture images. If a model needs a texture that is not included, the upload asks for it. Textures are limited to 5 MB and are shrunk to fit 2048 x 2048. Uploads are reviewed before they can be used.
+A `.obj` model can be uploaded together with its `.mtl` file and texture images. If a model needs a texture that is not included, the upload asks for it. Textures are limited to 5 MB and are shrunk to fit 2048 x 2048. You can use uploads in Studio straight away. They are reviewed when you publish a game that uses them.
 
 ## Uploading an image
 
