@@ -30,7 +30,7 @@ Download the avatar template from the upload page and model your accessory aroun
 - No glTF extensions, and no external files;
 - No larger than 5 units in any direction, and close to the avatar.
 
-Vortex rebuilds your file when you upload it, so only the geometry, the texture, and basic material settings are kept.
+Vortex rebuilds your file when you upload it, so only the geometry, the texture, and these material settings are kept: base color, metallic, roughness, double sided, and alpha clip. Models are single sided by default, so back faces are not drawn unless the material is double sided. Semi-transparent materials are rejected.
 
 ## Uploading
 
