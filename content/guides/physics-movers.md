@@ -1,6 +1,6 @@
 ---
 title: Physics Movers
-description: Push, steer, and hold unanchored parts with BodyVelocity, BodyPosition, forces, and torques.
+description: Push, steer, and hold unanchored parts with velocity, align, and force movers, and kick them with impulses.
 ---
 Physics movers push or spin an unanchored part through the physics simulation. They act every physics step while they are in place.
 
@@ -15,7 +15,22 @@ mover.MaxForce = Vector3.new(1e6, 1e6, 1e6)
 mover.Parent = part
 ```
 
-Movers act on the unanchored part they are inside. The velocity and position movers have no effect on an anchored part, while `LinearVelocity`, `AngularVelocity`, `AlignPosition`, `AlignOrientation`, `VectorForce` and `Torque` act on the part that their `Attachment0` is inside. They do nothing until `Attachment0` is set.
+There are two families. The older `Body` movers (`BodyVelocity`, `BodyPosition`, `BodyGyro`, `BodyAngularVelocity`) act on the unanchored part they are inside. The attachment-based movers (`LinearVelocity`, `AngularVelocity`, `AlignPosition`, `AlignOrientation`, `VectorForce` and `Torque`) act on the part that their `Attachment0` is inside, and do nothing until `Attachment0` is set. Neither family moves an anchored part.
+
+## Choosing a mover
+
+| You want to | Use |
+| --- | --- |
+| Move a part at a steady velocity, such as a conveyor or a dash | `LinearVelocity` |
+| Spin a part at a steady rate | `AngularVelocity` |
+| Make a part follow another part or a point, such as a pet or a held item | `AlignPosition` |
+| Keep a part facing a direction or matching another part, such as keeping it upright | `AlignOrientation` |
+| Push with a constant force, such as thrust or wind | `VectorForce` |
+| Twist with a constant torque | `Torque` |
+| Give a part a single kick | `ApplyImpulse`, `ApplyAngularImpulse` or `ApplyImpulseAtPosition` |
+| Keep an older script working | The matching `Body` mover |
+
+Prefer the attachment-based movers for new work. They can be placed at an attachment, limit force with a single value, and the align movers can follow a moving attachment on another part. The `Body` movers take per-axis limits and `P` and `D` gains, which older scripts rely on.
 
 ## The movers
 
@@ -69,3 +84,10 @@ root:ApplyImpulse(Vector3.new(0, 50, -80) * root.AssemblyMass)
 ```
 
 `ApplyAngularImpulse` spins the assembly the same way, and `ApplyImpulseAtPosition` kicks it at a world position so it also rotates. Anchored parts ignore impulses.
+
+## Limits
+
+- `LinearVelocity` and `AngularVelocity` always target a full vector. There are no line or plane modes.
+- `AlignPosition` and `AlignOrientation` in `TwoAttachment` mode also push back on the part that holds `Attachment1`, if it is unanchored.
+- Setting `RigidityEnabled` on an align mover makes it try to reach its target within one physics step. `Responsiveness` and the max velocity are ignored, and the force or torque limit still applies.
+- Impulses do nothing to anchored parts.
