@@ -5,7 +5,7 @@ description: A point on a part that other objects attach to.
 
 ## Summary
 
-An `Attachment` marks a position and direction on the [`Part`](./part.md) it is inside. Constraints, [`VectorForce`](./vector-force.md), [`Torque`](./torque.md), [`Beam`](./beam.md), and [`Trail`](./trail.md) connect to attachments. A [`ParticleEmitter`](./particle-emitter.md), [`Fire`](./fire.md), [`Smoke`](./smoke.md), [`Sparkles`](./sparkles.md), [`PointLight`](./point-light.md), [`SpotLight`](./spot-light.md), or [`ProximityPrompt`](./proximity-prompt.md) inside an attachment uses its position.
+An `Attachment` marks a position and direction on the [`Part`](./part.md) it is inside. Constraints, [`VectorForce`](./vector-force.md), [`Torque`](./torque.md), [`LinearVelocity`](./linear-velocity.md), [`AlignPosition`](./align-position.md), [`AlignOrientation`](./align-orientation.md), [`AngularVelocity`](./angular-velocity.md), [`Beam`](./beam.md), and [`Trail`](./trail.md) connect to attachments. A [`ParticleEmitter`](./particle-emitter.md), [`Fire`](./fire.md), [`Smoke`](./smoke.md), [`Sparkles`](./sparkles.md), [`PointLight`](./point-light.md), [`SpotLight`](./spot-light.md), or [`ProximityPrompt`](./proximity-prompt.md) inside an attachment uses its position.
 
 ```luau
 local attachment = Instance.new("Attachment")

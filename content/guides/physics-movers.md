@@ -15,7 +15,7 @@ mover.MaxForce = Vector3.new(1e6, 1e6, 1e6)
 mover.Parent = part
 ```
 
-Movers act on the unanchored part they are inside. The velocity and position movers have no effect on an anchored part, while `VectorForce` and `Torque` apply a force and torque to the part that their `Attachment0` is inside. They do nothing until `Attachment0` is set.
+Movers act on the unanchored part they are inside. The velocity and position movers have no effect on an anchored part, while `LinearVelocity`, `AngularVelocity`, `AlignPosition`, `AlignOrientation`, `VectorForce` and `Torque` act on the part that their `Attachment0` is inside. They do nothing until `Attachment0` is set.
 
 ## The movers
 
@@ -24,6 +24,10 @@ Movers act on the unanchored part they are inside. The velocity and position mov
 | [`BodyVelocity`](../reference/classes/body-velocity.md) | Pushes the part toward a target velocity. | `Velocity` (`0, 2, 0`), `MaxForce` (`4000, 4000, 4000`), `P` (`1250`) |
 | [`BodyPosition`](../reference/classes/body-position.md) | Pulls the part toward a world position and damps its motion. | `Position` (`0, 0, 0`), `MaxForce` (`4000, 4000, 4000`), `P` (`10000`), `D` (`1250`) |
 | [`BodyAngularVelocity`](../reference/classes/body-angular-velocity.md) | Spins the part toward a target angular velocity. | `AngularVelocity` (`0, 2, 0`), `MaxTorque` (`4000, 4000, 4000`), `P` (`1250`) |
+| [`LinearVelocity`](../reference/classes/linear-velocity.md) | Pushes the part toward a target velocity at an [`Attachment`](../reference/classes/attachment.md). | `VectorVelocity` (`0, 0, 0`), `MaxForce` (`1000`), `ForceLimitsEnabled`, `Attachment0`, `Attachment1`, `RelativeTo`, `Enabled` |
+| [`AngularVelocity`](../reference/classes/angular-velocity.md) | Spins the part toward a target angular velocity at an [`Attachment`](../reference/classes/attachment.md). | `AngularVelocity` (`0, 0, 0`), `MaxTorque` (`1000`), `TorqueLimitsEnabled`, `Attachment0`, `Attachment1`, `RelativeTo`, `Enabled` |
+| [`AlignPosition`](../reference/classes/align-position.md) | Pulls the part to the position of another attachment, or to a fixed position. | `Mode` (`TwoAttachment`), `Position`, `Responsiveness` (`10`), `MaxVelocity`, `MaxForce` (`10000`), `ForceLimitsEnabled`, `ApplyAtCenterOfMass`, `RigidityEnabled`, `Attachment0`, `Attachment1`, `Enabled` |
+| [`AlignOrientation`](../reference/classes/align-orientation.md) | Turns the part to the orientation of another attachment, or to a fixed orientation. | `Mode` (`TwoAttachment`), `CFrame`, `Responsiveness` (`10`), `MaxAngularVelocity`, `MaxTorque` (`10000`), `TorqueLimitsEnabled`, `RigidityEnabled`, `Attachment0`, `Attachment1`, `Enabled` |
 | [`VectorForce`](../reference/classes/vector-force.md) | Applies a constant force at an [`Attachment`](../reference/classes/attachment.md). | `Force` (`1000, 0, 0`), `Attachment0`, `Attachment1`, `RelativeTo`, `ApplyAtCenterOfMass`, `Enabled` |
 | [`Torque`](../reference/classes/torque.md) | Applies a constant torque on the part of an [`Attachment`](../reference/classes/attachment.md). | `Torque` (`0, 0, 0`), `Attachment0`, `Attachment1`, `RelativeTo`, `Enabled` |
 

@@ -26,6 +26,10 @@ print(Enum.KeyCode:FromName("Space"))
 
 `Motor`, `None`, `Servo`
 
+### AlignMode
+
+`OneAttachment`, `TwoAttachment`
+
 ### AlphaMode
 
 `Overlay`, `Transparency`

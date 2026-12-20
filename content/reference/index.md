@@ -23,6 +23,9 @@ The reference describes what scripts can use. For explanations and examples, sta
 ## Classes
 
 - [Accessory](./classes/accessory.md)
+- [AlignOrientation](./classes/align-orientation.md)
+- [AlignPosition](./classes/align-position.md)
+- [AngularVelocity](./classes/angular-velocity.md)
 - [Atmosphere](./classes/atmosphere.md)
 - [Backpack](./classes/backpack.md)
 - [BadgeService](./classes/badge-service.md)
@@ -68,6 +71,7 @@ The reference describes what scripts can use. For explanations and examples, sta
 - [Instance](./classes/instance.md)
 - [IntValue](./classes/int-value.md)
 - [Lighting](./classes/lighting.md)
+- [LinearVelocity](./classes/linear-velocity.md)
 - [LocalScript](./classes/localscript.md)
 - [MarketplaceService](./classes/marketplace-service.md)
 - [Model](./classes/model.md)
