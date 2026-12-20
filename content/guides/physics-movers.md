@@ -23,6 +23,7 @@ Movers act on the unanchored part they are inside. The velocity and position mov
 | --- | --- | --- |
 | [`BodyVelocity`](../reference/classes/body-velocity.md) | Pushes the part toward a target velocity. | `Velocity` (`0, 2, 0`), `MaxForce` (`4000, 4000, 4000`), `P` (`1250`) |
 | [`BodyPosition`](../reference/classes/body-position.md) | Pulls the part toward a world position and damps its motion. | `Position` (`0, 0, 0`), `MaxForce` (`4000, 4000, 4000`), `P` (`10000`), `D` (`1250`) |
+| [`BodyGyro`](../reference/classes/body-gyro.md) | Turns the part to face an orientation and holds it there. | `CFrame`, `MaxTorque` (`4000, 4000, 4000`), `P` (`3000`), `D` (`500`) |
 | [`BodyAngularVelocity`](../reference/classes/body-angular-velocity.md) | Spins the part toward a target angular velocity. | `AngularVelocity` (`0, 2, 0`), `MaxTorque` (`4000, 4000, 4000`), `P` (`1250`) |
 | [`LinearVelocity`](../reference/classes/linear-velocity.md) | Pushes the part toward a target velocity at an [`Attachment`](../reference/classes/attachment.md). | `VectorVelocity` (`0, 0, 0`), `MaxForce` (`1000`), `ForceLimitsEnabled`, `Attachment0`, `Attachment1`, `RelativeTo`, `Enabled` |
 | [`AngularVelocity`](../reference/classes/angular-velocity.md) | Spins the part toward a target angular velocity at an [`Attachment`](../reference/classes/attachment.md). | `AngularVelocity` (`0, 0, 0`), `MaxTorque` (`1000`), `TorqueLimitsEnabled`, `Attachment0`, `Attachment1`, `RelativeTo`, `Enabled` |
@@ -57,3 +58,14 @@ hold.Parent = part
 
 > [!NOTE]
 > Moving a part with movers is different from moving it by setting `Position` or by tweening it. Movers go through the physics simulation, so the part collides with other parts along the way. See [Tweening](./tweening.md) for scripted motion.
+
+## Knockback and dashes
+
+To give a part a one-time kick, use an impulse instead of a mover. `ApplyImpulse` changes the velocity of the part's whole assembly by the impulse divided by its mass, so multiply by `AssemblyMass` to get the same speed change on any part:
+
+```luau
+local root = character.HumanoidRootPart
+root:ApplyImpulse(Vector3.new(0, 50, -80) * root.AssemblyMass)
+```
+
+`ApplyAngularImpulse` spins the assembly the same way, and `ApplyImpulseAtPosition` kicks it at a world position so it also rotates. Anchored parts ignore impulses.

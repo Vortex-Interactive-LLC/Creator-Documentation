@@ -76,6 +76,9 @@ part.Parent = workspace
 - `GetJoints(): { Instance }` - returns the welds that join the part to other parts;
 - `GetPivot(): CFrame` - returns `CFrame` multiplied by `PivotOffset`;
 - `PivotTo(target: CFrame)` - moves the part so its pivot is at `target`;
+- `ApplyImpulse(impulse: Vector3)` - changes the velocity of the part's assembly by `impulse` divided by the assembly's mass. Does nothing to anchored assemblies;
+- `ApplyAngularImpulse(impulse: Vector3)` - changes the spin of the part's assembly by `impulse` divided by its rotational inertia. Does nothing to anchored assemblies;
+- `ApplyImpulseAtPosition(impulse: Vector3, position: Vector3)` - like `ApplyImpulse`, and also spins the assembly when `position` is off its center of mass. `position` is a world position;
 - `SetNetworkOwner(player: Player?)` - sets which player simulates the part's assembly, or the server when `nil`. Server only; errors on anchored assemblies;
 - `GetNetworkOwner(): Player?` - returns the player that simulates the part's assembly, or `nil` for the server. Server only; errors on anchored assemblies;
 - every method of an [`Instance`](./instance.md).

@@ -38,6 +38,7 @@ The reference describes what scripts can use. For explanations and examples, sta
 - [BlurEffect](./classes/blur-effect.md)
 - [BodyAngularVelocity](./classes/body-angular-velocity.md)
 - [BodyColors](./classes/body-colors.md)
+- [BodyGyro](./classes/body-gyro.md)
 - [BodyPosition](./classes/body-position.md)
 - [BodyVelocity](./classes/body-velocity.md)
 - [BoolValue](./classes/bool-value.md)
