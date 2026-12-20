@@ -30,7 +30,7 @@ local result = workspace:Raycast(Vector3.new(0, 5, 10), Vector3.new(0, 0, -40), 
 - `FilterType` - `Enum.RaycastFilterType`. `Exclude` ignores the listed instances, and `Include` hits only them. The strings `"Exclude"` and `"Include"` are also accepted. Defaults to `Exclude`;
 - `IgnoreWater` - `boolean`, whether terrain water is ignored. Defaults to `false`;
 - `RespectCanCollide` - `boolean`, whether parts with `CanCollide` set to `false` are ignored, even when `CanQuery` is `true`. Defaults to `false`;
-- `CollisionGroup` - `string`. It is saved but has no effect. Defaults to `"Default"`.
+- `CollisionGroup` - `string`. Only parts whose group collides with this group can be hit. A group that is not registered counts as `"Default"`. Characters are always hit. Defaults to `"Default"`.
 
 ## Methods
 

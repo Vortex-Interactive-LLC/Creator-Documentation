@@ -40,6 +40,16 @@ local result = workspace:Raycast(origin, direction, params)
 
 With `Exclude`, the listed instances and their descendants are ignored. With `Include`, only they can be hit. `IgnoreWater` skips terrain water, and `RespectCanCollide` skips parts with `CanCollide` set to `false`.
 
+Set `CollisionGroup` to a group registered with [`PhysicsService`](../reference/classes/physics-service.md) to hit only parts whose group collides with it:
+
+```lua
+local PhysicsService = game:GetService("PhysicsService")
+PhysicsService:RegisterCollisionGroup("Projectiles")
+PhysicsService:CollisionGroupSetCollidable("Projectiles", "Pets", false)
+
+params.CollisionGroup = "Projectiles"
+```
+
 ## Shape casts
 
 `workspace:Spherecast(position, radius, direction, params)` and `workspace:Blockcast(cframe, size, direction, params)` sweep a sphere or a box instead of a thin ray, and return the first hit the same way. See [`Workspace`](../reference/classes/workspace.md).

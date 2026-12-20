@@ -26,9 +26,12 @@ part.Parent = workspace
 ### Appearance
 
 - `Color` - [`Color3`](../datatypes/color3.md), the color of the part. Defaults to `163, 162, 165` in RGB;
+- `BrickColor` - [`BrickColor`](../datatypes/brick-color.md), the color of the part as the nearest named color. Setting it sets `Color`. It is not saved or sent to other players, only `Color` is;
 - `Transparency` - `number` from `0` to `1`, where `0` is opaque and `1` is invisible. Defaults to `0`;
 - `LocalTransparencyModifier` - `number` from `0` to `1`, extra transparency applied only on the client that sets it. It is not replicated. Defaults to `0`;
-- `Material` - [`Enum.Material`](../globals/enum.md#material), the surface the part is drawn with. Defaults to `Smooth`;
+- `Material` - [`Enum.Material`](../globals/enum.md#material), the surface the part is drawn with. It also sets the part's friction and elasticity unless `CustomPhysicalProperties` is set. Defaults to `Smooth`;
+- `CollisionGroup` - `string`, the name of the [collision group](./physics-service.md) the part belongs to. Parts collide only with parts whose groups collide with theirs. A name that is not registered counts as `Default`. Defaults to `Default`;
+- `CustomPhysicalProperties` - [`PhysicalProperties?`](../datatypes/physical-properties.md), the friction and elasticity this part uses instead of its material's. `nil` uses the material's. When two parts touch, each value is the average of the two parts' values, weighted by their `FrictionWeight` and `ElasticityWeight`. Characters ignore the weights and take the lower friction;
 - `CastShadow` - `boolean`, whether the part casts a shadow. Defaults to `true`;
 - `TopSurface`, `BottomSurface`, `FrontSurface`, `BackSurface`, `LeftSurface`, `RightSurface` - [`Enum.SurfaceType`](../globals/enum.md#surfacetype), the look of each face: `Smooth`, `Studs`, or `Inlet`. Each defaults to `Smooth`;
 

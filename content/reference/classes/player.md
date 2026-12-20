@@ -24,6 +24,9 @@ end)
 - `DisplayName` - `string`, read-only, the player's display name;
 - `UserId` - `number`, read-only, the player's user id;
 - `Character` - [`Model`](./model.md) | `nil`, read-only, the player's current [character](./character.md);
+- `Team` - [`Team`](./team.md) | `nil`, the team the player is on. Players with no team are neutral;
+- `TeamColor` - [`Color3`](../datatypes/color3.md), the color of the player's team. Setting it moves the player to the team with that color, or makes them neutral when none matches;
+- `Neutral` - `boolean`, `true` when the player is on no team. Setting it to `true` removes the player from their team;
 - `NameDisplayDistance` - `number` from `0`, how far away in studs this player sees other characters' names, when their humanoid's `DisplayDistanceType` is `Viewer`. Defaults to `100`;
 - `HealthDisplayDistance` - `number` from `0`, the same for health bars. Defaults to `100`;
 - `ClassName`, `Parent`.

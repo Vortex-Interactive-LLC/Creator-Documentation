@@ -4,7 +4,7 @@ description: Store simple script-visible values in Vortex.
 ---
 ## Summary
 
-Values are simple containers used to store small pieces of state like counters or labels. Vortex provides `IntValue`, `NumberValue`, `StringValue`, `BoolValue`, and `ObjectValue`.
+Values are simple containers used to store small pieces of state like counters or labels. Vortex provides `IntValue`, `NumberValue`, `StringValue`, `BoolValue`, `ObjectValue`, `Vector3Value`, `CFrameValue`, and `Color3Value`.
 
 ## Available containers
 
@@ -15,6 +15,9 @@ Values are simple containers used to store small pieces of state like counters o
 | [`StringValue`](../reference/classes/string-value.md) | A string. | `""` |
 | [`BoolValue`](../reference/classes/bool-value.md) | A boolean. | `false` |
 | `ObjectValue` | A reference to an instance. | `nil` |
+| [`Vector3Value`](../reference/classes/vector3-value.md) | A `Vector3`. | `0, 0, 0` |
+| [`CFrameValue`](../reference/classes/cframe-value.md) | A `CFrame`. | The identity `CFrame` |
+| [`Color3Value`](../reference/classes/color3-value.md) | A `Color3`. | Black |
 
 Their `Value` properties are readable and writable in both Script and LocalScript.
 
