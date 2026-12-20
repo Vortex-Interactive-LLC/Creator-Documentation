@@ -23,7 +23,7 @@ Upload images on [Vortex Create](https://create.playvortex.io/images) as well.
 - At most 5 MB, converted to PNG and shrunk to fit 2048 x 2048;
 - Up to 50 images per account.
 
-Models, their textures, and images share a 64 MB storage limit per account.
+Models, their textures, and images share a 512 MB storage limit per account.
 
 ## Using a model in Studio
 
