@@ -25,6 +25,17 @@ When a game is published with an asset in it, that game keeps access to the asse
 
 A script can set an asset id at runtime, for example `sound.SoundId = 1234`. The asset only loads if the game has access to it.
 
+## Group assets
+
+To upload an asset for a group, pick the group in the owner menu on the Models, Images, or Sounds page before uploading. The asset then belongs to the group, not to you:
+
+- Anyone who can edit the group's games can use it in those games and in Studio. It can't be used in your own games unless it's shared with you;
+- Group roles control who can manage it. **Upload models, images, and sounds** lets a member upload for the group, and **Manage models, images, and sounds** lets them rename, share, archive, and delete the group's assets;
+- Uploading a sound is paid from the group's Volts if you can spend them. Turn on **Use my own Volts** to pay yourself;
+- Each group has its own limits, separate from yours.
+
+Group asset changes show in the group's audit log. A group can't be deleted while it still owns assets, so delete them first.
+
 ## Review
 
 Every upload is reviewed. Until it's approved, you can use it in Studio, but it doesn't load in games. You get a message when it's approved or rejected. Rejected assets never load. Staff can also remove an asset that breaks the rules, which stops it from loading anywhere.
@@ -34,4 +45,4 @@ Every upload is reviewed. Until it's approved, you can use it in Studio, but it 
 - **Archive** hides the asset and stops it from loading in every game, including yours. You can restore it at any time;
 - **Delete** removes the asset for good. It stops loading in every game, and deleting a model also deletes its texture. Volts paid to upload a sound are not refunded.
 
-Archived and deleted assets don't count toward your limits. Each account can have up to 200 models, 500 images, and 300 sounds, sharing 512 MB of storage.
+Archived and deleted assets don't count toward your limits. Each account and each group can have up to 200 models, 500 images, and 300 sounds, sharing 512 MB of storage.
