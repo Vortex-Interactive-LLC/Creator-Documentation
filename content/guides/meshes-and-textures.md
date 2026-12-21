@@ -13,7 +13,7 @@ Upload models on [Vortex Create](https://create.playvortex.io/models).
 - Static models only. Animated or rigged models are rejected;
 - A `.glb` must be a single self-contained file, with its textures embedded and no external files or extensions.
 
-A `.obj` model can be uploaded together with its `.mtl` file and texture images. If a model needs a texture that is not included, the upload asks for it. Textures are limited to 5 MB and are shrunk to fit 2048 x 2048. You can use uploads in Studio straight away. They are reviewed when you publish a game that uses them.
+A `.obj` model can be uploaded together with its `.mtl` file and texture images. If a model needs a texture that is not included, the upload asks for it. Textures are limited to 5 MB and are shrunk to fit 2048 x 2048. You can use uploads in Studio straight away. They are reviewed as soon as you upload them, and don't load in games until they're approved.
 
 ## Uploading an image
 
@@ -21,13 +21,13 @@ Upload images on [Vortex Create](https://create.playvortex.io/images) as well.
 
 - PNG, JPG, or WEBP files, but not animated ones;
 - At most 5 MB, converted to PNG and shrunk to fit 2048 x 2048;
-- Up to 50 images per account.
+- Up to 500 images per account.
 
-Models, their textures, and images share a 512 MB storage limit per account.
+Each account can have up to 200 models. Models, images, and sounds share 512 MB of storage per account. Uploads are private to you until you share them. See [Asset Privacy](./asset-privacy.md).
 
 ## Using a model in Studio
 
-Add a `MeshPart`, select it, and set `MeshId` in the Model section of the Properties panel to the asset id. Studio checks that the asset exists, is a model, and is available to you, then resizes the part to the model's proportions. If the id is wrong or belongs to an image, Studio shows an error instead.
+Add a `MeshPart`, select it, and set `MeshId` in the Model section of the Properties panel to the asset id. Studio checks that the asset exists, is a model, and that you can use it, then resizes the part to the model's proportions. If the id is wrong or belongs to an image, Studio shows an error instead.
 
 `CollisionFidelity` chooses the collision shape: `Default`, `Hull`, `Box`, `PreciseConvexDecomposition`, or `Tunable`.
 

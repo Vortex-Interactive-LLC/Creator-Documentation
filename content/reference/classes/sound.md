@@ -20,7 +20,7 @@ sound:Play()
 
 ## Properties
 
-- `SoundId` - `number`, the id of the sound asset. A string such as `"vortex://1234"` is also accepted. `0` plays nothing. Defaults to `0`;
+- `SoundId` - `number`, the id of the sound asset. `0` plays nothing. Defaults to `0`;
 - `Volume` - `number` from `0` to `10`, the loudness. Defaults to `0.5`;
 - `PlaybackSpeed` - `number` from `0.01` to `20`, the playback speed, which also changes the pitch. Defaults to `1`;
 - `Looped` - `boolean`, whether the sound starts again when it reaches the end. Defaults to `false`;
@@ -51,5 +51,5 @@ sound:Play()
 
 ## Notes
 
-- Sounds are uploaded on the Sounds page of the creator dashboard. MP3, WAV, OGG, FLAC, and M4A files up to 20 MB and 5 minutes are accepted, and each upload costs Volts based on its length. Sounds are reviewed when you publish a game that uses them;
-- A sound can be used before it is reviewed, but a game can be published only when every sound in it is approved. See also [`ContentProvider`](./content-provider.md).
+- Sounds are uploaded on the Sounds page of the creator dashboard. MP3, WAV, OGG, FLAC, and M4A files up to 20 MB and 5 minutes are accepted, and each upload costs Volts based on its length. Sounds are reviewed when you upload them;
+- A sound plays in a game only once it is approved and the game has access to it. See [Asset Privacy](../../guides/asset-privacy.md) and [`ContentProvider`](./content-provider.md).
