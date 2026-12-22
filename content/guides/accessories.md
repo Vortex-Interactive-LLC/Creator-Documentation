@@ -38,7 +38,7 @@ Upload on [Vortex Create](https://create.playvortex.io/clothing) with the Access
 
 - Uploading costs 300 Volts. The fee is not refunded if the accessory is rejected;
 - The lowest price is 50 Volts and the highest is 1,000,000 Volts;
-- You receive 80% of each sale;
+- You receive 80% of each sale on the website, or 70% when it is bought inside a game, where the game's owner receives 10%;
 - You can upload up to 10 accessories an hour and 30 a day.
 
 Every accessory is reviewed before it goes on sale. You can follow its status on the Items page, and if it is rejected, the reason is shown there.

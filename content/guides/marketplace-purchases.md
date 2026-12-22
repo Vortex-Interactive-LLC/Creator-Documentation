@@ -52,6 +52,12 @@ end)
 
 Other codes can appear when a request fails. `purchased` is `false` for every result except `purchased`.
 
+## Earnings
+
+When a player buys an item through a prompt in your game, you receive 10% of the price, even if someone else made the item. The item's creator receives 70%, and Vortex keeps 20%. If a group owns the game, the 10% goes to the group.
+
+Items bought on the website do not pay a game owner. The creator receives 80% of those sales.
+
 ## Checking and describing items
 
 `PlayerOwnsAsset(player, itemId)` returns whether the player owns the item. It waits for the answer.

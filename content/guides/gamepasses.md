@@ -77,7 +77,7 @@ print(info.Name, info.PriceInVolts)
 Create gamepasses on [Vortex Create](https://create.playvortex.io), on your game's page.
 
 - The lowest price is 5 Volts and the highest is 1,000,000 Volts;
-- You receive 80% of each sale;
+- You receive 80% of each sale. If it is bought inside a game with a different owner, you receive 70% and that game's owner receives 10%;
 - A game can have up to 50 gamepasses that are not archived;
 - An icon is optional. Every icon is reviewed before it appears, and you can follow its status on the gamepass's page;
 - Players buy gamepasses from the Store tab on your game's page.
